@@ -33,7 +33,7 @@ final class PaymentProcessMachine
         $this->process = PaymentProcess::start(orderId: new OrderId(value: 'order-1'), amount: new Amount(cents: 1999), gatewayKey: 'payment-order-1');
     }
 
-    #[Rule]
+    #[Rule(perCase: true)]
     public function deliver(PaymentProcessStep $step): void
     {
         $allowed = $step->source() === $this->model;

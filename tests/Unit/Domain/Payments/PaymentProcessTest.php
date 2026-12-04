@@ -28,6 +28,6 @@ final class PaymentProcessTest
     /** @return array<string, ArbitraryInterface> */
     public static function theSagaTakesEachStepOnceWhateverTheOrderOfEventsGenerators(): array
     {
-        return ['sequence' => Gen::rules(PaymentProcessMachine::class, minLength: 1, maxLength: 10)];
+        return ['sequence' => Gen::swarm(Gen::rules(PaymentProcessMachine::class, minLength: 1, maxLength: 10))];
     }
 }

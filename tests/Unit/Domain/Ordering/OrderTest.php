@@ -41,7 +41,7 @@ final class OrderTest
     /** @return array<string, ArbitraryInterface> */
     public static function theLifecycleFollowsItsTransitionTableGenerators(): array
     {
-        return ['sequence' => Gen::rules(OrderMachine::class, minLength: 1, maxLength: 12)];
+        return ['sequence' => Gen::swarm(Gen::rules(OrderMachine::class, minLength: 1, maxLength: 12))];
     }
 
     public function placingRecordsOrderPlacedOnce(): void
