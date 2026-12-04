@@ -42,7 +42,7 @@ final class OrderMachine
         $this->order->releaseEvents();
     }
 
-    #[Rule]
+    #[Rule(perCase: true)]
     public function tryTransition(OrderTransition $transition): void
     {
         $from = $this->model;

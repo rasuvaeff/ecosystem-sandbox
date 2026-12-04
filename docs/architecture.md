@@ -127,8 +127,11 @@ parsing.
 
 ## Tests
 
-- Property tests (`rasuvaeff/property-testing-testo`): the `Order` aggregate as
-  a rule-based state machine (`Gen::rules(OrderMachine::class)`), the workflow
+- Property tests (`rasuvaeff/property-testing-testo`): the `Order` aggregate and
+  the payment saga as rule-based state machines under swarm testing
+  (`Gen::swarm(Gen::rules(OrderMachine::class))`; the transition rule is
+  `#[Rule(perCase: true)]`, so some sequences never try a given transition
+  or saga step at all), the workflow
   adapter against the domain's transition table, value-object bounds, the
   checkout `Input` round trip and its parity with the published schema,
   outcome mapping of the capture handler, the fan-out.

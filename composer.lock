@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "12805e0f351109d8aa012dbec7f0108b",
+    "content-hash": "af1ed746c4b30241f94ceb51adbbd707",
     "packages": [
         {
             "name": "alexkart/curl-builder",
@@ -2768,7 +2768,8 @@
             "support": {
                 "source": "https://github.com/php-fig/http-client"
             },
-            "time": "2023-09-23T14:17:50+00:00"
+            "time": "2023-09-23T14:17:50+00:00",
+            "published-time": "2023-09-23T14:18:12+00:00"
         },
         {
             "name": "psr/http-factory",
@@ -2823,7 +2824,8 @@
             "support": {
                 "source": "https://github.com/php-fig/http-factory"
             },
-            "time": "2024-04-15T12:06:14+00:00"
+            "time": "2024-04-15T12:06:14+00:00",
+            "published-time": "2024-05-10T07:32:19+00:00"
         },
         {
             "name": "psr/http-message",
@@ -2876,7 +2878,8 @@
             "support": {
                 "source": "https://github.com/php-fig/http-message/tree/2.0"
             },
-            "time": "2023-04-04T09:54:51+00:00"
+            "time": "2023-04-04T09:54:51+00:00",
+            "published-time": "2023-04-04T09:55:35+00:00"
         },
         {
             "name": "psr/http-server-handler",
@@ -3039,7 +3042,8 @@
             "support": {
                 "source": "https://github.com/php-fig/log/tree/3.0.2"
             },
-            "time": "2024-09-11T13:17:53+00:00"
+            "time": "2024-09-11T13:17:53+00:00",
+            "published-time": "2024-09-11T13:21:14+00:00"
         },
         {
             "name": "psr/simple-cache",
@@ -3968,16 +3972,16 @@
         },
         {
             "name": "rasuvaeff/payments",
-            "version": "v0.3.0",
+            "version": "v0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/payments.git",
-                "reference": "75d71b13165fe2fe3e58eb8b60822bd4d4965aca"
+                "reference": "0c9ffc77fc9cca62868cc95b539417e2c12eab24"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/payments/zipball/75d71b13165fe2fe3e58eb8b60822bd4d4965aca",
-                "reference": "75d71b13165fe2fe3e58eb8b60822bd4d4965aca",
+                "url": "https://api.github.com/repos/rasuvaeff/payments/zipball/0c9ffc77fc9cca62868cc95b539417e2c12eab24",
+                "reference": "0c9ffc77fc9cca62868cc95b539417e2c12eab24",
                 "shasum": ""
             },
             "require": {
@@ -3993,6 +3997,8 @@
                 "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
                 "nyholm/psr7": "^1.8",
+                "rasuvaeff/property-testing-core": "^1.7",
+                "rasuvaeff/property-testing-sim": "^0.1",
                 "rasuvaeff/property-testing-testo": "^1.4.1",
                 "rasuvaeff/rector-named-literals": "^1.0.2",
                 "rasuvaeff/understudy-testo": "^1.2.1",
@@ -4035,20 +4041,21 @@
                 "issues": "https://github.com/rasuvaeff/payments/issues",
                 "source": "https://github.com/rasuvaeff/payments"
             },
-            "time": "2026-11-28T14:55:38+00:00"
+            "time": "2026-12-03T21:11:38+00:00",
+            "published-time": "2026-12-03T21:13:40+00:00"
         },
         {
             "name": "rasuvaeff/property-testing-core",
-            "version": "v1.6.0",
+            "version": "v1.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/property-testing-core.git",
-                "reference": "c691924509ad6e61cf6c0b71abd0c7ee4e87c8cd"
+                "reference": "018963fde5d319124cd33168430e0eb8bfda027d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/property-testing-core/zipball/c691924509ad6e61cf6c0b71abd0c7ee4e87c8cd",
-                "reference": "c691924509ad6e61cf6c0b71abd0c7ee4e87c8cd",
+                "url": "https://api.github.com/repos/rasuvaeff/property-testing-core/zipball/018963fde5d319124cd33168430e0eb8bfda027d",
+                "reference": "018963fde5d319124cd33168430e0eb8bfda027d",
                 "shasum": ""
             },
             "require": {
@@ -4112,7 +4119,8 @@
                 "issues": "https://github.com/rasuvaeff/property-testing-core/issues",
                 "source": "https://github.com/rasuvaeff/property-testing-core"
             },
-            "time": "2026-11-22T08:20:48+00:00"
+            "time": "2026-12-03T21:14:09+00:00",
+            "published-time": "2026-12-03T21:16:15+00:00"
         },
         {
             "name": "rasuvaeff/property-testing-openapi",
@@ -18083,27 +18091,28 @@
         },
         {
             "name": "rasuvaeff/payments-testing",
-            "version": "v0.2.0",
+            "version": "v0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/payments-testing.git",
-                "reference": "a241e38221ce58e4d00e3d3ece345dc19a3aa69a"
+                "reference": "0b04fafb407167b1aa36cb81a073eded64a16516"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/payments-testing/zipball/a241e38221ce58e4d00e3d3ece345dc19a3aa69a",
-                "reference": "a241e38221ce58e4d00e3d3ece345dc19a3aa69a",
+                "url": "https://api.github.com/repos/rasuvaeff/payments-testing/zipball/0b04fafb407167b1aa36cb81a073eded64a16516",
+                "reference": "0b04fafb407167b1aa36cb81a073eded64a16516",
                 "shasum": ""
             },
             "require": {
                 "php": "8.3 - 8.6",
-                "rasuvaeff/payments": "^0.3"
+                "rasuvaeff/payments": "^0.4"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
                 "friendsofphp/php-cs-fixer": "^3.95",
                 "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
+                "rasuvaeff/property-testing-core": "^1.7",
                 "rasuvaeff/property-testing-testo": "^1.4.1",
                 "rasuvaeff/rector-named-literals": "^1.0.2",
                 "rector/rector": "^2.4",
@@ -18115,7 +18124,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "0.2.x-dev"
+                    "dev-master": "0.3.x-dev"
                 }
             },
             "autoload": {
@@ -18145,7 +18154,8 @@
                 "issues": "https://github.com/rasuvaeff/payments-testing/issues",
                 "source": "https://github.com/rasuvaeff/payments-testing"
             },
-            "time": "2026-11-28T14:57:55+00:00"
+            "time": "2026-12-04T03:18:07+00:00",
+            "published-time": "2026-12-04T03:18:58+00:00"
         },
         {
             "name": "rasuvaeff/property-testing-testo",
@@ -21751,5 +21761,5 @@
     "platform-overrides": {
         "php": "8.5.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
