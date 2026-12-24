@@ -11,7 +11,7 @@ use App\Domain\Ordering\OrderId;
 use App\Domain\Shared\TableNames;
 use App\Infrastructure\Ordering\Audit\AuditOrderStatusChanges;
 use App\Infrastructure\Shared\Audit\AuditChangeSet;
-use Rasuvaeff\Yii3Outbox\RetryPolicy;
+use Rasuvaeff\Outbox\RetryPolicy;
 use Yiisoft\Db\Connection\ConnectionInterface;
 use Yiisoft\Db\Query\Query;
 

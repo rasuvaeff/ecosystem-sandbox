@@ -8,8 +8,8 @@ use App\Application\Shared\Integration\Exception\InvalidIntegrationEvent;
 use App\Application\Shared\Integration\Exception\UnknownIntegrationEvent;
 use App\Application\Shared\Integration\IntegrationEvent;
 use App\Application\Shared\Integration\IntegrationEventRegistry;
-use Rasuvaeff\Yii3Outbox\OutboxMessage;
-use Rasuvaeff\Yii3Outbox\PublishException;
+use Rasuvaeff\Outbox\OutboxMessage;
+use Rasuvaeff\Outbox\PublishException;
 
 /**
  * An outbox message as the integration event a consumer expects. A message

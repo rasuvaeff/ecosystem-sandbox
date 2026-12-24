@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "62b6279f5ac2f4802ba52348d26eba4f",
+    "content-hash": "248ec32255f7d8937c242c494a914e0d",
     "packages": [
         {
             "name": "alexkart/curl-builder",
@@ -243,7 +243,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-12-20T15:40:13+00:00"
+            "time": "2023-12-20T15:40:13+00:00",
+            "published-time": "2023-12-20T15:43:41+00:00"
         },
         {
             "name": "composer/semver",
@@ -1768,33 +1769,33 @@
         },
         {
             "name": "php-http/client-common",
-            "version": "2.7.3",
+            "version": "2.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/client-common.git",
-                "reference": "dcc6de29c90dd74faab55f71b79d89409c4bf0c1"
+                "reference": "2e948aaa4a225704c00ec2dc1e16d8277efaea44"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/client-common/zipball/dcc6de29c90dd74faab55f71b79d89409c4bf0c1",
-                "reference": "dcc6de29c90dd74faab55f71b79d89409c4bf0c1",
+                "url": "https://api.github.com/repos/php-http/client-common/zipball/2e948aaa4a225704c00ec2dc1e16d8277efaea44",
+                "reference": "2e948aaa4a225704c00ec2dc1e16d8277efaea44",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.1 || ^8.0",
-                "php-http/httplug": "^2.0",
-                "php-http/message": "^1.6",
+                "php": "^8.1",
+                "php-http/httplug": "^2.4",
+                "php-http/message": "^1.15",
                 "psr/http-client": "^1.0",
                 "psr/http-factory": "^1.0",
-                "psr/http-message": "^1.0 || ^2.0",
-                "symfony/options-resolver": "~4.0.15 || ~4.1.9 || ^4.2.1 || ^5.0 || ^6.0 || ^7.0 || ^8.0",
-                "symfony/polyfill-php80": "^1.17"
+                "psr/http-message": "^2.0",
+                "symfony/options-resolver": "^5.4 || ^6.0 || ^7.0 || ^8.0"
             },
             "require-dev": {
-                "doctrine/instantiator": "^1.1",
-                "guzzlehttp/psr7": "^1.4",
-                "nyholm/psr7": "^1.2",
-                "phpunit/phpunit": "^7.5.20 || ^8.5.33 || ^9.6.7"
+                "guzzlehttp/psr7": "^2.6 || ^3.0",
+                "nyholm/psr7": "^1.8",
+                "phpspec/prophecy": "^1.18",
+                "phpspec/prophecy-phpunit": "^2.1",
+                "phpunit/phpunit": "^10.5.8"
             },
             "suggest": {
                 "ext-json": "To detect JSON responses with the ContentTypePlugin",
@@ -1829,26 +1830,27 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/client-common/issues",
-                "source": "https://github.com/php-http/client-common/tree/2.7.3"
+                "source": "https://github.com/php-http/client-common/tree/2.8.0"
             },
-            "time": "2025-11-29T19:12:34+00:00"
+            "time": "2026-12-22T15:44:05+00:00",
+            "published-time": "2026-12-22T15:44:33+00:00"
         },
         {
             "name": "php-http/discovery",
-            "version": "1.20.0",
+            "version": "1.22.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/discovery.git",
-                "reference": "82fe4c73ef3363caed49ff8dd1539ba06044910d"
+                "reference": "8fdd81fe05de32d28b33391771124a6080f6b8ce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/discovery/zipball/82fe4c73ef3363caed49ff8dd1539ba06044910d",
-                "reference": "82fe4c73ef3363caed49ff8dd1539ba06044910d",
+                "url": "https://api.github.com/repos/php-http/discovery/zipball/8fdd81fe05de32d28b33391771124a6080f6b8ce",
+                "reference": "8fdd81fe05de32d28b33391771124a6080f6b8ce",
                 "shasum": ""
             },
             "require": {
-                "composer-plugin-api": "^1.0|^2.0",
+                "composer-plugin-api": "^1.0 || ^2.2",
                 "php": "^7.1 || ^8.0"
             },
             "conflict": {
@@ -1863,13 +1865,10 @@
                 "psr/http-message-implementation": "*"
             },
             "require-dev": {
-                "composer/composer": "^1.0.2|^2.0",
-                "graham-campbell/phpspec-skip-example-extension": "^5.0",
+                "composer/composer": "^2.2.27",
                 "php-http/httplug": "^1.0 || ^2.0",
                 "php-http/message-factory": "^1.0",
-                "phpspec/phpspec": "^5.1 || ^6.1 || ^7.3",
-                "sebastian/comparator": "^3.0.5 || ^4.0.8",
-                "symfony/phpunit-bridge": "^6.4.4 || ^7.0.1"
+                "symfony/phpunit-bridge": "^6.4.4 || ^7.0.1 || ^8.0"
             },
             "type": "composer-plugin",
             "extra": {
@@ -1908,9 +1907,10 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/discovery/issues",
-                "source": "https://github.com/php-http/discovery/tree/1.20.0"
+                "source": "https://github.com/php-http/discovery/tree/1.22.0"
             },
-            "time": "2024-10-02T11:20:13+00:00"
+            "time": "2026-12-22T15:19:57+00:00",
+            "published-time": "2026-12-22T15:21:17+00:00"
         },
         {
             "name": "php-http/httplug",
@@ -1967,7 +1967,8 @@
                 "issues": "https://github.com/php-http/httplug/issues",
                 "source": "https://github.com/php-http/httplug/tree/2.4.1"
             },
-            "time": "2024-09-23T11:39:58+00:00"
+            "time": "2024-09-23T11:39:58+00:00",
+            "published-time": "2024-09-23T11:40:47+00:00"
         },
         {
             "name": "php-http/message",
@@ -2036,7 +2037,8 @@
                 "issues": "https://github.com/php-http/message/issues",
                 "source": "https://github.com/php-http/message/tree/1.16.2"
             },
-            "time": "2024-10-02T11:34:13+00:00"
+            "time": "2024-10-02T11:34:13+00:00",
+            "published-time": "2024-10-02T11:35:49+00:00"
         },
         {
             "name": "php-http/promise",
@@ -2088,7 +2090,8 @@
                 "issues": "https://github.com/php-http/promise/issues",
                 "source": "https://github.com/php-http/promise/tree/1.3.1"
             },
-            "time": "2024-03-15T13:55:21+00:00"
+            "time": "2024-03-15T13:55:21+00:00",
+            "published-time": "2024-03-15T13:55:45+00:00"
         },
         {
             "name": "phpdocumentor/reflection-common",
@@ -3462,26 +3465,26 @@
         },
         {
             "name": "rasuvaeff/clickhouse-toolkit",
-            "version": "v1.12.0",
+            "version": "v1.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/clickhouse-toolkit.git",
-                "reference": "86d3730c75a8dff535fae43ac3ec5e2b8523a230"
+                "reference": "91aa92cdfce3824c275ae21263d31a134a71589e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/clickhouse-toolkit/zipball/86d3730c75a8dff535fae43ac3ec5e2b8523a230",
-                "reference": "86d3730c75a8dff535fae43ac3ec5e2b8523a230",
+                "url": "https://api.github.com/repos/rasuvaeff/clickhouse-toolkit/zipball/91aa92cdfce3824c275ae21263d31a134a71589e",
+                "reference": "91aa92cdfce3824c275ae21263d31a134a71589e",
                 "shasum": ""
             },
             "require": {
-                "php": "8.3 - 8.5",
+                "php": "8.3 - 8.6",
                 "php-http/discovery": "^1.20",
                 "psr/http-client": "^1.0",
                 "psr/http-factory": "^1.0",
                 "psr/http-message": "^2.0",
                 "psr/log": "^3.0",
-                "rasuvaeff/context": "^0.1 || ^0.2 || ^0.3",
+                "rasuvaeff/context": "^0.1 || ^0.2 || ^0.3 || ^0.4 || ^0.5",
                 "simpod/clickhouse-client": "^0.8.3",
                 "symfony/console": "^7.2",
                 "yiisoft/data": "^2.0"
@@ -3495,12 +3498,12 @@
                 "rasuvaeff/property-testing-testo": "^1.0",
                 "rasuvaeff/rector-named-literals": "^1.0",
                 "rasuvaeff/understudy-testo": "^1.0",
-                "rector/rector": "^2.4",
+                "rector/rector": "^2.9.2",
                 "roave/backward-compatibility-check": "^8.0",
                 "testo/bench": "^0.1.5",
                 "testo/bridge-infection": "^0.1.6",
                 "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16"
+                "vimeo/psalm": "^7.11"
             },
             "suggest": {
                 "guzzlehttp/guzzle": "A PSR-18 client + PSR-17 factories (alternatively symfony/http-client + nyholm/psr7)"
@@ -3547,7 +3550,8 @@
                 "issues": "https://github.com/rasuvaeff/clickhouse-toolkit/issues",
                 "source": "https://github.com/rasuvaeff/clickhouse-toolkit"
             },
-            "time": "2026-10-17T01:01:48+00:00"
+            "time": "2026-11-28T08:45:21+00:00",
+            "published-time": "2026-11-28T08:45:33+00:00"
         },
         {
             "name": "rasuvaeff/context",
@@ -3606,7 +3610,8 @@
                 "issues": "https://github.com/rasuvaeff/context/issues",
                 "source": "https://github.com/rasuvaeff/context"
             },
-            "time": "2026-10-15T17:19:17+00:00"
+            "time": "2026-10-15T17:19:17+00:00",
+            "published-time": "2026-10-15T17:22:51+00:00"
         },
         {
             "name": "rasuvaeff/context-http",
@@ -3985,6 +3990,154 @@
                 "source": "https://github.com/rasuvaeff/openapi-contract"
             },
             "time": "2026-11-23T19:04:27+00:00"
+        },
+        {
+            "name": "rasuvaeff/outbox",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rasuvaeff/outbox.git",
+                "reference": "8f31178a1a5553b549df6c6313d109c689fbc928"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rasuvaeff/outbox/zipball/8f31178a1a5553b549df6c6313d109c689fbc928",
+                "reference": "8f31178a1a5553b549df6c6313d109c689fbc928",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "php": "8.3 - 8.6",
+                "psr/clock": "^1.0",
+                "psr/log": "^3.0"
+            },
+            "conflict": {
+                "rasuvaeff/yii3-outbox": "*"
+            },
+            "require-dev": {
+                "ergebnis/composer-normalize": "^2.51",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.17",
+                "rasuvaeff/property-testing-sim": "^0.1",
+                "rasuvaeff/property-testing-testo": "^1.0",
+                "rasuvaeff/rector-named-literals": "^1.0",
+                "rasuvaeff/understudy-testo": "^1.0",
+                "rector/rector": "^2.9.2",
+                "roave/backward-compatibility-check": "^8.0",
+                "testo/bridge-infection": "^0.1.6",
+                "testo/testo": "^0.10.25",
+                "vimeo/psalm": "^7.0"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-master": "0.1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Rasuvaeff\\Outbox\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Victor Razuvaev",
+                    "email": "rasuvaeff@gmail.com"
+                }
+            ],
+            "description": "Transactional outbox pattern: framework-agnostic core with claiming, retries and a batch processor",
+            "homepage": "https://github.com/rasuvaeff/outbox",
+            "keywords": [
+                "event-driven",
+                "message-queue",
+                "outbox",
+                "transactional"
+            ],
+            "support": {
+                "issues": "https://github.com/rasuvaeff/outbox/issues",
+                "source": "https://github.com/rasuvaeff/outbox"
+            },
+            "time": "2026-12-24T10:39:37+00:00",
+            "published-time": "2026-12-24T10:49:26+00:00"
+        },
+        {
+            "name": "rasuvaeff/outbox-webhooks-bridge",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rasuvaeff/outbox-webhooks-bridge.git",
+                "reference": "b306b0176f65a19b58d9af9ecbb6bcc4eb5dd391"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rasuvaeff/outbox-webhooks-bridge/zipball/b306b0176f65a19b58d9af9ecbb6bcc4eb5dd391",
+                "reference": "b306b0176f65a19b58d9af9ecbb6bcc4eb5dd391",
+                "shasum": ""
+            },
+            "require": {
+                "php": "8.3 - 8.6",
+                "rasuvaeff/outbox": "^0.1",
+                "rasuvaeff/webhooks": "^0.1"
+            },
+            "require-dev": {
+                "ergebnis/composer-normalize": "^2.51",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.17",
+                "rasuvaeff/property-testing-testo": "^1.0",
+                "rasuvaeff/rector-named-literals": "^1.0",
+                "rector/rector": "^2.9.2",
+                "roave/backward-compatibility-check": "^8.0",
+                "testo/bridge-infection": "^0.1.6",
+                "testo/testo": "^0.10.25",
+                "vimeo/psalm": "^7.0"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-master": "0.1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Rasuvaeff\\OutboxWebhooksBridge\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Victor Razuvaev",
+                    "email": "rasuvaeff@gmail.com"
+                }
+            ],
+            "description": "Bridge between rasuvaeff/outbox and rasuvaeff/webhooks for durable at-least-once webhook delivery",
+            "homepage": "https://github.com/rasuvaeff/outbox-webhooks-bridge",
+            "keywords": [
+                "Bridge",
+                "durable",
+                "outbox",
+                "webhooks"
+            ],
+            "support": {
+                "issues": "https://github.com/rasuvaeff/outbox-webhooks-bridge/issues",
+                "source": "https://github.com/rasuvaeff/outbox-webhooks-bridge"
+            },
+            "time": "2026-12-24T11:36:56+00:00",
+            "published-time": "2026-12-24T12:17:48+00:00"
         },
         {
             "name": "rasuvaeff/payments",
@@ -4545,38 +4698,119 @@
             "time": "2026-09-13T17:40:05+00:00"
         },
         {
-            "name": "rasuvaeff/yii3-ab-testing",
-            "version": "v2.1.1",
+            "name": "rasuvaeff/webhooks",
+            "version": "v0.1.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/rasuvaeff/yii3-ab-testing.git",
-                "reference": "b6d1073549ec18a6e628c08d716b5ad047c1df9f"
+                "url": "https://github.com/rasuvaeff/webhooks.git",
+                "reference": "76570de4ccae13a9a5db9b25d8856c84a896f35f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing/zipball/b6d1073549ec18a6e628c08d716b5ad047c1df9f",
-                "reference": "b6d1073549ec18a6e628c08d716b5ad047c1df9f",
+                "url": "https://api.github.com/repos/rasuvaeff/webhooks/zipball/76570de4ccae13a9a5db9b25d8856c84a896f35f",
+                "reference": "76570de4ccae13a9a5db9b25d8856c84a896f35f",
                 "shasum": ""
             },
             "require": {
-                "php": "8.3 - 8.5",
+                "ext-filter": "*",
+                "php": "8.3 - 8.6",
+                "psr/clock": "^1.0"
+            },
+            "conflict": {
+                "rasuvaeff/yii3-webhooks": "*"
+            },
+            "require-dev": {
+                "ergebnis/composer-normalize": "^2.51",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.17",
+                "rasuvaeff/pinned-http-client": "^1.1",
+                "rasuvaeff/property-testing-core": "^1.3",
+                "rasuvaeff/property-testing-sim": "^0.1",
+                "rasuvaeff/property-testing-testo": "^1.0",
+                "rasuvaeff/rector-named-literals": "^1.0",
+                "rector/rector": "^2.4",
+                "roave/backward-compatibility-check": "^8.0",
+                "testo/bridge-infection": "0.1.9",
+                "testo/testo": "^0.10.25",
+                "vimeo/psalm": "^7.0"
+            },
+            "suggest": {
+                "rasuvaeff/pinned-http-client": "PSR-18 client that resolves the host at delivery time, checks every address, pins the connection to them and never follows redirects: the SSRF-safe client for a WebhookDispatcher (see examples/dispatcher.php)"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-master": "0.1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Rasuvaeff\\Webhooks\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Victor Razuvaev",
+                    "email": "rasuvaeff@gmail.com"
+                }
+            ],
+            "description": "HMAC-signed webhook infrastructure — outbound signing, inbound verification, replay protection, retry policy",
+            "homepage": "https://github.com/rasuvaeff/webhooks",
+            "keywords": [
+                "hmac",
+                "replay-protection",
+                "signature",
+                "webhook"
+            ],
+            "support": {
+                "issues": "https://github.com/rasuvaeff/webhooks/issues",
+                "source": "https://github.com/rasuvaeff/webhooks"
+            },
+            "time": "2026-12-24T10:39:40+00:00",
+            "published-time": "2026-12-24T10:49:35+00:00"
+        },
+        {
+            "name": "rasuvaeff/yii3-ab-testing",
+            "version": "v2.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rasuvaeff/yii3-ab-testing.git",
+                "reference": "5d0882cdd5926a3bb9dc86b546c89da6cbe08272"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing/zipball/5d0882cdd5926a3bb9dc86b546c89da6cbe08272",
+                "reference": "5d0882cdd5926a3bb9dc86b546c89da6cbe08272",
+                "shasum": ""
+            },
+            "require": {
+                "php": "8.3 - 8.6",
                 "psr/clock": "^1.0",
                 "psr/log": "^3.0"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
                 "friendsofphp/php-cs-fixer": "^3.95",
-                "infection/infection": "^0.33",
+                "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
                 "ramsey/uuid": "^4.7",
-                "rasuvaeff/property-testing-testo": "^0.6",
+                "rasuvaeff/property-testing-testo": "^1.0",
                 "rasuvaeff/rector-named-literals": "^1.0",
+                "rasuvaeff/understudy-testo": "^1.0",
                 "rector/rector": "^2.4",
                 "roave/backward-compatibility-check": "^8.0",
                 "symfony/uid": "^6.4 || ^7.0",
                 "testo/bridge-infection": "^0.1.6",
                 "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16",
+                "vimeo/psalm": "^7.0",
                 "yiisoft/di": "^1.2.1",
                 "yiisoft/test-support": "^3.0"
             },
@@ -4625,7 +4859,8 @@
                 "issues": "https://github.com/rasuvaeff/yii3-ab-testing/issues",
                 "source": "https://github.com/rasuvaeff/yii3-ab-testing"
             },
-            "time": "2026-09-02T10:51:43+00:00"
+            "time": "2026-11-23T08:59:43+00:00",
+            "published-time": "2026-11-23T08:59:51+00:00"
         },
         {
             "name": "rasuvaeff/yii3-ab-testing-clickhouse",
@@ -4707,41 +4942,41 @@
         },
         {
             "name": "rasuvaeff/yii3-ab-testing-outbox",
-            "version": "v3.0.1",
+            "version": "v4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-ab-testing-outbox.git",
-                "reference": "2d06ef2ba80d3fee598c4ec5fa4233ec248fd1f8"
+                "reference": "9f2371d5731567f8418916fcff976f95a366a049"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing-outbox/zipball/2d06ef2ba80d3fee598c4ec5fa4233ec248fd1f8",
-                "reference": "2d06ef2ba80d3fee598c4ec5fa4233ec248fd1f8",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing-outbox/zipball/9f2371d5731567f8418916fcff976f95a366a049",
+                "reference": "9f2371d5731567f8418916fcff976f95a366a049",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "php": "8.3 - 8.5",
                 "psr/clock": "^1.0",
-                "rasuvaeff/yii3-ab-testing": "^2.0",
-                "rasuvaeff/yii3-outbox": "^1.2"
+                "rasuvaeff/outbox": "^0.1",
+                "rasuvaeff/yii3-ab-testing": "^2.0"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
                 "friendsofphp/php-cs-fixer": "^3.95",
                 "guzzlehttp/guzzle": "^7.9",
-                "infection/infection": "^0.33",
+                "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
                 "rasuvaeff/clickhouse-toolkit": "^1.6",
                 "rasuvaeff/rector-named-literals": "^1.0",
                 "rasuvaeff/yii3-ab-testing-clickhouse": "^2.0",
-                "rasuvaeff/yii3-outbox-clickhouse": "^1.2",
-                "rasuvaeff/yii3-outbox-db": "^2.0",
+                "rasuvaeff/yii3-outbox-clickhouse": "^2.0",
+                "rasuvaeff/yii3-outbox-db": "^3.0",
                 "rector/rector": "^2.4",
                 "roave/backward-compatibility-check": "^8.0",
                 "testo/bridge-infection": "^0.1.6",
                 "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16",
+                "vimeo/psalm": "^7.0",
                 "yiisoft/cache": "^3.2",
                 "yiisoft/db": "^2.0",
                 "yiisoft/db-migration": "^2.0",
@@ -4755,6 +4990,9 @@
             "extra": {
                 "skills": {
                     "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-master": "4.x-dev"
                 },
                 "config-plugin": {
                     "di": "di.php",
@@ -4792,7 +5030,8 @@
                 "issues": "https://github.com/rasuvaeff/yii3-ab-testing-outbox/issues",
                 "source": "https://github.com/rasuvaeff/yii3-ab-testing-outbox"
             },
-            "time": "2026-10-15T14:45:45+00:00"
+            "time": "2026-12-24T11:37:16+00:00",
+            "published-time": "2026-12-24T11:45:12+00:00"
         },
         {
             "name": "rasuvaeff/yii3-ab-testing-web",
@@ -6752,114 +6991,42 @@
             "time": "2026-09-25T18:13:33+00:00"
         },
         {
-            "name": "rasuvaeff/yii3-outbox",
-            "version": "v1.8.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/rasuvaeff/yii3-outbox.git",
-                "reference": "2a8af24f1711809fa2e3b9be2b96f0d246156f34"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-outbox/zipball/2a8af24f1711809fa2e3b9be2b96f0d246156f34",
-                "reference": "2a8af24f1711809fa2e3b9be2b96f0d246156f34",
-                "shasum": ""
-            },
-            "require": {
-                "ext-json": "*",
-                "php": "8.3 - 8.5",
-                "psr/clock": "^1.0",
-                "psr/log": "^3.0"
-            },
-            "require-dev": {
-                "ergebnis/composer-normalize": "^2.51",
-                "friendsofphp/php-cs-fixer": "^3.95",
-                "infection/infection": "^0.35",
-                "maglnet/composer-require-checker": "^4.17",
-                "rasuvaeff/property-testing-testo": "^1.0",
-                "rasuvaeff/rector-named-literals": "^1.0",
-                "rasuvaeff/understudy-testo": "^1.0",
-                "rector/rector": "^2.4",
-                "roave/backward-compatibility-check": "^8.0",
-                "testo/bridge-infection": "^0.1.6",
-                "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16"
-            },
-            "type": "library",
-            "extra": {
-                "skills": {
-                    "source": "resources/skills"
-                },
-                "branch-alias": {
-                    "dev-master": "1.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Rasuvaeff\\Yii3Outbox\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Victor Razuvaev",
-                    "email": "rasuvaeff@gmail.com"
-                }
-            ],
-            "description": "Transactional outbox pattern for Yii3",
-            "homepage": "https://github.com/rasuvaeff/yii3-outbox",
-            "keywords": [
-                "event-driven",
-                "message-queue",
-                "outbox",
-                "transactional",
-                "yii3"
-            ],
-            "support": {
-                "issues": "https://github.com/rasuvaeff/yii3-outbox/issues",
-                "source": "https://github.com/rasuvaeff/yii3-outbox"
-            },
-            "time": "2026-10-03T09:38:26+00:00"
-        },
-        {
             "name": "rasuvaeff/yii3-outbox-clickhouse",
-            "version": "v1.6.1",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-outbox-clickhouse.git",
-                "reference": "5984690ad63b3f124039f612a185b890c7fb926e"
+                "reference": "04923675af266efa1ea379f21bec3e999db34bd3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-outbox-clickhouse/zipball/5984690ad63b3f124039f612a185b890c7fb926e",
-                "reference": "5984690ad63b3f124039f612a185b890c7fb926e",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-outbox-clickhouse/zipball/04923675af266efa1ea379f21bec3e999db34bd3",
+                "reference": "04923675af266efa1ea379f21bec3e999db34bd3",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "php": "8.3 - 8.5",
+                "php": "8.3 - 8.6",
                 "psr/clock": "^1.0",
                 "psr/log": "^3.0",
                 "rasuvaeff/clickhouse-toolkit": "^1.6",
-                "rasuvaeff/yii3-outbox": "^1.6",
+                "rasuvaeff/outbox": "^0.1",
                 "symfony/console": "^6.4 || ^7.0"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
                 "friendsofphp/php-cs-fixer": "^3.95",
                 "guzzlehttp/guzzle": "^7.9",
-                "infection/infection": "^0.33",
+                "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
-                "rasuvaeff/property-testing-testo": "^0.6",
+                "rasuvaeff/property-testing-testo": "^1.0",
                 "rasuvaeff/rector-named-literals": "^1.0",
-                "rector/rector": "^2.4",
+                "rasuvaeff/understudy-testo": "^1.0",
+                "rector/rector": "^2.9.2",
                 "roave/backward-compatibility-check": "^8.0",
                 "testo/bridge-infection": "^0.1.6",
                 "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16",
+                "vimeo/psalm": "^7.0",
                 "yiisoft/test-support": "^3.1"
             },
             "suggest": {
@@ -6868,7 +7035,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.x-dev"
+                    "dev-master": "2.x-dev"
                 },
                 "config-plugin": {
                     "di": "di.php",
@@ -6907,26 +7074,27 @@
                 "issues": "https://github.com/rasuvaeff/yii3-outbox-clickhouse/issues",
                 "source": "https://github.com/rasuvaeff/yii3-outbox-clickhouse"
             },
-            "time": "2026-09-18T10:11:02+00:00"
+            "time": "2026-12-24T11:27:56+00:00",
+            "published-time": "2026-12-24T11:32:44+00:00"
         },
         {
             "name": "rasuvaeff/yii3-outbox-db",
-            "version": "v2.6.1",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-outbox-db.git",
-                "reference": "43422b1fa2aeb672f9bba3332ed64a3e9d14ce6b"
+                "reference": "ff94b72d80a1e0306ed959a94b759dc13c40c09f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-outbox-db/zipball/43422b1fa2aeb672f9bba3332ed64a3e9d14ce6b",
-                "reference": "43422b1fa2aeb672f9bba3332ed64a3e9d14ce6b",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-outbox-db/zipball/ff94b72d80a1e0306ed959a94b759dc13c40c09f",
+                "reference": "ff94b72d80a1e0306ed959a94b759dc13c40c09f",
                 "shasum": ""
             },
             "require": {
                 "php": "8.3 - 8.5",
                 "psr/clock": "^1.0",
-                "rasuvaeff/yii3-outbox": "^1.8",
+                "rasuvaeff/outbox": "^0.1",
                 "symfony/console": "^6.4 || ^7.0",
                 "yiisoft/db": "^2.0",
                 "yiisoft/db-migration": "^2.1"
@@ -6936,13 +7104,15 @@
                 "friendsofphp/php-cs-fixer": "^3.95",
                 "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
+                "rasuvaeff/outbox-testing": "^0.1",
                 "rasuvaeff/property-testing-testo": "^1.0",
                 "rasuvaeff/rector-named-literals": "^1.0",
-                "rector/rector": "^2.4",
+                "rasuvaeff/understudy-testo": "^1.2",
+                "rector/rector": "^2.9.2",
                 "roave/backward-compatibility-check": "^8.0",
                 "testo/bridge-infection": "^0.1.6",
                 "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16",
+                "vimeo/psalm": "^7.0",
                 "yiisoft/cache": "^3.2",
                 "yiisoft/db-mysql": "^2.0",
                 "yiisoft/db-pgsql": "^2.0",
@@ -6953,7 +7123,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "2.x-dev"
+                    "dev-master": "3.x-dev"
                 },
                 "config-plugin": {
                     "di": "di.php",
@@ -6992,75 +7162,8 @@
                 "issues": "https://github.com/rasuvaeff/yii3-outbox-db/issues",
                 "source": "https://github.com/rasuvaeff/yii3-outbox-db"
             },
-            "time": "2026-10-14T18:48:11+00:00"
-        },
-        {
-            "name": "rasuvaeff/yii3-outbox-webhooks-bridge",
-            "version": "v1.2.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/rasuvaeff/yii3-outbox-webhooks-bridge.git",
-                "reference": "fe39b6c0a753243f47d641c3c1f2b6792c401337"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-outbox-webhooks-bridge/zipball/fe39b6c0a753243f47d641c3c1f2b6792c401337",
-                "reference": "fe39b6c0a753243f47d641c3c1f2b6792c401337",
-                "shasum": ""
-            },
-            "require": {
-                "php": "8.3 - 8.5",
-                "rasuvaeff/yii3-outbox": "^1.7",
-                "rasuvaeff/yii3-webhooks": "^1.0 || ^2.0"
-            },
-            "require-dev": {
-                "ergebnis/composer-normalize": "^2.51",
-                "friendsofphp/php-cs-fixer": "^3.95",
-                "infection/infection": "^0.35",
-                "maglnet/composer-require-checker": "^4.17",
-                "rasuvaeff/property-testing-testo": "^1.0",
-                "rasuvaeff/rector-named-literals": "^1.0",
-                "rector/rector": "^2.4",
-                "roave/backward-compatibility-check": "^8.0",
-                "testo/bridge-infection": "^0.1.6",
-                "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "1.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Rasuvaeff\\Yii3OutboxWebhooksBridge\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Victor Razuvaev",
-                    "email": "rasuvaeff@gmail.com"
-                }
-            ],
-            "description": "Bridge between yii3-outbox and yii3-webhooks for durable at-least-once webhook delivery",
-            "homepage": "https://github.com/rasuvaeff/yii3-outbox-webhooks-bridge",
-            "keywords": [
-                "Bridge",
-                "durable",
-                "outbox",
-                "webhooks",
-                "yii3"
-            ],
-            "support": {
-                "issues": "https://github.com/rasuvaeff/yii3-outbox-webhooks-bridge/issues",
-                "source": "https://github.com/rasuvaeff/yii3-outbox-webhooks-bridge"
-            },
-            "time": "2026-10-17T01:10:54+00:00"
+            "time": "2026-12-24T11:27:50+00:00",
+            "published-time": "2026-12-24T11:32:42+00:00"
         },
         {
             "name": "rasuvaeff/yii3-recaptcha",
@@ -7925,113 +8028,50 @@
             "time": "2026-08-23T07:13:06+00:00"
         },
         {
-            "name": "rasuvaeff/yii3-webhooks",
-            "version": "v2.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/rasuvaeff/yii3-webhooks.git",
-                "reference": "86994b74566633c1ffa52ed9d191213147142a9a"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-webhooks/zipball/86994b74566633c1ffa52ed9d191213147142a9a",
-                "reference": "86994b74566633c1ffa52ed9d191213147142a9a",
-                "shasum": ""
-            },
-            "require": {
-                "ext-filter": "*",
-                "php": "8.3 - 8.5",
-                "psr/clock": "^1.0"
-            },
-            "require-dev": {
-                "ergebnis/composer-normalize": "^2.51",
-                "friendsofphp/php-cs-fixer": "^3.95",
-                "infection/infection": "^0.33",
-                "maglnet/composer-require-checker": "^4.17",
-                "rasuvaeff/property-testing-testo": "^0.6",
-                "rasuvaeff/rector-named-literals": "^1.0",
-                "rector/rector": "^2.4",
-                "roave/backward-compatibility-check": "^8.0",
-                "testo/bridge-infection": "0.1.6",
-                "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16",
-                "yiisoft/test-support": "^3.2"
-            },
-            "type": "library",
-            "extra": {
-                "skills": {
-                    "source": "resources/skills"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Rasuvaeff\\Yii3Webhooks\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Victor Razuvaev",
-                    "email": "rasuvaeff@gmail.com"
-                }
-            ],
-            "description": "HMAC-signed webhook infrastructure for Yii3 — outbound signing, inbound verification, replay protection, retry policy",
-            "homepage": "https://github.com/rasuvaeff/yii3-webhooks",
-            "keywords": [
-                "hmac",
-                "replay-protection",
-                "signature",
-                "webhook",
-                "yii3"
-            ],
-            "support": {
-                "issues": "https://github.com/rasuvaeff/yii3-webhooks/issues",
-                "source": "https://github.com/rasuvaeff/yii3-webhooks"
-            },
-            "time": "2026-08-22T12:44:41+00:00"
-        },
-        {
             "name": "rasuvaeff/yii3-webhooks-db",
-            "version": "v3.0.0",
+            "version": "v5.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-webhooks-db.git",
-                "reference": "8505b1f8c58bec78c9556bbd9c732f3ec05c0d50"
+                "reference": "7995e7c96048716ecf1ee045f31aad66ec2e8d90"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-webhooks-db/zipball/8505b1f8c58bec78c9556bbd9c732f3ec05c0d50",
-                "reference": "8505b1f8c58bec78c9556bbd9c732f3ec05c0d50",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-webhooks-db/zipball/7995e7c96048716ecf1ee045f31aad66ec2e8d90",
+                "reference": "7995e7c96048716ecf1ee045f31aad66ec2e8d90",
                 "shasum": ""
             },
             "require": {
                 "php": "8.3 - 8.5",
                 "psr/clock": "^1.0",
-                "rasuvaeff/yii3-webhooks": "^2.0",
+                "rasuvaeff/webhooks": "^0.1",
                 "yiisoft/db": "^2.0",
                 "yiisoft/db-migration": "^2.1"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
                 "friendsofphp/php-cs-fixer": "^3.95",
-                "infection/infection": "^0.33",
+                "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
                 "rasuvaeff/rector-named-literals": "^1.0",
+                "rasuvaeff/understudy-testo": "^1.0",
                 "rector/rector": "^2.4",
                 "roave/backward-compatibility-check": "^8.0",
                 "testo/bridge-infection": "^0.1.6",
                 "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16",
+                "vimeo/psalm": "^7.0",
                 "yiisoft/cache": "^3.2",
+                "yiisoft/db-mysql": "^2.0",
+                "yiisoft/db-pgsql": "^2.0",
                 "yiisoft/db-sqlite": "^2.0",
                 "yiisoft/injector": "^1.2",
                 "yiisoft/test-support": "^3.1"
             },
             "type": "library",
             "extra": {
+                "branch-alias": {
+                    "dev-master": "5.x-dev"
+                },
                 "config-plugin": {
                     "di": "di.php",
                     "params": "params.php"
@@ -8068,7 +8108,8 @@
                 "issues": "https://github.com/rasuvaeff/yii3-webhooks-db/issues",
                 "source": "https://github.com/rasuvaeff/yii3-webhooks-db"
             },
-            "time": "2026-08-22T13:16:03+00:00"
+            "time": "2026-12-24T11:07:00+00:00",
+            "published-time": "2026-12-24T11:11:32+00:00"
         },
         {
             "name": "rasuvaeff/yii3-workflow",
@@ -8306,7 +8347,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-01-30T11:07:54+00:00"
+            "time": "2025-01-30T11:07:54+00:00",
+            "published-time": "2025-01-30T11:09:03+00:00"
         },
         {
             "name": "swagger-api/swagger-ui",
@@ -8371,16 +8413,16 @@
         },
         {
             "name": "symfony/console",
-            "version": "v7.4.23",
+            "version": "v7.4.27",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/console.git",
-                "reference": "81957c2440c05c962fe8291f318de6e85f8db330"
+                "reference": "a5f72697a935ddf0a5ed58ce61f457a8a5c796e6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/console/zipball/81957c2440c05c962fe8291f318de6e85f8db330",
-                "reference": "81957c2440c05c962fe8291f318de6e85f8db330",
+                "url": "https://api.github.com/repos/symfony/console/zipball/a5f72697a935ddf0a5ed58ce61f457a8a5c796e6",
+                "reference": "a5f72697a935ddf0a5ed58ce61f457a8a5c796e6",
                 "shasum": ""
             },
             "require": {
@@ -8445,7 +8487,7 @@
                 "terminal"
             ],
             "support": {
-                "source": "https://github.com/symfony/console/tree/v7.4.23"
+                "source": "https://github.com/symfony/console/tree/v7.4.27"
             },
             "funding": [
                 {
@@ -8465,7 +8507,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-03T21:47:07+00:00"
+            "time": "2026-12-15T12:39:00+00:00",
+            "published-time": "2026-12-16T08:29:45+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -8783,16 +8826,16 @@
         },
         {
             "name": "symfony/options-resolver",
-            "version": "v8.1.0",
+            "version": "v8.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/options-resolver.git",
-                "reference": "88f9c561f678a02d54b897014049fa839e33ff82"
+                "reference": "0a2aa769aced59924bbf5a370aa3def83c836a0f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/options-resolver/zipball/88f9c561f678a02d54b897014049fa839e33ff82",
-                "reference": "88f9c561f678a02d54b897014049fa839e33ff82",
+                "url": "https://api.github.com/repos/symfony/options-resolver/zipball/0a2aa769aced59924bbf5a370aa3def83c836a0f",
+                "reference": "0a2aa769aced59924bbf5a370aa3def83c836a0f",
                 "shasum": ""
             },
             "require": {
@@ -8830,7 +8873,7 @@
                 "options"
             ],
             "support": {
-                "source": "https://github.com/symfony/options-resolver/tree/v8.1.0"
+                "source": "https://github.com/symfony/options-resolver/tree/v8.2.0"
             },
             "funding": [
                 {
@@ -8850,7 +8893,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-05-29T05:06:50+00:00"
+            "time": "2026-11-06T11:00:24+00:00",
+            "published-time": "2026-11-28T12:11:55+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -8938,16 +8982,16 @@
         },
         {
             "name": "symfony/polyfill-intl-grapheme",
-            "version": "v1.43.3",
+            "version": "v1.44.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/polyfill-intl-grapheme.git",
-                "reference": "5a8f33c87aeecffce24e721b5064fab05f4becf8"
+                "reference": "68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-intl-grapheme/zipball/5a8f33c87aeecffce24e721b5064fab05f4becf8",
-                "reference": "5a8f33c87aeecffce24e721b5064fab05f4becf8",
+                "url": "https://api.github.com/repos/symfony/polyfill-intl-grapheme/zipball/68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9",
+                "reference": "68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9",
                 "shasum": ""
             },
             "require": {
@@ -8996,7 +9040,7 @@
                 "shim"
             ],
             "support": {
-                "source": "https://github.com/symfony/polyfill-intl-grapheme/tree/v1.43.3"
+                "source": "https://github.com/symfony/polyfill-intl-grapheme/tree/v1.44.1"
             },
             "funding": [
                 {
@@ -9016,7 +9060,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-15T09:18:53+00:00"
+            "time": "2026-12-05T12:29:26+00:00",
+            "published-time": "2026-12-05T15:40:28+00:00"
         },
         {
             "name": "symfony/polyfill-intl-idn",
@@ -9611,20 +9656,21 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-20T17:38:25+00:00"
+            "time": "2026-10-20T17:38:25+00:00",
+            "published-time": "2026-11-04T11:25:33+00:00"
         },
         {
             "name": "symfony/string",
-            "version": "v8.1.10",
+            "version": "v8.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/string.git",
-                "reference": "6c6110979c0150393bbb336170e286d51ab4d76c"
+                "reference": "ec5772c79eb8ed2d3467b88ba407f25bec5e1c43"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/string/zipball/6c6110979c0150393bbb336170e286d51ab4d76c",
-                "reference": "6c6110979c0150393bbb336170e286d51ab4d76c",
+                "url": "https://api.github.com/repos/symfony/string/zipball/ec5772c79eb8ed2d3467b88ba407f25bec5e1c43",
+                "reference": "ec5772c79eb8ed2d3467b88ba407f25bec5e1c43",
                 "shasum": ""
             },
             "require": {
@@ -9681,7 +9727,7 @@
                 "utf8"
             ],
             "support": {
-                "source": "https://github.com/symfony/string/tree/v8.1.10"
+                "source": "https://github.com/symfony/string/tree/v8.2.2"
             },
             "funding": [
                 {
@@ -9701,7 +9747,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-23T17:06:53+00:00"
+            "time": "2026-12-15T16:58:10+00:00",
+            "published-time": "2026-12-16T08:39:13+00:00"
         },
         {
             "name": "symfony/uid",
@@ -10301,28 +10348,32 @@
         },
         {
             "name": "yiisoft/arrays",
-            "version": "3.2.1",
+            "version": "3.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/arrays.git",
-                "reference": "8efada90e4fd540b3da476779bc1b7bd9319b62f"
+                "reference": "f34b310f04ad5aa35e3f159d6191edea0be2b3f8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/arrays/zipball/8efada90e4fd540b3da476779bc1b7bd9319b62f",
-                "reference": "8efada90e4fd540b3da476779bc1b7bd9319b62f",
+                "url": "https://api.github.com/repos/yiisoft/arrays/zipball/f34b310f04ad5aa35e3f159d6191edea0be2b3f8",
+                "reference": "f34b310f04ad5aa35e3f159d6191edea0be2b3f8",
                 "shasum": ""
             },
             "require": {
-                "php": "8.1 - 8.5",
+                "php": "8.1 - 8.6",
                 "yiisoft/strings": "^2.6"
             },
             "require-dev": {
                 "bamarni/composer-bin-plugin": "^1.8.2",
+                "friendsofphp/php-cs-fixer": "^3.95.27",
                 "phpbench/phpbench": "^1.4.1",
+                "phpstan/phpstan": "^2.3",
                 "phpunit/phpunit": "^10.5.48",
-                "rector/rector": "^2.1.2",
-                "spatie/phpunit-watcher": "^1.24"
+                "rector/rector": "^2.7.0",
+                "shipmonk/composer-dependency-analyser": "^1.8",
+                "spatie/phpunit-watcher": "^1.24",
+                "yiisoft/code-style": "^1.1.0"
             },
             "type": "library",
             "extra": {
@@ -10366,7 +10417,8 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2025-11-26T12:25:21+00:00"
+            "time": "2026-11-13T11:52:14+00:00",
+            "published-time": "2026-11-13T11:52:35+00:00"
         },
         {
             "name": "yiisoft/assets",
@@ -10938,30 +10990,33 @@
         },
         {
             "name": "yiisoft/data",
-            "version": "2.0.0",
+            "version": "2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/data.git",
-                "reference": "12c4127fa6c2cd2c144212f841e01ab95c5a7796"
+                "reference": "0db410a03c98a0ed38b260dbfeffffe451679faf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/data/zipball/12c4127fa6c2cd2c144212f841e01ab95c5a7796",
-                "reference": "12c4127fa6c2cd2c144212f841e01ab95c5a7796",
+                "url": "https://api.github.com/repos/yiisoft/data/zipball/0db410a03c98a0ed38b260dbfeffffe451679faf",
+                "reference": "0db410a03c98a0ed38b260dbfeffffe451679faf",
                 "shasum": ""
             },
             "require": {
                 "ext-mbstring": "*",
-                "php": "8.1 - 8.5",
+                "php": "8.1 - 8.6",
                 "yiisoft/arrays": "^3.0"
             },
             "require-dev": {
                 "bamarni/composer-bin-plugin": "^1.8.3",
-                "friendsofphp/php-cs-fixer": "^3.91.3",
-                "maglnet/composer-require-checker": "^4.7.1",
+                "ext-ctype": "*",
+                "friendsofphp/php-cs-fixer": "^3.95.27",
+                "phpstan/phpstan": "^2.3",
                 "phpunit/phpunit": "^10.5.60",
-                "rector/rector": "^2.2.14",
-                "spatie/phpunit-watcher": "^1.24"
+                "rector/rector": "^2.7.0",
+                "shipmonk/composer-dependency-analyser": "^1.8",
+                "spatie/phpunit-watcher": "^1.24",
+                "yiisoft/code-style": "^1.1"
             },
             "type": "library",
             "extra": {
@@ -11008,7 +11063,8 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2025-12-13T15:25:47+00:00"
+            "time": "2026-11-28T08:17:57+00:00",
+            "published-time": "2026-11-28T08:18:53+00:00"
         },
         {
             "name": "yiisoft/data-response",
@@ -11192,16 +11248,16 @@
         },
         {
             "name": "yiisoft/db-migration",
-            "version": "2.1.1",
+            "version": "2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/db-migration.git",
-                "reference": "3745becad0a67d208838c4eb63a8ba99595340cd"
+                "reference": "2cab728c11e96baa53f1bbb5c4825a2d52e3010e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/db-migration/zipball/3745becad0a67d208838c4eb63a8ba99595340cd",
-                "reference": "3745becad0a67d208838c4eb63a8ba99595340cd",
+                "url": "https://api.github.com/repos/yiisoft/db-migration/zipball/2cab728c11e96baa53f1bbb5c4825a2d52e3010e",
+                "reference": "2cab728c11e96baa53f1bbb5c4825a2d52e3010e",
                 "shasum": ""
             },
             "require": {
@@ -11212,6 +11268,7 @@
             },
             "require-dev": {
                 "bamarni/composer-bin-plugin": "^1.9.1",
+                "ext-tokenizer": "*",
                 "friendsofphp/php-cs-fixer": "^3.95.1",
                 "phpunit/phpunit": "^10.5.63",
                 "psr/container": "^2.0",
@@ -11220,6 +11277,7 @@
                 "rector/rector": "^2.4.2",
                 "shipmonk/composer-dependency-analyser": "^1.8",
                 "yiisoft/db-sqlite": "^2.0",
+                "yiisoft/definitions": "^3.4.1",
                 "yiisoft/di": "^1.4.1",
                 "yiisoft/files": "^2.1",
                 "yiisoft/psr-dummy-provider": "^1.0.2",
@@ -11278,7 +11336,8 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-08-10T07:08:12+00:00"
+            "time": "2026-10-18T14:18:35+00:00",
+            "published-time": "2026-10-18T14:19:05+00:00"
         },
         {
             "name": "yiisoft/db-pgsql",
@@ -18062,7 +18121,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-08T21:09:11+00:00"
+            "time": "2026-10-08T21:09:11+00:00",
+            "published-time": "2026-10-08T21:09:23+00:00"
         },
         {
             "name": "rasuvaeff/mutation-history",

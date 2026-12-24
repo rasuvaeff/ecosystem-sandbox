@@ -9,9 +9,9 @@ use App\Domain\Shared\TableNames;
 use App\Environment;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
+use Rasuvaeff\OutboxWebhooksBridge\UrlMasker;
 use Rasuvaeff\Schema\Schema;
 use Rasuvaeff\Schema\Unknown;
-use Rasuvaeff\Yii3OutboxWebhooksBridge\UrlMasker;
 use Yiisoft\Db\Connection\ConnectionInterface;
 use Yiisoft\Db\Query\Query;
 

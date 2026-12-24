@@ -11,9 +11,9 @@ use App\Domain\Ordering\OrderId;
 use App\Domain\Payments\Exception\ChargeRejectedException;
 use App\Domain\Payments\Exception\GatewayUnavailableException;
 use App\Infrastructure\Shared\Outbox\IntegrationMessages;
-use Rasuvaeff\Yii3Outbox\OutboxMessage;
-use Rasuvaeff\Yii3Outbox\PublisherInterface;
-use Rasuvaeff\Yii3Outbox\PublishException;
+use Rasuvaeff\Outbox\OutboxMessage;
+use Rasuvaeff\Outbox\PublisherInterface;
+use Rasuvaeff\Outbox\PublishException;
 
 /**
  * The reconciliation step of the payment saga, taken by the payment worker.

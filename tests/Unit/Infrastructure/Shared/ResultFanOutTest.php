@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Infrastructure\Shared;
 
 use App\Infrastructure\Shared\Outbox\ResultFanOut;
+use Rasuvaeff\Outbox\OutboxMessage;
+use Rasuvaeff\Outbox\PublisherInterface;
+use Rasuvaeff\Outbox\PublishException;
 use Rasuvaeff\PropertyTesting\ArbitraryInterface;
 use Rasuvaeff\PropertyTesting\Classify;
 use Rasuvaeff\PropertyTesting\Gen;
 use Rasuvaeff\PropertyTesting\Property;
 use Rasuvaeff\Understudy\Arg;
 use Rasuvaeff\Understudy\Understudy;
-use Rasuvaeff\Yii3Outbox\OutboxMessage;
-use Rasuvaeff\Yii3Outbox\PublisherInterface;
-use Rasuvaeff\Yii3Outbox\PublishException;
 use Testo\Assert;
 use Testo\Codecov\Covers;
 use Testo\Test;

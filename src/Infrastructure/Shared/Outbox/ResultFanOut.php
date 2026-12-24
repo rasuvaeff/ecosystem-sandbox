@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Shared\Outbox;
 
-use Rasuvaeff\Yii3Outbox\OutboxMessage;
-use Rasuvaeff\Yii3Outbox\PublisherInterface;
-use Rasuvaeff\Yii3Outbox\PublishException;
+use Rasuvaeff\Outbox\OutboxMessage;
+use Rasuvaeff\Outbox\PublisherInterface;
+use Rasuvaeff\Outbox\PublishException;
 
 /**
  * One outbox message, several subscribers. The outbox hands a message to one

@@ -7,12 +7,12 @@ namespace App\Infrastructure\Ordering\Webhook;
 use GuzzleHttp\Psr7\HttpFactory;
 use Psr\Clock\ClockInterface;
 use Psr\Http\Client\ClientInterface;
-use Rasuvaeff\Yii3Webhooks\WebhookDelivery;
-use Rasuvaeff\Yii3Webhooks\WebhookDeliveryStatus;
-use Rasuvaeff\Yii3Webhooks\WebhookDispatcher;
-use Rasuvaeff\Yii3Webhooks\WebhookEndpoint;
-use Rasuvaeff\Yii3Webhooks\WebhookEvent;
-use Rasuvaeff\Yii3Webhooks\WebhookSigner;
+use Rasuvaeff\Webhooks\WebhookDelivery;
+use Rasuvaeff\Webhooks\WebhookDeliveryStatus;
+use Rasuvaeff\Webhooks\WebhookDispatcher;
+use Rasuvaeff\Webhooks\WebhookEndpoint;
+use Rasuvaeff\Webhooks\WebhookEvent;
+use Rasuvaeff\Webhooks\WebhookSigner;
 
 /**
  * Sends one signed webhook over PSR-18. A non-2xx answer or a transport error
@@ -27,23 +27,20 @@ final readonly class HttpWebhookDispatcher implements WebhookDispatcher
         private ClockInterface $clock,
     ) {}
 
-    public function dispatch(WebhookEvent $event, WebhookEndpoint $endpoint): WebhookDelivery
+    public function dispatch(WebhookEvent $event, WebhookEndpoint $endpoint, WebhookDelivery $delivery): WebhookDelivery
     {
         $now = $this->clock->now();
-        $delivery = WebhookDelivery::create(event: $event, endpoint: $endpoint, createdAt: $now);
-        $signature = $this->signer->sign(
-            payload: $event->getPayload(),
-            secret: $endpoint->getSecret(),
-            timestamp: $now->getTimestamp(),
-            eventId: $event->getId(),
-        );
         $request = $this->factory
             ->createRequest(method: 'POST', uri: $endpoint->getUrl())
             ->withHeader('Content-Type', 'application/json')
-            ->withHeader('X-Webhook-Signature', $signature->toHeaderValue())
             ->withHeader('X-Webhook-Event', $event->getType())
-            ->withHeader('X-Webhook-Id', $event->getId())
             ->withBody($this->factory->createStream($event->getPayload()));
+
+        // the signer knows the header names and the format; the id travels in
+        // one of the headers it returns
+        foreach ($this->signer->sign(event: $event, endpoint: $endpoint, at: $now) as $name => $value) {
+            $request = $request->withHeader($name, $value);
+        }
 
         try {
             $response = $this->client->sendRequest($request);

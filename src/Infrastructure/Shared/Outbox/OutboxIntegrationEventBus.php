@@ -6,10 +6,10 @@ namespace App\Infrastructure\Shared\Outbox;
 
 use App\Application\Shared\Integration\IntegrationEvent;
 use App\Application\Shared\Integration\IntegrationEventBus;
-use Rasuvaeff\Yii3Outbox\Outbox;
+use Rasuvaeff\Outbox\Outbox;
 
 /**
- * Integration events as outbox rows (yii3-outbox), written on the caller's
+ * Integration events as outbox rows (rasuvaeff/outbox), written on the caller's
  * connection: inside the transaction that changed the state, the row exists
  * exactly when the change does.
  */

@@ -118,7 +118,7 @@ settings-smoke: $(VENDOR) ## yii3-settings typed runtime configuration
 utm-smoke: $(VENDOR) ## yii3-utm attribution journal and event deduplication
 	$(COMPOSE) run --rm app php bin/utm-smoke.php
 
-webhook-smoke: $(VENDOR) ## yii3-webhooks with the outbox bridge: HMAC signature, retry after a 500
+webhook-smoke: $(VENDOR) ## rasuvaeff/webhooks with the outbox bridge: HMAC signature, retry after a 500
 	$(COMPOSE) run --rm app php bin/webhook-smoke.php
 
 webhook-http-smoke: ## signed webhook delivery to the webhook mock over HTTP
