@@ -78,7 +78,7 @@ docker compose run --rm --no-deps app php -l <file>
   `ProblemDetails` outside, a 400 problem response lost the header while a 404
   from the action kept it). Maintenance stays before idempotency so no claim is
   written to storage while the application is down — a precaution, not a
-  provable invariant: `yii3-idempotency` caches only 2xx responses, so a 503
+  provable invariant: `rasuvaeff/idempotency` caches only 2xx responses, so a 503
   releases the claim in either order (swapping the two leaves
   `simulate-maintenance` green). Each position is commented in
   `config/web/di/application.php`; what the targets really assert is listed in

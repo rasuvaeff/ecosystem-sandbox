@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "248ec32255f7d8937c242c494a914e0d",
+    "content-hash": "3306161ac6cecac25a62c4e542221b31",
     "packages": [
         {
             "name": "alexkart/curl-builder",
@@ -3746,6 +3746,87 @@
             "time": "2026-08-21T20:07:15+00:00"
         },
         {
+            "name": "rasuvaeff/idempotency",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rasuvaeff/idempotency.git",
+                "reference": "5398ad415362d62f0fb6e7e1098d0b4ba7176ff6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rasuvaeff/idempotency/zipball/5398ad415362d62f0fb6e7e1098d0b4ba7176ff6",
+                "reference": "5398ad415362d62f0fb6e7e1098d0b4ba7176ff6",
+                "shasum": ""
+            },
+            "require": {
+                "php": "8.3 - 8.6",
+                "psr/clock": "^1.0",
+                "psr/http-factory": "^1.0",
+                "psr/http-message": "^2.0",
+                "psr/http-server-handler": "^1.0",
+                "psr/http-server-middleware": "^1.0"
+            },
+            "conflict": {
+                "rasuvaeff/yii3-idempotency": "<3.0"
+            },
+            "require-dev": {
+                "ergebnis/composer-normalize": "^2.51",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.17",
+                "nyholm/psr7": "^1.8",
+                "rasuvaeff/property-testing-testo": "^1.0",
+                "rasuvaeff/rector-named-literals": "^1.0",
+                "rasuvaeff/understudy": "^1.0",
+                "rasuvaeff/understudy-testo": "^1.0",
+                "rector/rector": "^2.4",
+                "roave/backward-compatibility-check": "^8.0",
+                "testo/bridge-infection": "^0.1.6",
+                "testo/testo": "^0.10.25",
+                "vimeo/psalm": "^7.0"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-master": "0.1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Rasuvaeff\\Idempotency\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Victor Razuvaev",
+                    "email": "rasuvaeff@gmail.com"
+                }
+            ],
+            "description": "Idempotency keys for PSR-15 applications: framework-agnostic middleware with claiming, replay, key scopes and failure classification",
+            "homepage": "https://github.com/rasuvaeff/idempotency",
+            "keywords": [
+                "api",
+                "deduplication",
+                "idempotency",
+                "middleware",
+                "psr-15"
+            ],
+            "support": {
+                "issues": "https://github.com/rasuvaeff/idempotency/issues",
+                "source": "https://github.com/rasuvaeff/idempotency"
+            },
+            "time": "2026-12-24T15:58:03+00:00",
+            "published-time": "2026-12-24T16:00:33+00:00"
+        },
+        {
             "name": "rasuvaeff/mcp",
             "version": "v0.1.0",
             "source": {
@@ -6259,40 +6340,36 @@
         },
         {
             "name": "rasuvaeff/yii3-idempotency",
-            "version": "v2.1.0",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-idempotency.git",
-                "reference": "227151cb56a2064c0ddecceaeacf9380b4103145"
+                "reference": "36b11d9104b4db90f2fa112517c0caea7968f4f7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-idempotency/zipball/227151cb56a2064c0ddecceaeacf9380b4103145",
-                "reference": "227151cb56a2064c0ddecceaeacf9380b4103145",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-idempotency/zipball/36b11d9104b4db90f2fa112517c0caea7968f4f7",
+                "reference": "36b11d9104b4db90f2fa112517c0caea7968f4f7",
                 "shasum": ""
             },
             "require": {
-                "php": "8.3 - 8.5",
+                "php": "8.3 - 8.6",
                 "psr/clock": "^1.0",
                 "psr/http-factory": "^1.0",
-                "psr/http-message": "^2.0",
-                "psr/http-server-handler": "^1.0",
-                "psr/http-server-middleware": "^1.0"
+                "rasuvaeff/idempotency": "^0.1"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
                 "friendsofphp/php-cs-fixer": "^3.95",
-                "infection/infection": "^0.33",
+                "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
-                "rasuvaeff/property-testing-testo": "^0.6",
+                "nyholm/psr7": "^1.8",
                 "rasuvaeff/rector-named-literals": "^1.0",
-                "rasuvaeff/understudy": "^0.4",
-                "rasuvaeff/understudy-testo": "^0.1",
                 "rector/rector": "^2.4",
                 "roave/backward-compatibility-check": "^8.0",
                 "testo/bridge-infection": "^0.1.6",
                 "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16"
+                "vimeo/psalm": "^7.0"
             },
             "type": "library",
             "extra": {
@@ -6300,7 +6377,7 @@
                     "source": "resources/skills"
                 },
                 "branch-alias": {
-                    "dev-master": "1.1.x-dev"
+                    "dev-master": "3.0.x-dev"
                 },
                 "config-plugin": {
                     "di": "di.php",
@@ -6325,7 +6402,7 @@
                     "email": "rasuvaeff@gmail.com"
                 }
             ],
-            "description": "Idempotency key middleware for Yii3 APIs",
+            "description": "Yii3 config-plugin wiring for rasuvaeff/idempotency: DI definitions and params for the idempotency key middleware",
             "homepage": "https://github.com/rasuvaeff/yii3-idempotency",
             "keywords": [
                 "api",
@@ -6338,41 +6415,49 @@
                 "issues": "https://github.com/rasuvaeff/yii3-idempotency/issues",
                 "source": "https://github.com/rasuvaeff/yii3-idempotency"
             },
-            "time": "2026-08-29T13:28:39+00:00"
+            "time": "2026-12-24T16:13:59+00:00",
+            "published-time": "2026-12-24T16:16:54+00:00"
         },
         {
             "name": "rasuvaeff/yii3-idempotency-db",
-            "version": "v3.0.0",
+            "version": "v4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-idempotency-db.git",
-                "reference": "597dd7c9bc3f246f340ecf3be9d5ddabf3cee819"
+                "reference": "a8e62e47995bea8d907c600c0e3cebb130457e76"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-idempotency-db/zipball/597dd7c9bc3f246f340ecf3be9d5ddabf3cee819",
-                "reference": "597dd7c9bc3f246f340ecf3be9d5ddabf3cee819",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-idempotency-db/zipball/a8e62e47995bea8d907c600c0e3cebb130457e76",
+                "reference": "a8e62e47995bea8d907c600c0e3cebb130457e76",
                 "shasum": ""
             },
             "require": {
                 "php": "8.3 - 8.5",
                 "psr/clock": "^1.0",
-                "rasuvaeff/yii3-idempotency": "^2.1",
+                "rasuvaeff/idempotency": "^0.1",
+                "rasuvaeff/yii3-idempotency": "^3.0",
                 "yiisoft/db": "^2.0",
                 "yiisoft/db-migration": "^2.1"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
                 "friendsofphp/php-cs-fixer": "^3.95",
-                "infection/infection": "^0.33",
+                "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
+                "nyholm/psr7": "^1.8",
+                "rasuvaeff/property-testing-sim": "^0.2",
+                "rasuvaeff/property-testing-testo": "^1.0",
                 "rasuvaeff/rector-named-literals": "^1.0",
+                "rasuvaeff/understudy-testo": "^1.2",
                 "rector/rector": "^2.4",
                 "roave/backward-compatibility-check": "^8.0",
                 "testo/bridge-infection": "^0.1.6",
                 "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16",
+                "vimeo/psalm": "^7.0",
                 "yiisoft/cache": "^3.2",
+                "yiisoft/db-mysql": "^2.0",
+                "yiisoft/db-pgsql": "^2.0",
                 "yiisoft/db-sqlite": "^2.0",
                 "yiisoft/injector": "^1.2",
                 "yiisoft/test-support": "^3.0"
@@ -6380,7 +6465,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "2.1.x-dev"
+                    "dev-master": "4.0.x-dev"
                 },
                 "config-plugin": {
                     "di": "di.php",
@@ -6418,7 +6503,8 @@
                 "issues": "https://github.com/rasuvaeff/yii3-idempotency-db/issues",
                 "source": "https://github.com/rasuvaeff/yii3-idempotency-db"
             },
-            "time": "2026-08-29T13:48:44+00:00"
+            "time": "2026-12-24T16:33:58+00:00",
+            "published-time": "2026-12-24T16:40:42+00:00"
         },
         {
             "name": "rasuvaeff/yii3-maintenance-mode",

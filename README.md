@@ -267,7 +267,7 @@ its `Retry-After`, its `X-Request-ID`, the open health endpoints, the header
 bypass, the absence of the bypass token in the logs, and that the same key is
 accepted afterwards; `make correlation-smoke` checks that the id of the HTTP
 request is the id both audit rows carry. The last maintenance step pins a
-package contract rather than our ordering: `yii3-idempotency` caches only 2xx
+package contract rather than our ordering: `rasuvaeff/idempotency` caches only 2xx
 handler responses, so a 503 releases the claim in either order — verified by
 swapping the two middlewares and watching the target still pass. The ordering
 stays a precaution, and `make simulate-kill-switch` pins the same contract for
