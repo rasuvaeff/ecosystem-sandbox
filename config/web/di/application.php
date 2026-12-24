@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Psr\Log\LoggerInterface;
+use Rasuvaeff\Idempotency\IdempotencyMiddleware;
 use Rasuvaeff\Yii3ApiProblem\ProblemDetailsMiddleware;
 use Rasuvaeff\Yii3CorrelationId\CorrelationIdMiddleware;
-use Rasuvaeff\Yii3Idempotency\IdempotencyMiddleware;
 use Rasuvaeff\Yii3MaintenanceMode\MaintenanceMiddleware;
 use Rasuvaeff\Yii3Metrics\RedMetricsMiddleware;
 use Rasuvaeff\Yii3TelemetryOtel\OtelMiddleware;

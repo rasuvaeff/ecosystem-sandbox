@@ -266,7 +266,7 @@ CorrelationId -> ErrorCatcher -> Otel -> RedMetrics -> ProblemDetails
 отсутствие bypass-токена в логах и приём того же ключа после работ;
 `make correlation-smoke` — что id HTTP-запроса стоит в обеих audit-строках.
 Последний шаг maintenance фиксирует контракт пакета, а не наш порядок:
-`yii3-idempotency` кеширует только 2xx-ответы, поэтому 503 освобождает claim
+`rasuvaeff/idempotency` кеширует только 2xx-ответы, поэтому 503 освобождает claim
 при любом порядке — проверено перестановкой двух middleware (таргет остался
 зелёным). Порядок остаётся предосторожностью, а тот же контракт для 503, который бросает
 сам action, фиксирует `make simulate-kill-switch`.
