@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
+use Rasuvaeff\Outbox\InMemoryStorage;
+use Rasuvaeff\Outbox\OutboxMessage;
+use Rasuvaeff\Outbox\OutboxStatus;
+use Rasuvaeff\Outbox\Processor;
+use Rasuvaeff\Outbox\PublisherInterface;
+use Rasuvaeff\Outbox\PublishException;
+use Rasuvaeff\Outbox\RetryPolicy;
 use Rasuvaeff\Understudy\Arg;
 use Rasuvaeff\Understudy\Understudy;
 use Rasuvaeff\Yii3AbTesting\ConfigExperimentProvider;
 use Rasuvaeff\Yii3AbTesting\WeightedHashAssignmentStrategy;
-use Rasuvaeff\Yii3Outbox\InMemoryStorage;
-use Rasuvaeff\Yii3Outbox\OutboxMessage;
-use Rasuvaeff\Yii3Outbox\OutboxStatus;
-use Rasuvaeff\Yii3Outbox\Processor;
-use Rasuvaeff\Yii3Outbox\PublisherInterface;
-use Rasuvaeff\Yii3Outbox\PublishException;
-use Rasuvaeff\Yii3Outbox\RetryPolicy;
 use Testo\Assert;
 use Testo\Codecov\Covers;
 use Testo\Test;

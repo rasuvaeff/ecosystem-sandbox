@@ -228,7 +228,7 @@ CI (`.github/workflows/build.yml`) на каждый push и pull request гон
 |---|---|
 | `make settings-smoke` | типизированная runtime-конфигурация `yii3-settings` |
 | `make utm-smoke` | attribution journal `yii3-utm` и дедупликация событий; `make ui-smoke` гоняет настоящий путь: заголовки `X-Utm-*` на checkout, атрибуция в истории заказа, отчёт по кампаниям считает повторённый заказ один раз |
-| `make webhook-smoke` / `webhook-http-smoke` | `yii3-webhooks` + `yii3-outbox-webhooks-bridge`, HMAC-подпись, retry после 500 |
+| `make webhook-smoke` / `webhook-http-smoke` | `webhooks` + `outbox-webhooks-bridge`, HMAC-подпись, retry после 500 |
 | `make db-adapters-smoke` | `yii3-webhooks-db`, `yii3-utm-db` на PostgreSQL |
 | `make specification-smoke` | whitelisted read-model фильтры, параметризованные значения |
 | `make payments-testing-smoke` | контракт провайдера `payments-testing` без сетевого вызова |

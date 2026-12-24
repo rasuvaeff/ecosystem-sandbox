@@ -18,6 +18,11 @@ use Rasuvaeff\CircuitBreaker\Ratio;
 use Rasuvaeff\CircuitBreaker\Redis\PredisScriptRunner as CircuitRedisScriptRunner;
 use Rasuvaeff\CircuitBreaker\RedisStorage as CircuitRedisStorage;
 use Rasuvaeff\Duration\Duration;
+use Rasuvaeff\Outbox\Outbox;
+use Rasuvaeff\Outbox\Processor;
+use Rasuvaeff\Outbox\PublisherInterface;
+use Rasuvaeff\Outbox\RetryPolicy;
+use Rasuvaeff\Outbox\StorageInterface;
 use Rasuvaeff\Resilience\CompiledPipeline;
 use Rasuvaeff\Resilience\Pipeline;
 use Rasuvaeff\Retry\Retry;
@@ -28,11 +33,6 @@ use Rasuvaeff\Yii3HealthCheck\HealthChecker;
 use Rasuvaeff\Yii3McpRbacBridge\PermissionMap;
 use Rasuvaeff\Yii3Metrics\MetricRegistry;
 use Rasuvaeff\Yii3Metrics\RedMetricsMiddleware;
-use Rasuvaeff\Yii3Outbox\Outbox;
-use Rasuvaeff\Yii3Outbox\Processor;
-use Rasuvaeff\Yii3Outbox\PublisherInterface;
-use Rasuvaeff\Yii3Outbox\RetryPolicy;
-use Rasuvaeff\Yii3Outbox\StorageInterface;
 use Rasuvaeff\Yii3Settings\Settings;
 use Rasuvaeff\Yii3Telemetry\HttpClientSpanDecorator;
 use Rasuvaeff\Yii3Telemetry\TracerInterface;
@@ -193,7 +193,7 @@ return [
     // `make ui-full` adds ClickHouse.
     App\Infrastructure\Shared\Outbox\ResultFanOut::class => static function (
         App\Infrastructure\Ordering\Realtime\PushOrderResultToBrowser $centrifugo,
-        Rasuvaeff\Yii3OutboxWebhooksBridge\OutboxWebhookPublisher $webhooks,
+        Rasuvaeff\OutboxWebhooksBridge\OutboxWebhookPublisher $webhooks,
         App\Infrastructure\Payments\Receipt\StoreReceiptOnOrderPaid $receipts,
         App\Infrastructure\Analytics\ClickHouse\ExportOrderResultToClickHouse $clickhouse,
         App\Application\Shared\Inbox\Inbox $inbox,
@@ -213,20 +213,20 @@ return [
 
         return new App\Infrastructure\Shared\Outbox\ResultFanOut(sinks: $sinks);
     },
-    Rasuvaeff\Yii3OutboxWebhooksBridge\OutboxWebhookPublisher::class => static fn (
+    Rasuvaeff\OutboxWebhooksBridge\OutboxWebhookPublisher::class => static fn (
         ClientInterface $httpClient,
         ClockInterface $clock,
         ConnectionInterface $db,
-    ): Rasuvaeff\Yii3OutboxWebhooksBridge\OutboxWebhookPublisher => new Rasuvaeff\Yii3OutboxWebhooksBridge\OutboxWebhookPublisher(
+    ): Rasuvaeff\OutboxWebhooksBridge\OutboxWebhookPublisher => new Rasuvaeff\OutboxWebhooksBridge\OutboxWebhookPublisher(
         dispatcher: new App\Infrastructure\Ordering\Webhook\HttpWebhookDispatcher(
             client: $httpClient,
             factory: new HttpFactory(),
-            signer: new Rasuvaeff\Yii3Webhooks\HmacSha256Signer(),
+            signer: new Rasuvaeff\Webhooks\HmacSha256Signer(),
             clock: $clock,
         ),
-        endpointProvider: new Rasuvaeff\Yii3OutboxWebhooksBridge\ConfigWebhookEndpointProvider(array_fill_keys(
+        endpointProvider: new Rasuvaeff\OutboxWebhooksBridge\ConfigWebhookEndpointProvider(array_fill_keys(
             [App\Application\Ordering\Integration\OrderPaid::type(), App\Application\Ordering\Integration\OrderPaymentFailed::type()],
-            [new Rasuvaeff\Yii3Webhooks\WebhookEndpoint(
+            [new Rasuvaeff\Webhooks\WebhookEndpoint(
                 url: App\Environment::string(name: 'WEBHOOK_MOCK_URL', default: 'http://webhook-mock:8082/webhook'),
                 secret: App\Environment::string(name: 'WEBHOOK_SECRET', default: 'sandbox-webhook-secret'),
                 allowPrivateNetwork: true,

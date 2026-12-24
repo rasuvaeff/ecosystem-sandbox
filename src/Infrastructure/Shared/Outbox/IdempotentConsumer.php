@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Infrastructure\Shared\Outbox;
 
 use App\Application\Shared\Inbox\Inbox;
-use Rasuvaeff\Yii3Outbox\OutboxMessage;
-use Rasuvaeff\Yii3Outbox\PublisherInterface;
+use Rasuvaeff\Outbox\OutboxMessage;
+use Rasuvaeff\Outbox\PublisherInterface;
 
 /**
  * A consumer that is not run again for a message it has handled. The effect

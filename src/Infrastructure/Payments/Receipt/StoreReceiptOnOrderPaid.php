@@ -14,12 +14,12 @@ use App\Domain\Ordering\OrderId;
 use App\Domain\Shared\Transaction\TransactionManager;
 use App\Infrastructure\Shared\Outbox\IntegrationMessages;
 use Psr\Http\Message\StreamFactoryInterface;
+use Rasuvaeff\Outbox\OutboxMessage;
+use Rasuvaeff\Outbox\PublisherInterface;
+use Rasuvaeff\Outbox\PublishException;
 use Rasuvaeff\Yii3Filestorage\StorageInterface;
 use Rasuvaeff\Yii3Filestorage\Upload;
 use Rasuvaeff\Yii3FilestorageAttachments\Attachments;
-use Rasuvaeff\Yii3Outbox\OutboxMessage;
-use Rasuvaeff\Yii3Outbox\PublisherInterface;
-use Rasuvaeff\Yii3Outbox\PublishException;
 
 /**
  * The receipt of a paid order: a file in yii3-filestorage, linked to the

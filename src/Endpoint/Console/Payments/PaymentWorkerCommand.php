@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Endpoint\Console\Payments;
 
-use Rasuvaeff\Yii3Outbox\ProcessingResult;
-use Rasuvaeff\Yii3Outbox\Processor;
+use Rasuvaeff\Outbox\ProcessingResult;
+use Rasuvaeff\Outbox\Processor;
 use Rasuvaeff\Yii3Telemetry\QueueTracing;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;

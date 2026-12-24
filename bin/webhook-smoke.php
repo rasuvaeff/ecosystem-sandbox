@@ -3,18 +3,17 @@
 declare(strict_types=1);
 
 use Psr\Clock\ClockInterface;
-use Rasuvaeff\Yii3Outbox\OutboxMessage;
-use Rasuvaeff\Yii3OutboxWebhooksBridge\ConfigWebhookEndpointProvider;
-use Rasuvaeff\Yii3OutboxWebhooksBridge\OutboxWebhookPublisher;
-use Rasuvaeff\Yii3Webhooks\HmacSha256Signer;
-use Rasuvaeff\Yii3Webhooks\InMemoryDeliveryStorage;
-use Rasuvaeff\Yii3Webhooks\WebhookDelivery;
-use Rasuvaeff\Yii3Webhooks\WebhookDeliveryStatus;
-use Rasuvaeff\Yii3Webhooks\WebhookDispatcher;
-use Rasuvaeff\Yii3Webhooks\WebhookEndpoint;
-use Rasuvaeff\Yii3Webhooks\WebhookEvent;
-use Rasuvaeff\Yii3Webhooks\WebhookSignature;
-use Rasuvaeff\Yii3Webhooks\WebhookVerifier;
+use Rasuvaeff\Outbox\OutboxMessage;
+use Rasuvaeff\OutboxWebhooksBridge\ConfigWebhookEndpointProvider;
+use Rasuvaeff\OutboxWebhooksBridge\OutboxWebhookPublisher;
+use Rasuvaeff\Webhooks\HmacSha256Signer;
+use Rasuvaeff\Webhooks\HmacSha256Verifier;
+use Rasuvaeff\Webhooks\InMemoryDeliveryStorage;
+use Rasuvaeff\Webhooks\WebhookDelivery;
+use Rasuvaeff\Webhooks\WebhookDeliveryStatus;
+use Rasuvaeff\Webhooks\WebhookDispatcher;
+use Rasuvaeff\Webhooks\WebhookEndpoint;
+use Rasuvaeff\Webhooks\WebhookEvent;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -22,17 +21,10 @@ final readonly class VerifyingWebhookDispatcher implements WebhookDispatcher
 {
     public function __construct(private HmacSha256Signer $signer) {}
 
-    public function dispatch(WebhookEvent $event, WebhookEndpoint $endpoint): WebhookDelivery
+    public function dispatch(WebhookEvent $event, WebhookEndpoint $endpoint, WebhookDelivery $delivery): WebhookDelivery
     {
-        $signature = $this->signer->sign(
-            payload: $event->getPayload(),
-            secret: $endpoint->getSecret(),
-            timestamp: $event->getOccurredAt()->getTimestamp(),
-            eventId: $event->getId(),
-        );
-        $parsed = WebhookSignature::fromHeaderValue($signature->toHeaderValue());
-        $verified = new WebhookVerifier(
-            signer: $this->signer,
+        $headers = $this->signer->sign(event: $event, endpoint: $endpoint, at: $event->getOccurredAt());
+        $verified = new HmacSha256Verifier(
             clock: new class implements ClockInterface {
                 public function now(): \DateTimeImmutable
                 {
@@ -40,18 +32,13 @@ final readonly class VerifyingWebhookDispatcher implements WebhookDispatcher
                 }
             },
             toleranceSeconds: 0,
-        )->verify(
-            payload: $event->getPayload(),
-            secret: $endpoint->getSecret(),
-            signature: $parsed,
-            eventId: $event->getId(),
-        );
+        )->verify(payload: $event->getPayload(), headers: $headers, secrets: $endpoint->getSecrets());
 
-        if (!$verified) {
+        if ($verified?->eventId !== $event->getId()) {
             throw new \RuntimeException('Webhook signature verification failed');
         }
 
-        return WebhookDelivery::create(event: $event, endpoint: $endpoint, createdAt: $event->getOccurredAt())
+        return $delivery
             ->withAttempt(at: $event->getOccurredAt())
             ->withStatus(WebhookDeliveryStatus::Delivered);
     }

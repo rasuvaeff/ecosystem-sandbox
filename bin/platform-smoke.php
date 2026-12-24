@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use HttpSoft\Message\ServerRequest;
 use HttpSoft\Message\StreamFactory;
+use Rasuvaeff\Outbox\OutboxMessage;
 use Rasuvaeff\Understudy\Understudy;
 use Rasuvaeff\Yii3AbTesting\AbTesting;
 use Rasuvaeff\Yii3AbTesting\ConfigExperimentProvider;
@@ -11,7 +12,6 @@ use Rasuvaeff\Yii3AbTesting\WeightedHashAssignmentStrategy;
 use Rasuvaeff\Yii3Filestorage\Path\RandomPathGenerator;
 use Rasuvaeff\Yii3Filestorage\Test\InMemoryStore;
 use Rasuvaeff\Yii3Filestorage\Upload;
-use Rasuvaeff\Yii3Outbox\OutboxMessage;
 use Rasuvaeff\Yii3OutboxClickHouse\MapClickHouseMessageRouter;
 use Rasuvaeff\Yii3Recaptcha\VerificationResult;
 use Rasuvaeff\Yii3Tenancy\ConfigTenantProvider;

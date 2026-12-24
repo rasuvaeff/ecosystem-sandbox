@@ -229,7 +229,7 @@ CI (`.github/workflows/build.yml`) runs every target below on each push and pull
 |---|---|
 | `make settings-smoke` | `yii3-settings` typed runtime configuration |
 | `make utm-smoke` | `yii3-utm` attribution journal and event deduplication; `make ui-smoke` drives the real path: `X-Utm-*` headers on the checkout, the story's attribution, the campaign report counting a replayed order once |
-| `make webhook-smoke` / `webhook-http-smoke` | `yii3-webhooks` + `yii3-outbox-webhooks-bridge`, HMAC signature, retry after a 500 |
+| `make webhook-smoke` / `webhook-http-smoke` | `webhooks` + `outbox-webhooks-bridge`, HMAC signature, retry after a 500 |
 | `make db-adapters-smoke` | `yii3-webhooks-db`, `yii3-utm-db` on PostgreSQL |
 | `make specification-smoke` | whitelisted read-model filters, parameterized values |
 | `make payments-testing-smoke` | `payments-testing` provider contract without a network call |

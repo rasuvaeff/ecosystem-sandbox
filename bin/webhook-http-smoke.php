@@ -6,15 +6,15 @@ use App\Infrastructure\Ordering\Webhook\HttpWebhookDispatcher;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\HttpFactory;
 use Psr\Clock\ClockInterface;
-use Rasuvaeff\Yii3Outbox\OutboxMessage;
-use Rasuvaeff\Yii3Outbox\PublishException;
-use Rasuvaeff\Yii3OutboxWebhooksBridge\ConfigWebhookEndpointProvider;
-use Rasuvaeff\Yii3OutboxWebhooksBridge\OutboxWebhookPublisher;
-use Rasuvaeff\Yii3Webhooks\HmacSha256Signer;
-use Rasuvaeff\Yii3Webhooks\InMemoryDeliveryStorage;
-use Rasuvaeff\Yii3Webhooks\WebhookDeliveryStatus;
-use Rasuvaeff\Yii3Webhooks\WebhookEndpoint;
-use Rasuvaeff\Yii3Webhooks\WebhookEvent;
+use Rasuvaeff\Outbox\OutboxMessage;
+use Rasuvaeff\Outbox\PublishException;
+use Rasuvaeff\OutboxWebhooksBridge\ConfigWebhookEndpointProvider;
+use Rasuvaeff\OutboxWebhooksBridge\OutboxWebhookPublisher;
+use Rasuvaeff\Webhooks\HmacSha256Signer;
+use Rasuvaeff\Webhooks\InMemoryDeliveryStorage;
+use Rasuvaeff\Webhooks\WebhookDeliveryStatus;
+use Rasuvaeff\Webhooks\WebhookEndpoint;
+use Rasuvaeff\Webhooks\WebhookEvent;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 

@@ -7,10 +7,10 @@ namespace App\Infrastructure\Ordering\Realtime;
 use App\Application\Ordering\Integration\OrderChannel;
 use App\Application\Ordering\Integration\OrderResultEvent;
 use App\Infrastructure\Shared\Outbox\IntegrationMessages;
+use Rasuvaeff\Outbox\OutboxMessage;
+use Rasuvaeff\Outbox\PublisherInterface;
 use Rasuvaeff\Yii3Centrifugo\CentrifugoClientInterface;
 use Rasuvaeff\Yii3Centrifugo\PublishOptions;
-use Rasuvaeff\Yii3Outbox\OutboxMessage;
-use Rasuvaeff\Yii3Outbox\PublisherInterface;
 
 /**
  * The live order page's projection: a payment result is pushed to the

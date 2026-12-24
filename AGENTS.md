@@ -228,7 +228,7 @@ docker compose run --rm --no-deps app php -l <file>
   the MCP transcript runs in-process and never through `/mcp`; a health check
   reports an exception by class only (a PDO message names host and user); the
   webhook view masks the endpoint and scrubs `last_error` with the bridge's
-  `UrlMasker` (public API since yii3-outbox-webhooks-bridge 1.2), as the
+  `UrlMasker` (public API of outbox-webhooks-bridge), as the
   bridge does for its logs — never a second copy of that redaction.
 - **Test amounts live in `mock-payment/index.php`:** 4002 declines, 5031 and
   5030 start a short and a long outage for every charge, 5040 takes the money
