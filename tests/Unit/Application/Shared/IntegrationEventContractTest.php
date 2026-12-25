@@ -60,7 +60,10 @@ final class IntegrationEventContractTest
     #[Property(runs: 200)]
     public function whatTheProducerWritesTheConsumerReads(OrderTransition $transition, string $orderId, int $cents): void
     {
-        Classify::cover($transition === OrderTransition::StartPayment, label: 'payment requested', minPercent: 20.0);
+        // One transition of four: about 25% of 200 runs, which dips under 20%
+        // once in some twenty runs of the suite. The gate is here to prove the
+        // branch is reached, not to pin its share.
+        Classify::cover($transition === OrderTransition::StartPayment, label: 'payment requested', minPercent: 10.0);
         $recorded = [];
         $bus = Understudy::for(IntegrationEventBus::class);
         when(static fn () => $bus->publish(Arg::any()))->answers(static function (Invocation $call) use (&$recorded): null {
