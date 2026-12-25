@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3306161ac6cecac25a62c4e542221b31",
+    "content-hash": "236903660faa32575d0f521275decdd6",
     "packages": [
         {
             "name": "alexkart/curl-builder",
@@ -3747,16 +3747,16 @@
         },
         {
             "name": "rasuvaeff/idempotency",
-            "version": "v0.1.0",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/idempotency.git",
-                "reference": "5398ad415362d62f0fb6e7e1098d0b4ba7176ff6"
+                "reference": "83c3bdad28ec44ea3c3f88192552eb12f008c840"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/idempotency/zipball/5398ad415362d62f0fb6e7e1098d0b4ba7176ff6",
-                "reference": "5398ad415362d62f0fb6e7e1098d0b4ba7176ff6",
+                "url": "https://api.github.com/repos/rasuvaeff/idempotency/zipball/83c3bdad28ec44ea3c3f88192552eb12f008c840",
+                "reference": "83c3bdad28ec44ea3c3f88192552eb12f008c840",
                 "shasum": ""
             },
             "require": {
@@ -3823,8 +3823,8 @@
                 "issues": "https://github.com/rasuvaeff/idempotency/issues",
                 "source": "https://github.com/rasuvaeff/idempotency"
             },
-            "time": "2026-12-24T15:58:03+00:00",
-            "published-time": "2026-12-24T16:00:33+00:00"
+            "time": "2026-12-25T16:06:02+00:00",
+            "published-time": "2026-12-25T16:07:24+00:00"
         },
         {
             "name": "rasuvaeff/mcp",
@@ -4074,16 +4074,16 @@
         },
         {
             "name": "rasuvaeff/outbox",
-            "version": "v0.1.0",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/outbox.git",
-                "reference": "8f31178a1a5553b549df6c6313d109c689fbc928"
+                "reference": "ab2305799e225ce4c53691d4a9d30f31ea51c8f6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/outbox/zipball/8f31178a1a5553b549df6c6313d109c689fbc928",
-                "reference": "8f31178a1a5553b549df6c6313d109c689fbc928",
+                "url": "https://api.github.com/repos/rasuvaeff/outbox/zipball/ab2305799e225ce4c53691d4a9d30f31ea51c8f6",
+                "reference": "ab2305799e225ce4c53691d4a9d30f31ea51c8f6",
                 "shasum": ""
             },
             "require": {
@@ -4146,27 +4146,27 @@
                 "issues": "https://github.com/rasuvaeff/outbox/issues",
                 "source": "https://github.com/rasuvaeff/outbox"
             },
-            "time": "2026-12-24T10:39:37+00:00",
-            "published-time": "2026-12-24T10:49:26+00:00"
+            "time": "2026-12-25T12:47:42+00:00",
+            "published-time": "2026-12-25T12:49:54+00:00"
         },
         {
             "name": "rasuvaeff/outbox-webhooks-bridge",
-            "version": "v0.1.0",
+            "version": "v0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/outbox-webhooks-bridge.git",
-                "reference": "b306b0176f65a19b58d9af9ecbb6bcc4eb5dd391"
+                "reference": "e64e6c3ea07e2e9c17484b29350f0f9d21ca648b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/outbox-webhooks-bridge/zipball/b306b0176f65a19b58d9af9ecbb6bcc4eb5dd391",
-                "reference": "b306b0176f65a19b58d9af9ecbb6bcc4eb5dd391",
+                "url": "https://api.github.com/repos/rasuvaeff/outbox-webhooks-bridge/zipball/e64e6c3ea07e2e9c17484b29350f0f9d21ca648b",
+                "reference": "e64e6c3ea07e2e9c17484b29350f0f9d21ca648b",
                 "shasum": ""
             },
             "require": {
                 "php": "8.3 - 8.6",
-                "rasuvaeff/outbox": "^0.1",
-                "rasuvaeff/webhooks": "^0.1"
+                "rasuvaeff/outbox": "^1.0",
+                "rasuvaeff/webhooks": "^1.0"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
@@ -4217,8 +4217,8 @@
                 "issues": "https://github.com/rasuvaeff/outbox-webhooks-bridge/issues",
                 "source": "https://github.com/rasuvaeff/outbox-webhooks-bridge"
             },
-            "time": "2026-12-24T11:36:56+00:00",
-            "published-time": "2026-12-24T12:17:48+00:00"
+            "time": "2026-12-25T14:38:20+00:00",
+            "published-time": "2026-12-25T14:39:24+00:00"
         },
         {
             "name": "rasuvaeff/payments",
@@ -4780,16 +4780,16 @@
         },
         {
             "name": "rasuvaeff/webhooks",
-            "version": "v0.1.0",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/webhooks.git",
-                "reference": "76570de4ccae13a9a5db9b25d8856c84a896f35f"
+                "reference": "01a40772ffb9e6b2198e55aab1853ae8465cce84"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/webhooks/zipball/76570de4ccae13a9a5db9b25d8856c84a896f35f",
-                "reference": "76570de4ccae13a9a5db9b25d8856c84a896f35f",
+                "url": "https://api.github.com/repos/rasuvaeff/webhooks/zipball/01a40772ffb9e6b2198e55aab1853ae8465cce84",
+                "reference": "01a40772ffb9e6b2198e55aab1853ae8465cce84",
                 "shasum": ""
             },
             "require": {
@@ -4812,6 +4812,7 @@
                 "rasuvaeff/rector-named-literals": "^1.0",
                 "rector/rector": "^2.4",
                 "roave/backward-compatibility-check": "^8.0",
+                "standard-webhooks/standard-webhooks": "^1.4",
                 "testo/bridge-infection": "0.1.9",
                 "testo/testo": "^0.10.25",
                 "vimeo/psalm": "^7.0"
@@ -4855,8 +4856,8 @@
                 "issues": "https://github.com/rasuvaeff/webhooks/issues",
                 "source": "https://github.com/rasuvaeff/webhooks"
             },
-            "time": "2026-12-24T10:39:40+00:00",
-            "published-time": "2026-12-24T10:49:35+00:00"
+            "time": "2026-12-25T13:59:36+00:00",
+            "published-time": "2026-12-25T14:01:48+00:00"
         },
         {
             "name": "rasuvaeff/yii3-ab-testing",
@@ -5023,23 +5024,23 @@
         },
         {
             "name": "rasuvaeff/yii3-ab-testing-outbox",
-            "version": "v4.0.0",
+            "version": "v4.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-ab-testing-outbox.git",
-                "reference": "9f2371d5731567f8418916fcff976f95a366a049"
+                "reference": "92c72b818311c9752c18f0b024c007d1fd3f4326"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing-outbox/zipball/9f2371d5731567f8418916fcff976f95a366a049",
-                "reference": "9f2371d5731567f8418916fcff976f95a366a049",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing-outbox/zipball/92c72b818311c9752c18f0b024c007d1fd3f4326",
+                "reference": "92c72b818311c9752c18f0b024c007d1fd3f4326",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "php": "8.3 - 8.5",
                 "psr/clock": "^1.0",
-                "rasuvaeff/outbox": "^0.1",
+                "rasuvaeff/outbox": "^1.0",
                 "rasuvaeff/yii3-ab-testing": "^2.0"
             },
             "require-dev": {
@@ -5051,8 +5052,8 @@
                 "rasuvaeff/clickhouse-toolkit": "^1.6",
                 "rasuvaeff/rector-named-literals": "^1.0",
                 "rasuvaeff/yii3-ab-testing-clickhouse": "^2.0",
-                "rasuvaeff/yii3-outbox-clickhouse": "^2.0",
-                "rasuvaeff/yii3-outbox-db": "^3.0",
+                "rasuvaeff/yii3-outbox-clickhouse": "^2.1",
+                "rasuvaeff/yii3-outbox-db": "^4.0",
                 "rector/rector": "^2.4",
                 "roave/backward-compatibility-check": "^8.0",
                 "testo/bridge-infection": "^0.1.6",
@@ -5111,8 +5112,8 @@
                 "issues": "https://github.com/rasuvaeff/yii3-ab-testing-outbox/issues",
                 "source": "https://github.com/rasuvaeff/yii3-ab-testing-outbox"
             },
-            "time": "2026-12-24T11:37:16+00:00",
-            "published-time": "2026-12-24T11:45:12+00:00"
+            "time": "2026-12-25T15:13:27+00:00",
+            "published-time": "2026-12-25T15:14:55+00:00"
         },
         {
             "name": "rasuvaeff/yii3-ab-testing-web",
@@ -6340,23 +6341,23 @@
         },
         {
             "name": "rasuvaeff/yii3-idempotency",
-            "version": "v3.0.0",
+            "version": "v3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-idempotency.git",
-                "reference": "36b11d9104b4db90f2fa112517c0caea7968f4f7"
+                "reference": "3e3881070b7c7497ba8ab9bab905acf6f05c08c4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-idempotency/zipball/36b11d9104b4db90f2fa112517c0caea7968f4f7",
-                "reference": "36b11d9104b4db90f2fa112517c0caea7968f4f7",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-idempotency/zipball/3e3881070b7c7497ba8ab9bab905acf6f05c08c4",
+                "reference": "3e3881070b7c7497ba8ab9bab905acf6f05c08c4",
                 "shasum": ""
             },
             "require": {
                 "php": "8.3 - 8.6",
                 "psr/clock": "^1.0",
                 "psr/http-factory": "^1.0",
-                "rasuvaeff/idempotency": "^0.1"
+                "rasuvaeff/idempotency": "^1.0"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
@@ -6415,28 +6416,28 @@
                 "issues": "https://github.com/rasuvaeff/yii3-idempotency/issues",
                 "source": "https://github.com/rasuvaeff/yii3-idempotency"
             },
-            "time": "2026-12-24T16:13:59+00:00",
-            "published-time": "2026-12-24T16:16:54+00:00"
+            "time": "2026-12-25T16:16:46+00:00",
+            "published-time": "2026-12-25T16:17:50+00:00"
         },
         {
             "name": "rasuvaeff/yii3-idempotency-db",
-            "version": "v4.0.0",
+            "version": "v4.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-idempotency-db.git",
-                "reference": "a8e62e47995bea8d907c600c0e3cebb130457e76"
+                "reference": "fadd2ed57a8b6cfd5b5cd15ced9aab24963d18bb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-idempotency-db/zipball/a8e62e47995bea8d907c600c0e3cebb130457e76",
-                "reference": "a8e62e47995bea8d907c600c0e3cebb130457e76",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-idempotency-db/zipball/fadd2ed57a8b6cfd5b5cd15ced9aab24963d18bb",
+                "reference": "fadd2ed57a8b6cfd5b5cd15ced9aab24963d18bb",
                 "shasum": ""
             },
             "require": {
                 "php": "8.3 - 8.5",
                 "psr/clock": "^1.0",
-                "rasuvaeff/idempotency": "^0.1",
-                "rasuvaeff/yii3-idempotency": "^3.0",
+                "rasuvaeff/idempotency": "^1.0",
+                "rasuvaeff/yii3-idempotency": "^3.1",
                 "yiisoft/db": "^2.0",
                 "yiisoft/db-migration": "^2.1"
             },
@@ -6446,6 +6447,7 @@
                 "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
                 "nyholm/psr7": "^1.8",
+                "rasuvaeff/idempotency-testing": "^0.3",
                 "rasuvaeff/property-testing-sim": "^0.2",
                 "rasuvaeff/property-testing-testo": "^1.0",
                 "rasuvaeff/rector-named-literals": "^1.0",
@@ -6503,8 +6505,8 @@
                 "issues": "https://github.com/rasuvaeff/yii3-idempotency-db/issues",
                 "source": "https://github.com/rasuvaeff/yii3-idempotency-db"
             },
-            "time": "2026-12-24T16:33:58+00:00",
-            "published-time": "2026-12-24T16:40:42+00:00"
+            "time": "2026-12-25T16:36:01+00:00",
+            "published-time": "2026-12-25T16:40:21+00:00"
         },
         {
             "name": "rasuvaeff/yii3-maintenance-mode",
@@ -7078,16 +7080,16 @@
         },
         {
             "name": "rasuvaeff/yii3-outbox-clickhouse",
-            "version": "v2.0.0",
+            "version": "v2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-outbox-clickhouse.git",
-                "reference": "04923675af266efa1ea379f21bec3e999db34bd3"
+                "reference": "77890777a152eeb0281f4d017c9d2582cc47ca80"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-outbox-clickhouse/zipball/04923675af266efa1ea379f21bec3e999db34bd3",
-                "reference": "04923675af266efa1ea379f21bec3e999db34bd3",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-outbox-clickhouse/zipball/77890777a152eeb0281f4d017c9d2582cc47ca80",
+                "reference": "77890777a152eeb0281f4d017c9d2582cc47ca80",
                 "shasum": ""
             },
             "require": {
@@ -7096,7 +7098,7 @@
                 "psr/clock": "^1.0",
                 "psr/log": "^3.0",
                 "rasuvaeff/clickhouse-toolkit": "^1.6",
-                "rasuvaeff/outbox": "^0.1",
+                "rasuvaeff/outbox": "^1.0",
                 "symfony/console": "^6.4 || ^7.0"
             },
             "require-dev": {
@@ -7160,27 +7162,27 @@
                 "issues": "https://github.com/rasuvaeff/yii3-outbox-clickhouse/issues",
                 "source": "https://github.com/rasuvaeff/yii3-outbox-clickhouse"
             },
-            "time": "2026-12-24T11:27:56+00:00",
-            "published-time": "2026-12-24T11:32:44+00:00"
+            "time": "2026-12-25T14:59:02+00:00",
+            "published-time": "2026-12-25T15:01:53+00:00"
         },
         {
             "name": "rasuvaeff/yii3-outbox-db",
-            "version": "v3.0.0",
+            "version": "v4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-outbox-db.git",
-                "reference": "ff94b72d80a1e0306ed959a94b759dc13c40c09f"
+                "reference": "3621454f19f14a957d1e629feee77fd242cb7e72"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-outbox-db/zipball/ff94b72d80a1e0306ed959a94b759dc13c40c09f",
-                "reference": "ff94b72d80a1e0306ed959a94b759dc13c40c09f",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-outbox-db/zipball/3621454f19f14a957d1e629feee77fd242cb7e72",
+                "reference": "3621454f19f14a957d1e629feee77fd242cb7e72",
                 "shasum": ""
             },
             "require": {
                 "php": "8.3 - 8.5",
                 "psr/clock": "^1.0",
-                "rasuvaeff/outbox": "^0.1",
+                "rasuvaeff/outbox": "^1.0",
                 "symfony/console": "^6.4 || ^7.0",
                 "yiisoft/db": "^2.0",
                 "yiisoft/db-migration": "^2.1"
@@ -7190,7 +7192,7 @@
                 "friendsofphp/php-cs-fixer": "^3.95",
                 "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
-                "rasuvaeff/outbox-testing": "^0.1",
+                "rasuvaeff/outbox-testing": "^0.3",
                 "rasuvaeff/property-testing-testo": "^1.0",
                 "rasuvaeff/rector-named-literals": "^1.0",
                 "rasuvaeff/understudy-testo": "^1.2",
@@ -7248,8 +7250,8 @@
                 "issues": "https://github.com/rasuvaeff/yii3-outbox-db/issues",
                 "source": "https://github.com/rasuvaeff/yii3-outbox-db"
             },
-            "time": "2026-12-24T11:27:50+00:00",
-            "published-time": "2026-12-24T11:32:42+00:00"
+            "time": "2026-12-25T13:15:37+00:00",
+            "published-time": "2026-12-25T13:19:46+00:00"
         },
         {
             "name": "rasuvaeff/yii3-recaptcha",
@@ -8115,22 +8117,22 @@
         },
         {
             "name": "rasuvaeff/yii3-webhooks-db",
-            "version": "v5.0.0",
+            "version": "v6.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-webhooks-db.git",
-                "reference": "7995e7c96048716ecf1ee045f31aad66ec2e8d90"
+                "reference": "531763c79a7866f971083698010115ed48bcff0b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-webhooks-db/zipball/7995e7c96048716ecf1ee045f31aad66ec2e8d90",
-                "reference": "7995e7c96048716ecf1ee045f31aad66ec2e8d90",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-webhooks-db/zipball/531763c79a7866f971083698010115ed48bcff0b",
+                "reference": "531763c79a7866f971083698010115ed48bcff0b",
                 "shasum": ""
             },
             "require": {
                 "php": "8.3 - 8.5",
                 "psr/clock": "^1.0",
-                "rasuvaeff/webhooks": "^0.1",
+                "rasuvaeff/webhooks": "^1.0",
                 "yiisoft/db": "^2.0",
                 "yiisoft/db-migration": "^2.1"
             },
@@ -8141,6 +8143,7 @@
                 "maglnet/composer-require-checker": "^4.17",
                 "rasuvaeff/rector-named-literals": "^1.0",
                 "rasuvaeff/understudy-testo": "^1.0",
+                "rasuvaeff/webhooks-testing": "^0.2",
                 "rector/rector": "^2.4",
                 "roave/backward-compatibility-check": "^8.0",
                 "testo/bridge-infection": "^0.1.6",
@@ -8194,8 +8197,8 @@
                 "issues": "https://github.com/rasuvaeff/yii3-webhooks-db/issues",
                 "source": "https://github.com/rasuvaeff/yii3-webhooks-db"
             },
-            "time": "2026-12-24T11:07:00+00:00",
-            "published-time": "2026-12-24T11:11:32+00:00"
+            "time": "2026-12-25T14:13:44+00:00",
+            "published-time": "2026-12-25T14:16:44+00:00"
         },
         {
             "name": "rasuvaeff/yii3-workflow",
