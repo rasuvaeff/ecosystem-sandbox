@@ -51,6 +51,7 @@ make property-test         # property suite
 make contract-smoke        # OpenAPI request/response over real HTTP
 make testo-integration     # Testo against live PostgreSQL and Redis
 make correlation-smoke     # checkout and worker share one correlation id
+make budget-smoke          # one request budget: retry, second service, PostgreSQL
 make simulate-maintenance  # 503 + Retry-After, health open, no 503 replayed
 make inspect-order ID=<id> # database evidence for one order
 ```
@@ -173,6 +174,12 @@ docker compose run --rm --no-deps app php -l <file>
   cannot honestly reach the gateway — the worker has its own deadline. The
   wrapper hands ContextMiddleware the id CorrelationIdMiddleware minted, so a
   request never carries two correlation ids and a caller cannot pick one.
+- **`mock-budget/` is a pair of services of its own, not a part of the shop.**
+  The checkout has no synchronous call chain that ends in a query, so the
+  budget chain is shown apart, behind the `budget` profile. The evidence is
+  the stock service's journal in Redis under the correlation id the script
+  sent; the shop keeps 500 ms for its answer with `withReserve()`. Do not
+  loosen the 57014 or the "inside its own budget" check: they are the claim.
 - **Flags and settings have one store each, the tables the admin pages write.**
   `yii3-feature-flags-db` binds `FlagProvider`, `yii3-settings-db` binds
   `SettingsProvider`; the application must not bind either (an app binding

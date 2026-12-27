@@ -128,6 +128,7 @@ jobs:
           - analytics-smoke
           - analytics-roundtrip
           - correlation-smoke
+          - budget-smoke
           - simulate-maintenance
           - simulate-network-collapse
           - simulate-lost-reply
@@ -147,7 +148,7 @@ jobs:
 
       - name: Container logs
         if: ${{ failure() }}
-        run: docker compose --profile ui --profile realtime --profile analytics logs --no-color --tail=200 || true
+        run: docker compose --profile ui --profile realtime --profile analytics --profile budget logs --no-color --tail=200 || true
 
       - name: Stop the stack
         if: ${{ always() }}
