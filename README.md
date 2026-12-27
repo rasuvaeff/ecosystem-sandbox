@@ -211,6 +211,7 @@ CI (`.github/workflows/build.yml`) runs every target below on each push and pull
 | `make captcha-smoke` | the opt-in reCAPTCHA gate on the checkout against the payment mock's siteverify stand-in: no token or a forged one is a 403 and creates no order, a verified one reaches the checkout |
 | `make simulate-maintenance` | maintenance 503 with `Retry-After`, health endpoints excluded, header bypass, and no 503 stored under a caller's idempotency key |
 | `make correlation-smoke` | the id minted for the HTTP request is the id both audit rows (HTTP half and worker half) are filed under |
+| `make budget-smoke` | one request budget across two services and a database (`mock-budget/`): a repeated attempt spends it, the second service sees what is left, PostgreSQL stops the query itself when it ends (`57014`), and the first service still answers inside its budget |
 
 ### Tests
 

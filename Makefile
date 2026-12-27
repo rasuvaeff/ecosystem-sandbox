@@ -16,7 +16,7 @@ $(VENDOR): composer.json composer.lock
 ##@ By hand: checkout checkout-replay inspect-order inspect-outbox
 ##@ Static checks: check cs cs-fix psalm rector rector-fix deptrac audit
 ##@ Tests: testo property-test mutation testo-integration
-##@ Scenarios (each asserts an effect, on a fresh volume): smoke contract-smoke property-openapi-smoke specification-smoke centrifugo-smoke centrifugo-http-smoke projection-smoke redis-smoke db-adapters-smoke mcp-smoke mcp-rbac-smoke mcp-http-smoke payments-testing-smoke settings-smoke utm-smoke webhook-smoke webhook-http-smoke observability observability-smoke prometheus-outcomes-smoke redis-queue-smoke ui-smoke ui-full-smoke ui-browser-smoke platform-smoke analytics-smoke analytics-roundtrip correlation-smoke
+##@ Scenarios (each asserts an effect, on a fresh volume): smoke contract-smoke property-openapi-smoke specification-smoke centrifugo-smoke centrifugo-http-smoke projection-smoke redis-smoke db-adapters-smoke mcp-smoke mcp-rbac-smoke mcp-http-smoke payments-testing-smoke settings-smoke utm-smoke webhook-smoke webhook-http-smoke observability observability-smoke prometheus-outcomes-smoke redis-queue-smoke ui-smoke ui-full-smoke ui-browser-smoke platform-smoke analytics-smoke analytics-roundtrip correlation-smoke budget-smoke
 ##@ Failure simulations: simulate-maintenance simulate-network-collapse simulate-lost-reply simulate-race-condition simulate-kill-switch captcha-smoke
 
 help: ## this list
@@ -38,7 +38,7 @@ up: ## start the app and its services (PostgreSQL, Redis, Jaeger, mocks)
 	$(COMPOSE) up -d --build --wait app
 
 down: ## stop every profile and drop the volumes: the next start is a fresh database
-	$(COMPOSE) --profile ui --profile realtime --profile analytics down -v
+	$(COMPOSE) --profile ui --profile realtime --profile analytics --profile budget down -v
 
 logs: ## follow the app and PostgreSQL logs
 	$(COMPOSE) logs -f app postgres
@@ -53,7 +53,7 @@ smoke: ## baseline: health, checkout, replay, workflow, audit, outbox, worker
 	$(COMPOSE) up -d --build --wait app
 	$(COMPOSE) exec -T app ./yii migrate:up -n
 	bash bin/smoke.sh
-	$(COMPOSE) --profile ui --profile realtime --profile analytics down -v
+	$(COMPOSE) --profile ui --profile realtime --profile analytics --profile budget down -v
 
 contract-smoke: ## OpenAPI request and response validation over real HTTP
 	bash -c 'source bin/support/require-no-ui-worker.sh'
@@ -152,25 +152,25 @@ ui-full: ## web UI plus ClickHouse analytics and Grafana
 	@printf 'Web UI: http://127.0.0.1:%s/ui/  Grafana: http://127.0.0.1:%s\n' "$${APP_PORT:-17080}" "$${GRAFANA_PORT:-17300}"
 
 ui-down: ## stop the web UI stack and drop its volumes
-	$(COMPOSE) --profile ui --profile realtime --profile analytics down -v
+	$(COMPOSE) --profile ui --profile realtime --profile analytics --profile budget down -v
 
 ui-smoke: ## every page and asset, both languages, all four cards end to end, the fan-out, one trace
 	WEBHOOK_FAIL_FIRST=1 RESULT_SINKS=centrifugo,webhooks,receipts OUTBOX_RETRY_DELAY_SECONDS=10 $(COMPOSE) --profile ui up -d --build --wait app worker
 	$(COMPOSE) exec -T app ./yii migrate:up -n >/dev/null
 	$(COMPOSE) exec -T app php bin/ui-smoke.php
-	$(COMPOSE) --profile ui --profile realtime --profile analytics down -v
+	$(COMPOSE) --profile ui --profile realtime --profile analytics --profile budget down -v
 
 ui-full-smoke: ## results reach ClickHouse once each, Grafana panels, one inbox row per sink
 	WEBHOOK_FAIL_FIRST=1 RESULT_SINKS=centrifugo,webhooks,receipts,clickhouse AB_EXPORT=1 OUTBOX_RETRY_DELAY_SECONDS=10 $(COMPOSE) --profile ui --profile analytics up -d --build --wait app worker prometheus clickhouse grafana
 	$(COMPOSE) exec -T app ./yii migrate:up -n >/dev/null
 	$(COMPOSE) exec -T app ./yii clickhouse:migrations:migrate >/dev/null
 	$(COMPOSE) exec -T -e RESULT_SINKS="$$($(COMPOSE) exec -T worker printenv RESULT_SINKS)" app php bin/ui-full-smoke.php
-	$(COMPOSE) --profile ui --profile realtime --profile analytics down -v
+	$(COMPOSE) --profile ui --profile realtime --profile analytics --profile budget down -v
 
 ui-browser-smoke: ## the shop page in headless Chrome
 	WEBHOOK_FAIL_FIRST=1 RESULT_SINKS=centrifugo,webhooks,receipts OUTBOX_RETRY_DELAY_SECONDS=10 $(COMPOSE) --profile ui up -d --build --wait app worker prometheus
 	$(COMPOSE) exec -T app ./yii migrate:up -n >/dev/null
-	node bin/ui-browser-smoke.mjs; status=$$?; $(COMPOSE) --profile ui --profile realtime --profile analytics down -v; exit $$status
+	node bin/ui-browser-smoke.mjs; status=$$?; $(COMPOSE) --profile ui --profile realtime --profile analytics --profile budget down -v; exit $$status
 
 mutation: $(VENDOR) ## Infection over Domain and Application, minMsi 95, ratcheted against the last run
 	$(COMPOSE) run --rm app bash bin/mutation-gate.sh
@@ -227,6 +227,10 @@ correlation-smoke: ## checkout and worker share one correlation id
 	$(COMPOSE) up -d --build --wait app
 	$(COMPOSE) exec -T app ./yii migrate:up -n
 	bash bin/correlation-smoke.sh
+
+budget-smoke: $(VENDOR) ## one request budget: a retry spends it, the second service sees the rest, PostgreSQL stops the query
+	$(COMPOSE) --profile budget up -d --build --wait budget-shop
+	SHOP_URL=http://budget-shop:8083 $(COMPOSE) run --rm --no-deps -e SHOP_URL app php bin/budget-smoke.php
 
 simulate-maintenance: ## 503 with Retry-After, health stays open, no 503 is replayed
 	$(COMPOSE) up -d --build --wait app

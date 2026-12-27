@@ -210,6 +210,7 @@ CI (`.github/workflows/build.yml`) на каждый push и pull request гон
 | `make captcha-smoke` | опциональный reCAPTCHA-гейт на checkout против заглушки siteverify в платёжном моке: без токена или с поддельным — 403 и заказа нет, с проверенным — checkout проходит |
 | `make simulate-maintenance` | maintenance 503 с `Retry-After`, исключённые health-пути, bypass по заголовку и отсутствие 503 под ключом идемпотентности |
 | `make correlation-smoke` | id, выданный HTTP-запросу, — тот же, под которым лежат audit-строки обеих половин checkout |
+| `make budget-smoke` | один бюджет запроса на два сервиса и базу (`mock-budget/`): повторная попытка его расходует, второй сервис видит остаток, PostgreSQL сам обрывает запрос, когда бюджет кончился (`57014`), а первый сервис всё равно отвечает в пределах своего |
 
 ### Тесты
 

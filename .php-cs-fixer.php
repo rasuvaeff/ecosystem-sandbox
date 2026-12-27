@@ -12,6 +12,7 @@ $finder = new Finder()
     ->in([
         __DIR__ . '/bin',
         __DIR__ . '/config',
+        __DIR__ . '/mock-budget',
         __DIR__ . '/mock-payment',
         __DIR__ . '/mock-webhook',
         __DIR__ . '/resources',

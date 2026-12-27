@@ -232,6 +232,53 @@ services:
       timeout: 3s
       retries: 20
 
+  # Two services of `make budget-smoke`: one request budget through HTTP, a
+  # retry and a PostgreSQL query. They share the application's vendor/ only.
+  budget-shop:
+    profiles: ["budget"]
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    depends_on:
+      budget-stock:
+        condition: service_healthy
+    environment:
+      STOCK_URL: http://budget-stock:8084
+    volumes:
+      - .:/workspace/sandbox:ro
+    working_dir: /workspace/sandbox
+    command: >-
+      php -S 0.0.0.0:8083 mock-budget/shop.php
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8083/health >/dev/null || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  budget-stock:
+    profiles: ["budget"]
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      REDIS_URL: redis://redis:6379
+      STOCK_DSN: pgsql:host=postgres;dbname=sandbox;application_name=budget-stock
+    volumes:
+      - .:/workspace/sandbox:ro
+    working_dir: /workspace/sandbox
+    command: >-
+      php -S 0.0.0.0:8084 mock-budget/stock.php
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8084/health >/dev/null || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
   centrifugo:
     image: centrifugo/centrifugo:v6
     profiles: ["realtime", "ui"]
