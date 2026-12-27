@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f57ab77506ae157b29de96ebb735447f",
+    "content-hash": "a35a4b9ddc8196f93faa02f045d9706b",
     "packages": [
         {
             "name": "alexkart/curl-builder",
@@ -3315,21 +3315,21 @@
         },
         {
             "name": "rasuvaeff/bulkhead",
-            "version": "v1.4.3",
+            "version": "v1.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/bulkhead.git",
-                "reference": "e4b7a1ec6ae461e3c0d80cf09be03198e35f1316"
+                "reference": "cf67e488283064f06794a83823f495030efa56c9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/bulkhead/zipball/e4b7a1ec6ae461e3c0d80cf09be03198e35f1316",
-                "reference": "e4b7a1ec6ae461e3c0d80cf09be03198e35f1316",
+                "url": "https://api.github.com/repos/rasuvaeff/bulkhead/zipball/cf67e488283064f06794a83823f495030efa56c9",
+                "reference": "cf67e488283064f06794a83823f495030efa56c9",
                 "shasum": ""
             },
             "require": {
                 "php": "8.3 - 8.6",
-                "rasuvaeff/context": "^0.3 || ^0.4 || ^0.5",
+                "rasuvaeff/context": "^0.5 || ^1.0",
                 "rasuvaeff/duration": "^1.0"
             },
             "require-dev": {
@@ -3387,8 +3387,8 @@
                 "issues": "https://github.com/rasuvaeff/bulkhead/issues",
                 "source": "https://github.com/rasuvaeff/bulkhead"
             },
-            "time": "2026-11-27T19:07:18+00:00",
-            "published-time": "2026-11-27T19:07:28+00:00"
+            "time": "2026-12-27T08:35:32+00:00",
+            "published-time": "2026-12-27T08:37:34+00:00"
         },
         {
             "name": "rasuvaeff/circuit-breaker",
@@ -3467,16 +3467,16 @@
         },
         {
             "name": "rasuvaeff/clickhouse-toolkit",
-            "version": "v1.13.0",
+            "version": "v1.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/clickhouse-toolkit.git",
-                "reference": "91aa92cdfce3824c275ae21263d31a134a71589e"
+                "reference": "1f57a9becf1f9f2b72c960898b4e1d2fa5bfcef2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/clickhouse-toolkit/zipball/91aa92cdfce3824c275ae21263d31a134a71589e",
-                "reference": "91aa92cdfce3824c275ae21263d31a134a71589e",
+                "url": "https://api.github.com/repos/rasuvaeff/clickhouse-toolkit/zipball/1f57a9becf1f9f2b72c960898b4e1d2fa5bfcef2",
+                "reference": "1f57a9becf1f9f2b72c960898b4e1d2fa5bfcef2",
                 "shasum": ""
             },
             "require": {
@@ -3486,7 +3486,7 @@
                 "psr/http-factory": "^1.0",
                 "psr/http-message": "^2.0",
                 "psr/log": "^3.0",
-                "rasuvaeff/context": "^0.1 || ^0.2 || ^0.3 || ^0.4 || ^0.5",
+                "rasuvaeff/context": "^0.5 || ^1.0",
                 "simpod/clickhouse-client": "^0.8.3",
                 "symfony/console": "^7.2",
                 "yiisoft/data": "^2.0"
@@ -3552,21 +3552,21 @@
                 "issues": "https://github.com/rasuvaeff/clickhouse-toolkit/issues",
                 "source": "https://github.com/rasuvaeff/clickhouse-toolkit"
             },
-            "time": "2026-11-28T08:45:21+00:00",
-            "published-time": "2026-11-28T08:45:33+00:00"
+            "time": "2026-12-27T08:36:06+00:00",
+            "published-time": "2026-12-27T08:38:26+00:00"
         },
         {
             "name": "rasuvaeff/context",
-            "version": "v0.5.3",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/context.git",
-                "reference": "f6847d4ea03eca272c723222b769dfdfce5496d7"
+                "reference": "1f1c61fc78816f8f0379c57e23c7eddab78b37c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/context/zipball/f6847d4ea03eca272c723222b769dfdfce5496d7",
-                "reference": "f6847d4ea03eca272c723222b769dfdfce5496d7",
+                "url": "https://api.github.com/repos/rasuvaeff/context/zipball/1f1c61fc78816f8f0379c57e23c7eddab78b37c0",
+                "reference": "1f1c61fc78816f8f0379c57e23c7eddab78b37c0",
                 "shasum": ""
             },
             "require": {
@@ -3612,28 +3612,28 @@
                 "issues": "https://github.com/rasuvaeff/context/issues",
                 "source": "https://github.com/rasuvaeff/context"
             },
-            "time": "2026-11-27T20:34:15+00:00",
-            "published-time": "2026-11-27T20:34:25+00:00"
+            "time": "2026-12-27T08:29:59+00:00",
+            "published-time": "2026-12-27T08:32:19+00:00"
         },
         {
             "name": "rasuvaeff/context-db",
-            "version": "v0.5.0",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/context-db.git",
-                "reference": "b216ca9c46f118cd623e42d3e34bda29988cedef"
+                "reference": "c37d7f0335c4f180fba72b554bade28e2d43826b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/context-db/zipball/b216ca9c46f118cd623e42d3e34bda29988cedef",
-                "reference": "b216ca9c46f118cd623e42d3e34bda29988cedef",
+                "url": "https://api.github.com/repos/rasuvaeff/context-db/zipball/c37d7f0335c4f180fba72b554bade28e2d43826b",
+                "reference": "c37d7f0335c4f180fba72b554bade28e2d43826b",
                 "shasum": ""
             },
             "require": {
                 "ext-ctype": "*",
                 "ext-pdo": "*",
                 "php": "8.3 - 8.5",
-                "rasuvaeff/context": "^0.5"
+                "rasuvaeff/context": "^1.0"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
@@ -3694,21 +3694,21 @@
                 "issues": "https://github.com/rasuvaeff/context-db/issues",
                 "source": "https://github.com/rasuvaeff/context-db"
             },
-            "time": "2026-11-27T20:34:15+00:00",
-            "published-time": "2026-11-27T20:34:25+00:00"
+            "time": "2026-12-27T08:35:16+00:00",
+            "published-time": "2026-12-27T08:37:05+00:00"
         },
         {
             "name": "rasuvaeff/context-http",
-            "version": "v0.5.0",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/context-http.git",
-                "reference": "823577d334d65aefe311d5ddaff4b57467caae82"
+                "reference": "6cd5f679f2494aa967d03ab6fde89a8fb2e525a7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/context-http/zipball/823577d334d65aefe311d5ddaff4b57467caae82",
-                "reference": "823577d334d65aefe311d5ddaff4b57467caae82",
+                "url": "https://api.github.com/repos/rasuvaeff/context-http/zipball/6cd5f679f2494aa967d03ab6fde89a8fb2e525a7",
+                "reference": "6cd5f679f2494aa967d03ab6fde89a8fb2e525a7",
                 "shasum": ""
             },
             "require": {
@@ -3718,12 +3718,12 @@
                 "psr/http-message": "^2.0",
                 "psr/http-server-handler": "^1.0",
                 "psr/http-server-middleware": "^1.0",
-                "rasuvaeff/context": "^0.5"
+                "rasuvaeff/context": "^1.0"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
                 "friendsofphp/php-cs-fixer": "^3.95",
-                "guzzlehttp/guzzle": "^7.9",
+                "guzzlehttp/guzzle": "^8.6",
                 "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
                 "nyholm/psr7": "^1.8",
@@ -3766,8 +3766,8 @@
                 "issues": "https://github.com/rasuvaeff/context-http/issues",
                 "source": "https://github.com/rasuvaeff/context-http"
             },
-            "time": "2026-11-27T20:30:26+00:00",
-            "published-time": "2026-11-27T20:30:37+00:00"
+            "time": "2026-12-27T08:34:58+00:00",
+            "published-time": "2026-12-27T08:36:12+00:00"
         },
         {
             "name": "rasuvaeff/duration",
@@ -4536,26 +4536,26 @@
         },
         {
             "name": "rasuvaeff/resilience",
-            "version": "v0.3.2",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/resilience.git",
-                "reference": "372e28ada1240582fd76b3c51153569bde59de86"
+                "reference": "9fdfea166dda192dc018e642c815ad39c3079aab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/resilience/zipball/372e28ada1240582fd76b3c51153569bde59de86",
-                "reference": "372e28ada1240582fd76b3c51153569bde59de86",
+                "url": "https://api.github.com/repos/rasuvaeff/resilience/zipball/9fdfea166dda192dc018e642c815ad39c3079aab",
+                "reference": "9fdfea166dda192dc018e642c815ad39c3079aab",
                 "shasum": ""
             },
             "require": {
                 "php": "8.3 - 8.6",
                 "psr/clock": "^1.0",
-                "rasuvaeff/bulkhead": "^1.4",
+                "rasuvaeff/bulkhead": "^1.5",
                 "rasuvaeff/circuit-breaker": "^1.3",
-                "rasuvaeff/context": "^0.3 || ^0.4 || ^0.5",
+                "rasuvaeff/context": "^1.0",
                 "rasuvaeff/duration": "^1.1",
-                "rasuvaeff/retry": "^1.6.2"
+                "rasuvaeff/retry": "^1.8"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
@@ -4592,8 +4592,8 @@
                 "issues": "https://github.com/rasuvaeff/resilience/issues",
                 "source": "https://github.com/rasuvaeff/resilience"
             },
-            "time": "2026-11-22T12:17:13+00:00",
-            "published-time": "2026-11-22T12:17:38+00:00"
+            "time": "2026-12-27T08:40:16+00:00",
+            "published-time": "2026-12-27T08:41:47+00:00"
         },
         {
             "name": "rasuvaeff/result",
@@ -4649,16 +4649,16 @@
         },
         {
             "name": "rasuvaeff/retry",
-            "version": "v1.7.3",
+            "version": "v1.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/retry.git",
-                "reference": "a761294dd625fdb55dd1009208564c3e8bd77ee5"
+                "reference": "cb0250bd1f7011aaa47189203e4eff696979d096"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/retry/zipball/a761294dd625fdb55dd1009208564c3e8bd77ee5",
-                "reference": "a761294dd625fdb55dd1009208564c3e8bd77ee5",
+                "url": "https://api.github.com/repos/rasuvaeff/retry/zipball/cb0250bd1f7011aaa47189203e4eff696979d096",
+                "reference": "cb0250bd1f7011aaa47189203e4eff696979d096",
                 "shasum": ""
             },
             "require": {
@@ -4667,7 +4667,7 @@
                 "psr/http-client": "^1.0",
                 "psr/http-message": "^2.0",
                 "psr/log": "^1.0 || ^2.0 || ^3.0",
-                "rasuvaeff/context": "^0.1 || ^0.2 || ^0.3 || ^0.4 || ^0.5",
+                "rasuvaeff/context": "^0.5 || ^1.0",
                 "rasuvaeff/duration": "^1.0"
             },
             "require-dev": {
@@ -4710,8 +4710,8 @@
                 "issues": "https://github.com/rasuvaeff/retry/issues",
                 "source": "https://github.com/rasuvaeff/retry"
             },
-            "time": "2026-11-27T19:08:13+00:00",
-            "published-time": "2026-11-27T19:08:24+00:00"
+            "time": "2026-12-27T08:35:31+00:00",
+            "published-time": "2026-12-27T08:37:17+00:00"
         },
         {
             "name": "rasuvaeff/schema",
@@ -5597,16 +5597,16 @@
         },
         {
             "name": "rasuvaeff/yii3-clickhouse-toolkit",
-            "version": "v1.5.0",
+            "version": "v1.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-clickhouse-toolkit.git",
-                "reference": "f0abd7168cf7e7fac5b71c9b4210a8f0149e06d5"
+                "reference": "441464c3822d3caa790b1832c63928098943d8c7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-clickhouse-toolkit/zipball/f0abd7168cf7e7fac5b71c9b4210a8f0149e06d5",
-                "reference": "f0abd7168cf7e7fac5b71c9b4210a8f0149e06d5",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-clickhouse-toolkit/zipball/441464c3822d3caa790b1832c63928098943d8c7",
+                "reference": "441464c3822d3caa790b1832c63928098943d8c7",
                 "shasum": ""
             },
             "require": {
@@ -5614,7 +5614,7 @@
                 "psr/http-client": "^1.0",
                 "psr/http-factory": "^1.0",
                 "rasuvaeff/clickhouse-toolkit": "^1.10",
-                "rasuvaeff/context": "^0.1 || ^0.2 || ^0.3 || ^0.4 || ^0.5",
+                "rasuvaeff/context": "^0.5 || ^1.0",
                 "simpod/clickhouse-client": "^0.8.3",
                 "yiisoft/definitions": "^3.0"
             },
@@ -5672,8 +5672,8 @@
                 "issues": "https://github.com/rasuvaeff/yii3-clickhouse-toolkit/issues",
                 "source": "https://github.com/rasuvaeff/yii3-clickhouse-toolkit"
             },
-            "time": "2026-11-28T09:10:42+00:00",
-            "published-time": "2026-11-28T09:10:54+00:00"
+            "time": "2026-12-27T08:39:58+00:00",
+            "published-time": "2026-12-27T08:41:12+00:00"
         },
         {
             "name": "rasuvaeff/yii3-correlation-id",
