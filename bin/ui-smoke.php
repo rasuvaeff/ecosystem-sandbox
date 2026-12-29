@@ -319,8 +319,8 @@ $client->post('/admin/settings/payment.gateway_connect_timeout_ms/reset', ['allo
 check($settingValue($client) === $configured, 'a reset must give the configured value back');
 $results[] = 'admin=settings(saved,reset)';
 
-// yii3-ab-testing: the visitor gets a variant and a signed receipt; the
-// exposure is an outbox row, waiting for the exporter `make ui-full` runs.
+// ab-testing: the visitor gets a variant and a signed receipt; the exposure
+// is an outbox row, waiting for the exporter `make ui-full` runs.
 $experiment = json_decode((string) $client->get('/api/v1/experiments/checkout-button')->getBody(), true, 512, JSON_THROW_ON_ERROR);
 check(in_array($experiment['variant'] ?? null, ['control', 'green'], true) && is_string($experiment['receipt'] ?? null), 'the pay-button experiment must assign a variant with a receipt');
 $waiting = json_decode((string) $client->get('/api/v1/analytics')->getBody(), true, 512, JSON_THROW_ON_ERROR)['experiment'];

@@ -11,9 +11,14 @@ use HttpSoft\Message\StreamFactory;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Rasuvaeff\Payments\CreatePaymentRequest;
+use Rasuvaeff\Payments\CreateRefundRequest;
 use Rasuvaeff\Payments\Money;
 use Rasuvaeff\Payments\OperationId;
+use Rasuvaeff\Payments\PaymentReference;
 use Rasuvaeff\Payments\PaymentState;
+use Rasuvaeff\Payments\RefundReference;
+use Rasuvaeff\Payments\RefundState;
+use Rasuvaeff\Payments\RetrieveRefundRequest;
 use Rasuvaeff\Understudy\Arg;
 use Rasuvaeff\Understudy\Invocation;
 use Rasuvaeff\Understudy\Understudy;
@@ -150,6 +155,41 @@ final class HttpPaymentGatewayTest
             ->createPayment($this->request());
 
         Assert::same($captured->last()->getHeaderLine('Idempotency-Key'), expected: 'payment-order-1');
+    }
+
+    public function aRefundNamesTheChargeAndCarriesItsKey(): void
+    {
+        $captured = Arg::captor(RequestInterface::class);
+        $client = Understudy::for(ClientInterface::class);
+        when(static fn () => $client->sendRequest($captured->capture()))->answers(
+            static fn (Invocation $call): Response => self::jsonResponse(status: 200, payload: ['state' => 'succeeded', 'amountCents' => 1999, 'payment' => 'payment-order-1', 'reference' => 'r-1']),
+        );
+        $gateway = new HttpPaymentGateway($client, baseUrl: 'http://payment-mock:8081', clock: new StaticClock(now: new \DateTimeImmutable(datetime: '2026-01-01T00:00:00+00:00')));
+
+        $refund = $gateway->createRefund(new CreateRefundRequest(
+            operationId: new OperationId(value: 'order-1'),
+            payment: new PaymentReference(provider: $gateway->provider(), id: 'payment-order-1'),
+            amount: Money::minorUnits(amount: 1999, currency: 'USD'),
+            idempotencyKey: 'refund-order-1',
+        ));
+
+        Assert::same((string) $captured->last()->getUri(), expected: 'http://payment-mock:8081/refund');
+        Assert::same($captured->last()->getHeaderLine('Idempotency-Key'), expected: 'refund-order-1');
+        Assert::same((string) $captured->last()->getBody(), expected: '{"payment":"payment-order-1","amountCents":1999}');
+        Assert::same([$refund->state, $refund->actualAmount?->minorUnits, $refund->payment->id], [RefundState::Succeeded, 1999, 'payment-order-1']);
+
+        $gateway->retrieveRefund(new RetrieveRefundRequest(operationId: new OperationId(value: 'order-1'), refund: $refund->refund));
+        Assert::same((string) $captured->last()->getUri(), expected: 'http://payment-mock:8081/refunds/r-1');
+    }
+
+    public function aRefundTheBankDidNotMakeReturnsNothing(): void
+    {
+        $gateway = $this->gateway(status: 200, payload: ['state' => 'failed', 'amountCents' => 1999, 'payment' => 'payment-order-1', 'reference' => 'r-1']);
+
+        $refund = $gateway->retrieveRefund(new RetrieveRefundRequest(operationId: new OperationId(value: 'order-1'), refund: new RefundReference(provider: $gateway->provider(), id: 'r-1')));
+
+        Assert::same($refund->state, RefundState::Failed);
+        Assert::null($refund->actualAmount);
     }
 
     private function gateway(int $status, array $payload): HttpPaymentGateway

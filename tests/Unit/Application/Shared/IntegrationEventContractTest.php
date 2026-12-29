@@ -16,6 +16,7 @@ use App\Application\Shared\Integration\IntegrationEventRegistry;
 use App\Domain\Ordering\Amount;
 use App\Domain\Ordering\Event\OrderStatusChanged;
 use App\Domain\Ordering\OrderId;
+use App\Domain\Ordering\OrderStatus;
 use App\Domain\Ordering\OrderTransition;
 use App\Infrastructure\Ordering\Outbox\PublishOrderIntegrationEvents;
 use App\Infrastructure\Shared\Correlation\CurrentRequestId;
@@ -37,6 +38,7 @@ use Testo\Codecov\Covers;
 use Testo\Data\DataProvider;
 use Testo\Test;
 
+use function Rasuvaeff\Understudy\verify;
 use function Rasuvaeff\Understudy\when;
 
 /**
@@ -97,10 +99,26 @@ final class IntegrationEventContractTest
     public static function whatTheProducerWritesTheConsumerReadsGenerators(): array
     {
         return [
-            'transition' => Gen::enum(OrderTransition::class),
+            'transition' => Gen::elements([OrderTransition::StartPayment, OrderTransition::MarkPaid, OrderTransition::MarkFailed, OrderTransition::RecoverPayment]),
             'orderId' => Gen::stringOf(minLength: 1, maxLength: OrderId::MAX_LENGTH),
             'cents' => Gen::intBetween(Amount::MIN_CENTS, Amount::MAX_CENTS),
         ];
+    }
+
+    /** The subscribers follow a payment to its result; a refund is not one of their events. */
+    public function aRefundIsNotPublished(): void
+    {
+        $bus = Understudy::for(IntegrationEventBus::class);
+
+        new PublishOrderIntegrationEvents(bus: $bus, queueTracing: new QueueTracing(NullTracer::instance()), requestId: new CurrentRequestId(holder: new CorrelationIdHolder()))(new OrderStatusChanged(
+            orderId: new OrderId(value: 'order-1'),
+            amount: new Amount(cents: 1999),
+            transition: OrderTransition::Refund,
+            from: OrderStatus::Paid,
+            to: OrderStatus::Refunded,
+        ));
+
+        verify(static fn () => $bus->publish(Arg::any()), never: true);
     }
 
     /**

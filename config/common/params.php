@@ -6,21 +6,21 @@ use App\Domain\Ordering\OrderStatus;
 use Rasuvaeff\Yii3CorrelationId\CorrelationIdMiddleware;
 
 return [
-    // One experiment on the shop page: the pay button. Assignment is a hash of
-    // the visitor's ab_id cookie, exposures and conversions go to the outbox,
-    // and `make ui-full` exports them to ClickHouse.
+    // The pay-button test. Its definition is a row the ab-testing:* commands
+    // change (yii3-ab-testing-db), made by a migration; exposures, orders and
+    // refunds go to the outbox, and `make ui-full` exports them to ClickHouse.
     'rasuvaeff/yii3-ab-testing' => [
-        'experiments' => [
-            'checkout-button' => [
-                'enabled' => true,
-                'salt' => 'checkout-button-v1',
-                'fallbackVariant' => 'control',
-                'variants' => ['control' => 50, 'green' => 50],
-            ],
-        ],
+        'dimensions' => [App\Infrastructure\Marketing\Http\DeviceContext::DEVICE],
+        // Signs the kept variants (cookie) and the exposure receipt that comes
+        // back with the checkout, so a client cannot claim the other variant.
+        'signingKeys' => [App\Environment::string(name: 'AB_SIGNING_KEY', default: 'sandbox-ab-signing-key-0123456789abcdef')],
+        // Served over plain HTTP (a LAN address included): a Secure cookie
+        // would be dropped there, making a new visitor of every page view.
+        'cookies' => ['secure' => false],
     ],
-    'rasuvaeff/yii3-ab-testing-outbox' => [
-        'aggregateIdSecret' => App\Environment::string(name: 'AB_AGGREGATE_SECRET', default: 'sandbox-ab-aggregate-secret'),
+    'rasuvaeff/yii3-ab-testing-db' => [
+        'table' => App\Domain\Shared\TableNames::AB_EXPERIMENTS,
+        'assignments_table' => App\Domain\Shared\TableNames::AB_ASSIGNMENTS,
     ],
     // PostgreSQL: yiisoft/db-migration's migrate:up over every package's
     // migration namespace plus the application's own; the history table
@@ -39,12 +39,13 @@ return [
             'Rasuvaeff\\Yii3FilestorageAttachments\\Migration',
             'Rasuvaeff\\Yii3FeatureFlagsDb\\Migration',
             'Rasuvaeff\\Yii3SettingsDb\\Migration',
+            'Rasuvaeff\\Yii3AbTestingDb\\Migration',
             'App\\Infrastructure\\Migration',
         ],
     ],
     // ClickHouse: yii3-clickhouse-toolkit's clickhouse:migrations:migrate over
     // the application's .sql files. Its own bookkeeping table, apart from the
-    // one yii3-ab-testing-clickhouse's SchemaMigrations keeps.
+    // one ab-testing-clickhouse's SchemaMigrations keeps.
     'rasuvaeff/yii3-clickhouse-toolkit' => [
         'host' => App\Environment::string(name: 'CLICKHOUSE_HOST', default: 'clickhouse'),
         'port' => App\Environment::int(name: 'CLICKHOUSE_PORT', default: 8123),
@@ -58,7 +59,7 @@ return [
         ],
     ],
     'rasuvaeff/yii3-outbox-clickhouse' => [
-        'routes' => Rasuvaeff\Yii3AbTestingOutbox\AbTestingClickHouseRoutes::map(),
+        'routes' => new Rasuvaeff\AbTesting\ClickHouse\AnalyticsSchema()->routes(),
     ],
     // Payment receipts: plain text, small, shown inline. The signing key turns
     // a file id into a time-limited download URL; rotate it by adding a key.

@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Endpoint\Console\Payments;
+
+use App\Application\Payments\RefundPayment\RefundPaymentCommand;
+use App\Application\Payments\RefundPayment\RefundPaymentHandler;
+use App\Domain\Ordering\OrderId;
+use App\Domain\Shared\Exception\DomainException;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
+
+#[AsCommand(name: 'sandbox:orders:refund', description: 'Return the money of a paid order')]
+final class RefundOrderCommand extends Command
+{
+    public function __construct(private readonly RefundPaymentHandler $refund)
+    {
+        parent::__construct();
+    }
+
+    protected function configure(): void
+    {
+        $this->addArgument(name: 'order', mode: InputArgument::REQUIRED, description: 'Id of the order');
+    }
+
+    protected function execute(InputInterface $input, OutputInterface $output): int
+    {
+        /** @var string $orderId a required argument is always a string */
+        $orderId = $input->getArgument('order');
+
+        try {
+            $this->refund->handle(command: new RefundPaymentCommand(orderId: new OrderId(value: $orderId)));
+        } catch (DomainException|\InvalidArgumentException $exception) {
+            $output->writeln('<error>' . $exception->getMessage() . '</error>');
+
+            return Command::FAILURE;
+        }
+        $output->writeln('refunded ' . $orderId);
+
+        return Command::SUCCESS;
+    }
+}

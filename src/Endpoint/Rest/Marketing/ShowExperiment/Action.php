@@ -4,31 +4,28 @@ declare(strict_types=1);
 
 namespace App\Endpoint\Rest\Marketing\ShowExperiment;
 
-use App\Application\Marketing\RecordExposure\RecordExposureCommand;
-use App\Application\Marketing\RecordExposure\RecordExposureHandler;
+use App\Domain\Marketing\CheckoutConversion;
+use App\Domain\Shared\Transaction\TransactionManager;
 use App\Endpoint\Rest\Marketing\ShowExperiment\Data\ExposureResult;
 use App\Endpoint\Rest\Shared\ResponseFactory\ResponseFactory;
 use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use Rasuvaeff\Yii3AbTestingWeb\SignedReceiptCodec;
-use Rasuvaeff\Yii3AbTestingWeb\StickyAssignmentRequestAccessor;
-use Rasuvaeff\Yii3AbTestingWeb\SubjectIdRequestAccessor;
+use Rasuvaeff\AbTesting\AssignmentSource;
+use Rasuvaeff\AbTesting\Event\ExposureEvent;
+use Rasuvaeff\AbTesting\Web\Experiments;
+use Rasuvaeff\AbTesting\Web\ReceiptCodec;
 
 /**
- * The shop page's A/B test: which pay button this visitor sees. The visitor
- * is the `ab_id` cookie SubjectIdMiddleware keeps; StickyAssignmentMiddleware
- * pins the variant. Showing the button is the exposure; the signed receipt
- * comes back with the checkout, which records the conversion against the
- * variant actually seen.
+ * The shop page's A/B test: which pay button this visitor sees. Showing the
+ * button is the exposure; its signed receipt comes back with the checkout,
+ * which records the order against the variant actually seen.
  */
 final readonly class Action
 {
-    public const string EXPERIMENT = 'checkout-button';
-
     public function __construct(
-        private RecordExposureHandler $recordExposure,
-        private SignedReceiptCodec $receipts,
+        private TransactionManager $transactions,
+        private ReceiptCodec $receipts,
         private ResponseFactory $responseFactory,
     ) {}
 
@@ -54,7 +51,7 @@ final readonly class Action
                             new OA\Property(
                                 property: 'reason',
                                 type: 'string',
-                                enum: ['assigned', 'forced', 'fallback_disabled', 'fallback_targeting_mismatch'],
+                                enum: ['assigned', 'forced', 'fallback_disabled', 'fallback_targeting_mismatch', 'fallback_no_subject'],
                             ),
                             new OA\Property(
                                 property: 'sticky',
@@ -62,7 +59,7 @@ final readonly class Action
                             ),
                             new OA\Property(
                                 property: 'receipt',
-                                type: 'string',
+                                type: ['string', 'null'],
                             ),
                         ],
                         type: 'object',
@@ -74,20 +71,20 @@ final readonly class Action
     ])]
     public function __invoke(ServerRequestInterface $request): ResponseInterface
     {
-        $subject = new SubjectIdRequestAccessor()->require($request);
-        $assignment = new StickyAssignmentRequestAccessor()->resolver($request)->resolve(
-            experiment: self::EXPERIMENT,
-            subjectId: $subject->value,
+        $experiments = Experiments::of($request);
+        $assignment = $experiments->assign(experiment: CheckoutConversion::EXPERIMENT);
+        // The outbox refuses a write outside a transaction.
+        $exposure = $this->transactions->execute(
+            operation: static fn (): ?ExposureEvent => $experiments->expose(assignment: $assignment),
         );
-        $exposure = $this->recordExposure->handle(command: new RecordExposureCommand(assignment: $assignment));
 
         return $this->responseFactory->success(
             data: new ExposureResult(
-                experiment: self::EXPERIMENT,
+                experiment: $assignment->experiment,
                 variant: $assignment->variant,
                 reason: $assignment->reason->value,
-                sticky: $assignment->isSticky(),
-                receipt: $this->receipts->encode($exposure->receipt()),
+                sticky: $assignment->source !== AssignmentSource::Computed,
+                receipt: $exposure instanceof ExposureEvent ? $this->receipts->encode($exposure->receipt()) : null,
             ),
             headers: ['Cache-Control' => 'no-store'],
         );

@@ -14,11 +14,11 @@ final readonly class ExposureResult implements \JsonSerializable
         public string $variant,
         public string $reason,
         public bool $sticky,
-        public string $receipt,
+        public ?string $receipt,
     ) {}
 
     /**
-     * @return array{experiment: string, variant: string, reason: string, sticky: bool, receipt: string}
+     * @return array{experiment: string, variant: string, reason: string, sticky: bool, receipt: ?string}
      */
     public function jsonSerialize(): array
     {

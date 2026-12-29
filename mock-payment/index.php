@@ -33,7 +33,24 @@ if ($method === 'GET' && preg_match('#^/payments/([^/]+)$#', $path, $match) === 
 // under a key.
 if ($method === 'GET' && preg_match('#^/ledger/([^/]+)$#', $path, $match) === 1) {
     $key = rawurldecode($match[1]);
-    respond(200, ['key' => $key, 'charges' => is_file($ledger($key, 'charge')) ? 1 : 0]);
+    respond(200, ['key' => $key, 'charges' => is_file($ledger($key, 'charge')) ? 1 : 0, 'refunds' => is_file($ledger($key, 'refund')) ? 1 : 0]);
+}
+
+// The money goes back: once per charge, whatever the repeats. A charge the
+// bank does not hold cannot be returned.
+$refund = static fn (string $payment): array => ['state' => 'succeeded', 'amountCents' => (int) file_get_contents($ledger($payment, 'refund')), 'payment' => $payment, 'reference' => $payment];
+if ($method === 'POST' && $path === '/refund') {
+    $body = json_decode((string) file_get_contents('php://input'), true);
+    $payment = is_array($body) ? (string) ($body['payment'] ?? '') : '';
+    if ($payment === '' || !is_file($ledger($payment, 'charge'))) {
+        respond(422, ['error' => 'no_such_charge']);
+    }
+    copy($ledger($payment, 'charge'), $ledger($payment, 'refund'));
+    respond(200, $refund($payment));
+}
+if ($method === 'GET' && preg_match('#^/refunds/([^/]+)$#', $path, $match) === 1) {
+    $payment = rawurldecode($match[1]);
+    is_file($ledger($payment, 'refund')) ? respond(200, $refund($payment)) : respond(404, ['error' => 'not_found']);
 }
 
 if ($path !== '/charge' || $method !== 'POST') {

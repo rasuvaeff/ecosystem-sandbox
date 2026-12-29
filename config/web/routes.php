@@ -29,9 +29,8 @@ use App\Infrastructure\Operations\Http\CaptchaGate;
 use App\Infrastructure\Operations\Http\RequestBudget;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
+use Rasuvaeff\AbTesting\Web\AbTestingMiddleware;
 use Rasuvaeff\Mcp\McpAction;
-use Rasuvaeff\Yii3AbTestingWeb\StickyAssignmentMiddleware;
-use Rasuvaeff\Yii3AbTestingWeb\SubjectIdMiddleware;
 use Rasuvaeff\Yii3FeatureFlagsUi\FlagRoutes;
 use Rasuvaeff\Yii3FilestorageWeb\Action\FileDownloadAction;
 use Rasuvaeff\Yii3HealthCheck\HealthEndpoint;
@@ -112,8 +111,7 @@ return [
         // route alone: a global middleware would put Set-Cookie on every API
         // answer, replays of the idempotency cache included.
         Route::get(pattern: '/experiments/checkout-button')
-            ->middleware(SubjectIdMiddleware::class)
-            ->middleware(StickyAssignmentMiddleware::class)
+            ->middleware(AbTestingMiddleware::class)
             ->action(middlewareDefinition: MarketingShowExperimentAction::class)
             ->name(name: 'experiment.checkout_button'),
 

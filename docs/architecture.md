@@ -26,8 +26,8 @@ Predis, ClickHouse) out of Domain, Application and Endpoint.
 | Context | Owns | Publishes |
 |---|---|---|
 | Ordering | `Order` aggregate and its lifecycle (yii3-workflow), checkout, evidence/timeline/list read models, the `orders` table | value objects, `OrderPlaced`/`OrderStatusChanged`, read-side queries, integration events (`payment.requested`, `order.paid`, `order.payment_failed`), `OrdersTable` as a read model |
-| Payments | capture handler, gateway adapter behind the resilience pipeline, receipts, outcome metrics | `PaymentCaptured`, `PaymentDeclined` |
-| Marketing | UTM attribution, the pay-button A/B experiment | `CheckoutConversion::GOAL` |
+| Payments | capture handler, gateway adapter behind the resilience pipeline, receipts, outcome metrics | `PaymentCaptured`, `PaymentDeclined`, `PaymentRecovered`, `PaymentRefunded` |
+| Marketing | UTM attribution, the pay-button A/B experiment | `CheckoutConversion` (experiment, goal, key of an order) |
 | Analytics | ClickHouse export and reports (totals, campaigns, experiment), Grafana status | — |
 | Assistant | MCP tools, the in-process agent, its audit trail, RBAC identities | — |
 | Operations | health checks, request budget, captcha gate, trace view, operator panel | — |
@@ -48,7 +48,8 @@ reads, DI wiring) and are left out of the slice rules.
 - Listeners do the cross-cutting work in that transaction:
   `PublishOrderIntegrationEvents` maps `OrderStatusChanged` to an outbox row,
   `AuditOrderStatusChanges` writes the audit log, `CreditOrderToMarketing`
-  records attribution and the A/B conversion.
+  records attribution and the A/B conversion, `TakeRefundOffMarketing` the
+  refund.
 - Integration events are classes (`IntegrationEvent`: frozen type, version,
   one rasuvaeff/schema definition, `toPayload()`), published through
   `IntegrationEventBus` (the outbox) and parsed by consumers only through the
@@ -56,8 +57,8 @@ reads, DI wiring) and are left out of the slice rules.
   consumer to the same schema.
 - Integration event types and payloads are a frozen contract
   (`payment.requested` with `correlationId` and `trace`, `order.paid`,
-  `order.payment_failed`, `ab.exposure`, `ab.conversion`); a domain event may
-  be renamed, an outbox type never.
+  `order.payment_failed`; the A/B ones, `ab.*.v1`, are ab-testing's contract);
+  a domain event may be renamed, an outbox type never.
 - Outbox consumers are integration-event handlers: `PaymentRequestedConsumer`
   calls `CapturePaymentHandler`, whose `PaymentCaptured`/`PaymentDeclined`
   Ordering's `ApplyPaymentOutcome` turns into the next status; `ResultFanOut`
@@ -81,6 +82,8 @@ reads, DI wiring) and are left out of the slice rules.
   nothing. An unanswered last attempt abandons it and asks for a
   reconciliation; a charge found then pays the failed order after all
   (`recover_payment`, in the saga step's transaction).
+- A refund is a command, not a step of the saga: `RefundPaymentHandler` asks
+  the bank under one key per order, then `PaymentRefunded` moves the order.
 
 ## Read models and screens
 
@@ -108,13 +111,12 @@ fixed map that yii3-mcp's `McpServerFactory` requires.
 - ClickHouse schema: yii3-clickhouse-toolkit, `./yii
   clickhouse:migrations:migrate`, over
   `src/Infrastructure/Migration/ClickHouse/*.sql`; the A/B tables are
-  yii3-ab-testing-clickhouse's `SchemaMigrations`.
+  ab-testing-clickhouse's `SchemaMigrations`.
 - ClickHouse reads: clickhouse-toolkit's `select()` builder (1.12, built for
   this sandbox's reads — clickhouse-toolkit#45): validated identifiers,
   aggregates and scalars from closed sets, `FINAL`, `GROUP BY`, mandatory
-  filters, every value and the LIMIT bound as `{name:Type}`. The one join (the
-  A/B variant report) stays a constant skeleton with bound values — the
-  builder has no join by design.
+  filters, every value and the LIMIT bound as `{name:Type}`. The A/B report is
+  read by ab-testing-clickhouse's `ResultsReader`.
 
 ## Untrusted input
 

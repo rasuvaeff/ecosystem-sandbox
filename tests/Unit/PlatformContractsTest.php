@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
+use Rasuvaeff\AbTesting\AbTesting;
+use Rasuvaeff\AbTesting\ConfigExperimentProvider;
 use Rasuvaeff\Outbox\InMemoryStorage;
 use Rasuvaeff\Outbox\OutboxMessage;
 use Rasuvaeff\Outbox\OutboxStatus;
@@ -13,8 +15,6 @@ use Rasuvaeff\Outbox\PublishException;
 use Rasuvaeff\Outbox\RetryPolicy;
 use Rasuvaeff\Understudy\Arg;
 use Rasuvaeff\Understudy\Understudy;
-use Rasuvaeff\Yii3AbTesting\ConfigExperimentProvider;
-use Rasuvaeff\Yii3AbTesting\WeightedHashAssignmentStrategy;
 use Testo\Assert;
 use Testo\Codecov\Covers;
 use Testo\Test;
@@ -22,20 +22,18 @@ use Yiisoft\Test\Support\Clock\StaticClock;
 use function Rasuvaeff\Understudy\when;
 
 #[Test]
-#[Covers(WeightedHashAssignmentStrategy::class)]
+#[Covers(AbTesting::class)]
 final class PlatformContractsTest
 {
     public function assignmentIsStableForTheSameSubject(): void
     {
-        $provider = new ConfigExperimentProvider([
-            'checkout' => ['salt' => 'test', 'fallbackVariant' => 'control', 'variants' => ['control' => 50, 'green' => 50]],
-        ]);
-        $experiments = $provider->getExperiments();
-        $strategy = new WeightedHashAssignmentStrategy();
+        $abTesting = new AbTesting(experiments: new ConfigExperimentProvider([
+            'checkout' => ['fallbackVariant' => 'control', 'variants' => ['control' => 50, 'green' => 50]],
+        ]));
 
         Assert::same(
-            $strategy->assign($experiments['checkout']->salt, subjectId: 'customer-1', variants: $experiments['checkout']->variants),
-            $strategy->assign($experiments['checkout']->salt, subjectId: 'customer-1', variants: $experiments['checkout']->variants),
+            $abTesting->assign(experiment: 'checkout', subjectId: 'customer-1')->variant,
+            $abTesting->assign(experiment: 'checkout', subjectId: 'customer-1')->variant,
         );
     }
 

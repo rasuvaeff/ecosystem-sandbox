@@ -65,24 +65,17 @@ return [
     // (localStorage) and sends the touchpoint as X-Utm-* headers, so the
     // server writes no cookie of its own.
     Rasuvaeff\Yii3Utm\UtmHistoryStore::class => Rasuvaeff\Yii3Utm\NullUtmHistoryStore::class,
-    Rasuvaeff\Yii3AbTesting\ExperimentProvider::class => static fn (): Rasuvaeff\Yii3AbTesting\ConfigExperimentProvider => new Rasuvaeff\Yii3AbTesting\ConfigExperimentProvider(
-        config: (array) ($params['rasuvaeff/yii3-ab-testing']['experiments'] ?? []),
-    ),
-    // The sandbox is served over plain HTTP (a LAN address included); a
-    // Secure cookie would be dropped there, minting a new visitor — and
-    // possibly a new variant — on every page view.
-    Rasuvaeff\Yii3AbTestingWeb\SubjectIdMiddleware::class => static fn (): Rasuvaeff\Yii3AbTestingWeb\SubjectIdMiddleware => new Rasuvaeff\Yii3AbTestingWeb\SubjectIdMiddleware(
-        secure: false,
-    ),
-    Rasuvaeff\Yii3AbTestingWeb\StickyAssignmentMiddleware::class => static fn (Rasuvaeff\Yii3AbTesting\AbTesting $ab): Rasuvaeff\Yii3AbTestingWeb\StickyAssignmentMiddleware => new Rasuvaeff\Yii3AbTestingWeb\StickyAssignmentMiddleware(
-        resolver: $ab,
-        signer: new Yiisoft\Cookies\CookieSigner(key: App\Environment::string(name: 'AB_COOKIE_SECRET', default: 'sandbox-ab-cookie-secret-0123456789abcdef')),
-    ),
-    // The exposure receipt travels back with the checkout (X-Ab-Receipt); the
-    // signature is what stops a client from claiming the other variant.
-    Rasuvaeff\Yii3AbTestingWeb\SignedReceiptCodec::class => static fn (): Rasuvaeff\Yii3AbTestingWeb\SignedReceiptCodec => new Rasuvaeff\Yii3AbTestingWeb\SignedReceiptCodec(
-        secret: App\Environment::string(name: 'AB_RECEIPT_SECRET', default: 'sandbox-ab-receipt-secret-0123456789abcdef'),
-    ),
+    Rasuvaeff\AbTesting\Web\ContextProvider::class => App\Infrastructure\Marketing\Http\DeviceContext::class,
+    Rasuvaeff\AbTesting\ClickHouse\SchemaMigrations::class => static fn (Rasuvaeff\ClickHouseToolkit\ClickHouseClientFactory $clients): Rasuvaeff\AbTesting\ClickHouse\SchemaMigrations => new Rasuvaeff\AbTesting\ClickHouse\SchemaMigrations(client: $clients->create()),
+    Rasuvaeff\AbTesting\ClickHouse\ResultsReader::class => static fn (Rasuvaeff\ClickHouseToolkit\ClickHouseClientFactory $clients): Rasuvaeff\AbTesting\ClickHouse\ResultsReader => new Rasuvaeff\AbTesting\ClickHouse\ResultsReader(client: $clients->create()),
+    // Minutes, where a shop would have days: the report counts a visitor once
+    // both windows have closed, and a person watches it.
+    App\Infrastructure\Analytics\ClickHouse\ClickHouseExperimentResults::class => [
+        '__construct()' => [
+            'attributionWindow' => Rasuvaeff\Duration\Duration::seconds(App\Environment::int(name: 'AB_ATTRIBUTION_SECONDS', default: 600)),
+            'refundWindow' => Rasuvaeff\Duration\Duration::seconds(App\Environment::int(name: 'AB_REFUND_SECONDS', default: 600)),
+        ],
+    ],
     // The package's definition plus a reporter: the middleware catches every
     // exception below it, so without one a 500 was never logged.
     Rasuvaeff\Yii3ApiProblem\ProblemDetailsMiddleware::class => static fn (
@@ -266,6 +259,7 @@ return [
         tracer: $tracer,
         propagate: false,
     ),
+    Rasuvaeff\Payments\RefundGatewayInterface::class => Rasuvaeff\Payments\PaymentGatewayInterface::class,
     Rasuvaeff\Payments\PaymentGatewayInterface::class => static function (ClientInterface $client, ClockInterface $clock) use ($params): App\Infrastructure\Payments\Gateway\HttpPaymentGateway {
         return new App\Infrastructure\Payments\Gateway\HttpPaymentGateway(
             client: $client,
@@ -275,10 +269,12 @@ return [
     },
     App\Infrastructure\Payments\Gateway\ResilientPaymentGateway::class => static fn (
         Rasuvaeff\Payments\PaymentGatewayInterface $gateway,
+        Rasuvaeff\Payments\RefundGatewayInterface $refunds,
         CompiledPipeline $resilience,
         Settings $settings,
     ): App\Infrastructure\Payments\Gateway\ResilientPaymentGateway => new App\Infrastructure\Payments\Gateway\ResilientPaymentGateway(
         gateway: $gateway,
+        refunds: $refunds,
         resilience: $resilience,
         // Reconciliation retries on its own, outside the charge's
         // breaker: see ResilientPaymentGateway.

@@ -188,7 +188,7 @@ async function postCheckout(order) {
             'Idempotency-Key': order.key,
             ...campaignHeaders(),
             ...captchaHeaders(),
-            ...(state.experiment === null ? {} : { 'X-Ab-Receipt': state.experiment.receipt }),
+            ...(state.experiment?.receipt ? { 'X-Ab-Receipt': state.experiment.receipt } : {}),
         },
         body: JSON.stringify({
             orderId: order.id,
@@ -404,7 +404,7 @@ function stopPolling() {
 }
 
 function isSettled(evidence) {
-    const final = ['paid', 'payment_failed'].includes(evidence.order.status);
+    const final = ['paid', 'payment_failed', 'refunded'].includes(evidence.order.status);
 
     const event = resultEvent(evidence);
 
@@ -424,7 +424,8 @@ function resultEvent(evidence) {
 }
 
 function deriveSteps(evidence) {
-    const status = evidence.order.status;
+    // The steps tell of the payment; a refunded order was paid.
+    const status = evidence.order.status === 'refunded' ? 'paid' : evidence.order.status;
     const job = paymentJob(evidence);
     const attempts = job?.attempts ?? 0;
     const maxAttempts = evidence.maxAttempts;

@@ -18,6 +18,7 @@ use App\Domain\Ordering\OrderTransition;
 use App\Domain\Payments\Event\PaymentCaptured;
 use App\Domain\Payments\Event\PaymentDeclined;
 use App\Domain\Payments\Event\PaymentRecovered;
+use App\Domain\Payments\Event\PaymentRefunded;
 use App\Domain\Shared\Transaction\TransactionManager;
 use App\Tests\Support\InMemoryOrderRepository;
 use Psr\EventDispatcher\EventDispatcherInterface;
@@ -79,6 +80,31 @@ final class ApplyPaymentOutcomeTest
         verify(static fn () => $events->dispatch(Arg::satisfies(
             static fn (mixed $event): bool => $event instanceof OrderStatusChanged && $event->transition === OrderTransition::RecoverPayment,
         )), times: 1);
+    }
+
+    public function aRefundMovesAPaidOrder(): void
+    {
+        $orders = new InMemoryOrderRepository($this->order(status: OrderStatus::Paid));
+        $events = Understudy::for(EventDispatcherInterface::class);
+
+        new ApplyPaymentOutcome(orders: $orders, lifecycle: $this->applyingLifecycle(), transactions: $this->transactions(), events: $events)
+            ->onRefunded(event: new PaymentRefunded(orderId: new OrderId(value: 'order-1'), refundKey: 'refund-1'));
+
+        Assert::same($orders->find(id: new OrderId(value: 'order-1'))?->status(), OrderStatus::Refunded);
+        verify(static fn () => $events->dispatch(Arg::satisfies(
+            static fn (mixed $event): bool => $event instanceof OrderStatusChanged && $event->to === OrderStatus::Refunded,
+        )), times: 1);
+    }
+
+    public function theRefundKeyIsTheLifecycleIdempotencyKey(): void
+    {
+        $lifecycle = Understudy::for(OrderLifecycle::class);
+        when(static fn () => $lifecycle->apply(Arg::any(), Arg::any(), Arg::any(), Arg::any()))->returns(false);
+
+        new ApplyPaymentOutcome(orders: new InMemoryOrderRepository($this->order(status: OrderStatus::Refunded)), lifecycle: $lifecycle, transactions: $this->transactions(), events: Understudy::for(EventDispatcherInterface::class))
+            ->onRefunded(event: new PaymentRefunded(orderId: new OrderId(value: 'order-1'), refundKey: 'refund-7'));
+
+        verify(static fn () => $lifecycle->apply(Arg::any(), OrderTransition::Refund, 'refund-7', Arg::any()), times: 1);
     }
 
     public function theRecoveryKeyIsTheLifecycleIdempotencyKey(): void

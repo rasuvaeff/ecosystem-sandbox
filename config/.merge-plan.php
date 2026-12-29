@@ -6,7 +6,10 @@ declare(strict_types=1);
 return [
     '/' => [
         'di' => [
-            'rasuvaeff/yii3-ab-testing-clickhouse' => [
+            'rasuvaeff/yii3-ab-testing' => [
+                'config/di.php',
+            ],
+            'rasuvaeff/yii3-ab-testing-db' => [
                 'config/di.php',
             ],
             'rasuvaeff/yii3-ab-testing-outbox' => [
@@ -96,9 +99,6 @@ return [
             'yiisoft/router-fastroute' => [
                 'config/di.php',
             ],
-            'rasuvaeff/yii3-ab-testing' => [
-                'config/di.php',
-            ],
             'rasuvaeff/yii3-audit-log' => [
                 'config/di.php',
             ],
@@ -173,7 +173,10 @@ return [
             ],
         ],
         'params' => [
-            'rasuvaeff/yii3-ab-testing-clickhouse' => [
+            'rasuvaeff/yii3-ab-testing' => [
+                'config/params.php',
+            ],
+            'rasuvaeff/yii3-ab-testing-db' => [
                 'config/params.php',
             ],
             'rasuvaeff/yii3-ab-testing-outbox' => [
@@ -264,9 +267,6 @@ return [
                 'config/params.php',
             ],
             'yiisoft/yii-swagger' => [
-                'config/params.php',
-            ],
-            'rasuvaeff/yii3-ab-testing' => [
                 'config/params.php',
             ],
             'rasuvaeff/yii3-audit-log' => [

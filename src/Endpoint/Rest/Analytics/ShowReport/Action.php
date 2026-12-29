@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Endpoint\Rest\Analytics\ShowReport;
 
 use App\Application\Analytics\GetAnalyticsReport\GetAnalyticsReportHandler;
+use App\Domain\Marketing\CheckoutConversion;
 use App\Endpoint\Rest\Analytics\ShowReport\Data\AnalyticsReportResult;
-use App\Endpoint\Rest\Marketing\ShowExperiment\Action as ShowExperiment;
 use App\Endpoint\Rest\Shared\ResponseFactory\ResponseFactory;
 use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface;
@@ -79,8 +79,8 @@ final readonly class Action
                                 ),
                                 new OA\Property(
                                     property: 'experiment',
-                                    description: 'The pay-button A/B test, read from ClickHouse (variants) and the outbox (pending)',
-                                    required: ['name', 'pending', 'variants'],
+                                    description: 'The pay-button A/B test: numbers and verdicts from ClickHouse, pending from the outbox',
+                                    required: ['name', 'pending', 'attributionSeconds', 'refundSeconds', 'variants', 'verdicts'],
                                     properties: [
                                         new OA\Property(
                                             property: 'name',
@@ -92,17 +92,33 @@ final readonly class Action
                                             minimum: 0,
                                         ),
                                         new OA\Property(
+                                            property: 'attributionSeconds',
+                                            type: 'integer',
+                                            minimum: 1,
+                                        ),
+                                        new OA\Property(
+                                            property: 'refundSeconds',
+                                            type: 'integer',
+                                            minimum: 0,
+                                        ),
+                                        new OA\Property(
                                             property: 'variants',
+                                            description: 'participants, converted and the sums count visitors whose windows have closed; assigned is everybody',
                                             type: 'array',
                                             items: new OA\Items(
-                                                required: ['variant', 'visitors', 'converted'],
+                                                required: ['variant', 'assigned', 'participants', 'converted', 'grossCents', 'refundsCents', 'netCents'],
                                                 properties: [
                                                     new OA\Property(
                                                         property: 'variant',
                                                         type: 'string',
                                                     ),
                                                     new OA\Property(
-                                                        property: 'visitors',
+                                                        property: 'assigned',
+                                                        type: 'integer',
+                                                        minimum: 0,
+                                                    ),
+                                                    new OA\Property(
+                                                        property: 'participants',
                                                         type: 'integer',
                                                         minimum: 0,
                                                     ),
@@ -110,6 +126,59 @@ final readonly class Action
                                                         property: 'converted',
                                                         type: 'integer',
                                                         minimum: 0,
+                                                    ),
+                                                    new OA\Property(
+                                                        property: 'grossCents',
+                                                        type: 'integer',
+                                                        minimum: 0,
+                                                    ),
+                                                    new OA\Property(
+                                                        property: 'refundsCents',
+                                                        type: 'integer',
+                                                        minimum: 0,
+                                                    ),
+                                                    new OA\Property(
+                                                        property: 'netCents',
+                                                        type: 'integer',
+                                                    ),
+                                                ],
+                                                type: 'object',
+                                                additionalProperties: false,
+                                            ),
+                                        ),
+                                        new OA\Property(
+                                            property: 'verdicts',
+                                            description: 'Every variant against the control, once per metric; empty when a variant has no weight',
+                                            type: 'array',
+                                            items: new OA\Items(
+                                                required: ['metric', 'variant', 'outcome', 'reason', 'lower', 'upper'],
+                                                properties: [
+                                                    new OA\Property(
+                                                        property: 'metric',
+                                                        type: 'string',
+                                                        enum: ['checkout', 'net_revenue'],
+                                                    ),
+                                                    new OA\Property(
+                                                        property: 'variant',
+                                                        type: 'string',
+                                                    ),
+                                                    new OA\Property(
+                                                        property: 'outcome',
+                                                        type: 'string',
+                                                        enum: ['better_than_control', 'worse_than_control', 'no_decision_yet', 'sample_ratio_mismatch'],
+                                                    ),
+                                                    new OA\Property(
+                                                        property: 'reason',
+                                                        type: ['string', 'null'],
+                                                        enum: ['not_enough_data', 'interval_covers_zero', 'data_problem', 'metric_does_not_decide', null],
+                                                    ),
+                                                    new OA\Property(
+                                                        property: 'lower',
+                                                        type: ['number', 'null'],
+                                                    ),
+                                                    new OA\Property(
+                                                        property: 'upper',
+                                                        type: ['number', 'null'],
                                                     ),
                                                 ],
                                                 type: 'object',
@@ -174,6 +243,6 @@ final readonly class Action
     )]
     public function __invoke(): ResponseInterface
     {
-        return $this->responseFactory->success(data: new AnalyticsReportResult(report: $this->report->handle(experiment: ShowExperiment::EXPERIMENT)));
+        return $this->responseFactory->success(data: new AnalyticsReportResult(report: $this->report->handle(experiment: CheckoutConversion::EXPERIMENT)));
     }
 }

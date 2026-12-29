@@ -10,4 +10,5 @@ enum OrderStatus: string
     case Processing = 'processing';
     case Paid = 'paid';
     case PaymentFailed = 'payment_failed';
+    case Refunded = 'refunded';
 }

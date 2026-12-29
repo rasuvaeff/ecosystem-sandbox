@@ -24,9 +24,11 @@ return [
         PublishOrderIntegrationEvents::class,
         AuditOrderStatusChanges::class,
         [App\Infrastructure\Analytics\Projection\OrderSummaryProjector::class, 'onStatusChanged'],
+        App\Application\Marketing\Event\TakeRefundOffMarketing::class,
     ],
     App\Domain\Marketing\Event\CheckoutAttributed::class => [[App\Infrastructure\Analytics\Projection\OrderSummaryProjector::class, 'onAttributed']],
     PaymentCaptured::class => [[ApplyPaymentOutcome::class, 'onCaptured']],
     PaymentDeclined::class => [[ApplyPaymentOutcome::class, 'onDeclined']],
     App\Domain\Payments\Event\PaymentRecovered::class => [[ApplyPaymentOutcome::class, 'onRecovered']],
+    App\Domain\Payments\Event\PaymentRefunded::class => [[ApplyPaymentOutcome::class, 'onRefunded']],
 ];

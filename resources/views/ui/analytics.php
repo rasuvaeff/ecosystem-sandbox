@@ -46,9 +46,11 @@ $this->setParameter('page', $page);
         <p class="note" data-i18n="analytics.ab.text"></p>
         <p class="note" id="ab-pending"></p>
         <table class="table" id="ab-table" hidden>
-            <thead><tr><th data-i18n="analytics.ab.col.variant"></th><th data-i18n="analytics.ab.col.visitors"></th><th data-i18n="analytics.ab.col.converted"></th><th data-i18n="analytics.ab.col.rate"></th></tr></thead>
+            <thead><tr><th data-i18n="analytics.ab.col.variant"></th><th data-i18n="analytics.ab.col.assigned"></th><th data-i18n="analytics.ab.col.participants"></th><th data-i18n="analytics.ab.col.converted"></th><th data-i18n="analytics.ab.col.rate"></th><th data-i18n="analytics.ab.col.gross"></th><th data-i18n="analytics.ab.col.refunds"></th><th data-i18n="analytics.ab.col.net"></th></tr></thead>
             <tbody id="ab-variants"></tbody>
         </table>
+        <ul class="tools" id="ab-verdicts" hidden></ul>
+        <p class="note" id="ab-windows"></p>
     </section>
 
     <section class="panel" id="data" hidden>

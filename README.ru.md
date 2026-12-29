@@ -62,14 +62,14 @@ description, canonical, Open Graph, JSON-LD; персональная стран
 
 | Страница | Что показывает | Пакеты за ней |
 |---|---|---|
-| Оплата заказа | оформить заказ тестовой картой и смотреть по шагам: граф workflow (пройденный путь, возможные сейчас переходы), журнал аудита, живой индикатор предохранителя, статус по WebSocket, повтор запроса; «рекламные» ссылки приносят кампанию, которой засчитывается заказ; кнопка оплаты — A/B-тест (control / green); к оплаченному заказу прикладывается файл чека по подписанной ссылке | workflow, outbox, audit-log, idempotency, centrifugo, utm, utm-db, ab-testing, ab-testing-web, filestorage, filestorage-db, filestorage-web, filestorage-attachments |
+| Оплата заказа | оформить заказ тестовой картой и смотреть по шагам: граф workflow (пройденный путь, возможные сейчас переходы), журнал аудита, живой индикатор предохранителя, статус по WebSocket, повтор запроса; «рекламные» ссылки приносят кампанию, которой засчитывается заказ; кнопка оплаты — A/B-тест (control / green), его настройки лежат в PostgreSQL; к оплаченному заказу прикладывается файл чека по подписанной ссылке | workflow, outbox, audit-log, idempotency, centrifugo, utm, utm-db, ab-testing, ab-testing-web, yii3-ab-testing, yii3-ab-testing-db, filestorage, filestorage-db, filestorage-web, filestorage-attachments |
 | Предохранитель | состояние, окно сбоев, отсчёт до пробы, места bulkhead — из Redis | circuit-breaker, bulkhead, resilience, retry |
 | Трассировка | трейс одного заказа «водопадом»: HTTP-запрос, задание worker'а, вызов банка — один трейс через outbox; само чтение идёт под бюджетом запроса (`X-Request-Timeout-Ms` сокращает его, 1 мс даёт 504) | telemetry, telemetry-otel, context, context-http |
 | Пульт оператора | здоровье зависимостей, флаги с причиной, техработы, типизированные настройки, настоящий маскировщик аудита на примере; рубильники и настройки меняются на страницах администрирования самих пакетов (`/admin/flags`, `/admin/settings`) | health-check, feature-flags, feature-flags-db, feature-flags-ui, maintenance-mode, settings, settings-db, settings-ui, audit-log |
 | Контракт API | запросы, сгенерированные из OpenAPI-документа, правильные и нарочно испорченные, браузер шлёт их в настоящий API; каждое расхождение показано | openapi-contract, property-testing-openapi |
 | ИИ-агент | заранее прописанный разговор по MCP о заказе (без нейросети: отвечает настоящий MCP-сервер магазина): агент с правами и без (закрыто по умолчанию); каждый вызов, дошедший до инструмента, показан своей строкой журнала аудита | mcp, mcp-rbac-bridge, mcp-audit-log-bridge |
 | Вебхуки | журнал попыток отправителя рядом с журналом получателя: подпись HMAC, нарочный 500, повтор | webhooks, webhooks-db, outbox-webhooks-bridge |
-| Аналитика | результаты оплат в ClickHouse (`make ui-full`): отчёт — по заказам со страницы магазина, сгенерированные и скриптовые считаются отдельно; Grafana строит графики Prometheus и запрашивает ClickHouse напрямую; отчёт по кампаниям из PostgreSQL работает и в обычном `make ui`; A/B-тест сравнивает посетителей и конверсии по вариантам (в обычном `make ui` его события ждут в outbox) | clickhouse-toolkit, utm-db, ab-testing-outbox, ab-testing-clickhouse, outbox-clickhouse |
+| Аналитика | результаты оплат в ClickHouse (`make ui-full`): отчёт — по заказам со страницы магазина, сгенерированные и скриптовые считаются отдельно; Grafana строит графики Prometheus и запрашивает ClickHouse напрямую; отчёт по кампаниям из PostgreSQL работает и в обычном `make ui`; A/B-тест показывает заказы, их сумму за вычетом возвратов и вердикт: лучше, хуже или решения пока нет (в обычном `make ui` его события ждут в outbox) | clickhouse-toolkit, utm-db, ab-testing-outbox, ab-testing-clickhouse, ab-testing-stats, outbox-clickhouse |
 | Тесты | как магазин проверяет сам себя — по отчётам, которые оставили последние `make testo`, `make property-test` и `make mutation` в `build/`: unit-тесты слой за слоем, как сгенерированные случаи каждого property-теста распределились по веткам, и mutation-гейт — нарочно внесённые ошибки, где, и несколько из них с тестом, который каждую поймал | testo, property-testing-testo, infection, mutation-history |
 
 | Карта | Сумма | Что происходит |
@@ -95,7 +95,7 @@ Centrifugo и получателю вебхуков, а в `make ui-full` — е
 | Проверка | Что доказывает |
 |---|---|
 | `make ui-smoke` | все страницы и ассеты, ключи текстов обоих языков, все четыре карты от начала до конца, разносчик (история Centrifugo, вебхук отклонён и принят, подписан), один трейс от запроса до вызова банка |
-| `make ui-full-smoke` | результаты попадают в ClickHouse по одному разу, хотя каждый доставлен дважды; скриптовый заказ не попадает в отчёт; ClickHouse-панель Grafana возвращает заказы магазина; посетитель сохраняет свой вариант, подписанная квитанция засчитывается один раз, подделанная — никогда |
+| `make ui-full-smoke` | результаты попадают в ClickHouse по одному разу, хотя каждый доставлен дважды; скриптовый заказ не попадает в отчёт; ClickHouse-панель Grafana возвращает заказы магазина; посетитель, дважды увидевший кнопку оплаты, — один посетитель A/B-теста |
 | `make ui-browser-smoke` | поднимает стек `ui`, гоняет его с хоста (Node 22+, Chrome) и гасит: ни одна страница не падает, страница заказа получает push по WebSocket, страница контракта не находит расхождений |
 
 ## Сценарий
@@ -122,6 +122,9 @@ worker (сверка)
   -> спрашивает банк, что стало со списанием (GET /payments/{key})
   -> списано: payment_failed -> paid в транзакции шага саги,
      outbox-строка order.paid
+оператор (sandbox:orders:refund <заказ>)
+  -> банк возвращает деньги (POST /refund, один ключ возврата на заказ)
+  -> paid -> refunded, outbox-строка ab.refund.v1; повтор ничего не меняет
 ```
 
 Внешний платёж никогда не выполняется внутри транзакции БД, поэтому rollback не
@@ -168,7 +171,7 @@ checkout никогда не перезапускает заказ не в ст�
 | `GET /api/v1/operator` | флаги, техработы, настройки, маскировщик аудита — только чтение, без секретов |
 | `GET/POST /admin/flags…`, `/admin/settings…` | страницы администрирования `yii3-feature-flags-ui` и `yii3-settings-ui` над таблицами `feature_flags` и `settings` (серверный рендеринг, Bootstrap; без аутентификации) |
 | `GET /api/v1/webhooks` | попытки отправителя вебхуков и журнал получателя |
-| `GET /api/v1/analytics` | результаты оплат из ClickHouse (без него `available: false`), A/B-тест по вариантам, кампании из PostgreSQL |
+| `GET /api/v1/analytics` | результаты оплат из ClickHouse (без него `available: false`), A/B-тест по вариантам с вердиктами, кампании из PostgreSQL |
 | `GET /api/v1/experiments/checkout-button` | вариант кнопки оплаты для посетителя (ставит `ab_id` и подписанный cookie `ab_variants`), показ записан через outbox, плюс подписанная квитанция, которую checkout возвращает в `X-Ab-Receipt` |
 | `GET /api/v1/contract/checkout-cases` | запросы оформления, сгенерированные из OpenAPI-документа; ничего не отправляется |
 | `GET /api/v1/agent/transcript` | разговор по MCP внутри процесса: агент с правами и без, вместе с записанными им строками аудита |
@@ -221,7 +224,7 @@ CI (`.github/workflows/build.yml`) на каждый push и pull request гон
 | `make contract-smoke` / `contract-test` | валидация request/response по OpenAPI на реальном HTTP (202, 200, 400, 404, 409), применение фильтров списка, percent-encoded id заказа |
 | `make property-openapi-smoke` | 100 валидных и 50 негативных сгенерированных cases с детерминированным seed |
 | `make testo-integration` / `integration-test` | Testo против живых PostgreSQL и Redis |
-| `make platform-smoke` | tenancy, A/B exposure, ClickHouse routing, file storage, семантика reCAPTCHA |
+| `make platform-smoke` | tenancy, назначение варианта A/B, ClickHouse routing, file storage, семантика reCAPTCHA |
 
 ### Профили пакетов
 
@@ -237,6 +240,7 @@ CI (`.github/workflows/build.yml`) на каждый push и pull request гон
 | `make centrifugo-smoke` / `centrifugo-http-smoke` / `projection-smoke` | realtime-проекция `order.paid` и `order.payment_failed` in-memory и на реальном Centrifugo v6; ни один результат оплаты не остаётся pending |
 | `make mcp-smoke` / `mcp-rbac-smoke` / `mcp-http-smoke` / `mcp` | MCP-инструменты, fail-closed RBAC, реальный Streamable HTTP эндпоинт; RBAC- и HTTP-смоуки находят свой вызов в `audit_log`, записанный на `MCP_USER_ID` |
 | `make observability-smoke` / `prometheus-outcomes-smoke` / `traces` / `metrics` | серии Prometheus, спаны Jaeger, счётчики `paid` / `failed` / `rejected` |
+| `make ab-smoke` | A/B-тест кнопки оплаты по HTTP: заказ отправлен дважды, возврат запрошен дважды, поддельная квитанция, вердикт на горстке посетителей, новые веса, правило по устройству, два человека в одном браузере |
 | `make analytics-smoke` / `analytics-roundtrip` | опциональный профиль ClickHouse + Grafana и экспорт `order.paid` с чтением назад |
 
 ## Порядок middleware
@@ -308,7 +312,8 @@ status codes, заголовки и тела ответов — это дела�
 | `RESULT_SINKS` | `centrifugo` (`centrifugo,webhooks,receipts` в `make ui`, плюс `clickhouse` в `make ui-full`) | подписчики разносчика результатов, перечисляются явно |
 | `FILES_SIGNING_KEY` | встроенное демо-значение | подписывает ссылки на скачивание чеков (не короче 32 байт) |
 | `AB_EXPORT` | `0` (`1` в `make ui-full`) | worker выгружает A/B-события из outbox в ClickHouse (`sandbox:ab:export`, который один раз создаёт и аналитические таблицы) |
-| `AB_AGGREGATE_SECRET`, `AB_COOKIE_SECRET`, `AB_RECEIPT_SECRET` | встроенные демо-значения | псевдонимные aggregate id в outbox, подпись cookie закреплённого варианта, подпись квитанции о показе |
+| `AB_SIGNING_KEY` | встроенное демо-значение | подписывает cookie закреплённого варианта и квитанцию о показе (не короче 32 байт) |
+| `AB_ATTRIBUTION_SECONDS`, `AB_REFUND_SECONDS` | `600`, `600` | сколько у посетителя A/B-теста времени на заказ и сколько у заказа на возврат; отчёт учитывает посетителя, когда прошло и то и другое |
 | `CENTRIFUGO_TOKEN_SECRET` | встроенное демо-значение | подписывает токен подключения браузера (не короче 32 байт); compose передаёт одно значение и приложению, и Centrifugo |
 | `CAPTCHA_ENABLED`, `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET`, `RECAPTCHA_VERIFY_URL` | `false`, тестовые ключи Google v2, siteverify Google | опциональный reCAPTCHA-гейт на checkout (`X-Captcha-Token`); выключен по умолчанию: проверке нужен интернет, и любой скриптовый checkout её бы не прошёл |
 | `APP_PUBLIC_URL` | `http://127.0.0.1:17080` | база canonical- и Open Graph-адресов UI-страниц (yii3-seo) |
@@ -341,7 +346,7 @@ status codes, заголовки и тела ответов — это дела�
   оплачивает заказ;
 - Kafka намеренно отсутствует: ни один пакет монорепо не реализует Kafka-
   транспорт, поэтому runnable queue-профиль использует Redis Streams;
-- DB-backed реестры tenancy и A/B, браузерные A/B-cookie, endpoint загрузки
-  файлов остаются отдельными профилями вне checkout-пути;
+- DB-backed реестр tenancy и endpoint загрузки файлов остаются отдельными
+  профилями вне checkout-пути;
 - адаптеры Stripe и PayPal в песочницу не входят: они не опубликованы, а
   песочница использует только выпущенные пакеты.

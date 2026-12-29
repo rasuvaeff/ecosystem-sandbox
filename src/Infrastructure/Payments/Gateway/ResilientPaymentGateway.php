@@ -11,15 +11,20 @@ use App\Domain\Payments\ChargeFinding;
 use App\Domain\Payments\ChargeResult;
 use App\Domain\Payments\Exception\ChargeRejectedException;
 use App\Domain\Payments\Exception\GatewayUnavailableException;
+use App\Domain\Payments\Exception\RefundRefusedException;
 use App\Domain\Payments\PaymentGateway;
 use Rasuvaeff\Context\Context;
 use Rasuvaeff\Payments\CreatePaymentRequest;
+use Rasuvaeff\Payments\CreateRefundRequest;
 use Rasuvaeff\Payments\Money;
 use Rasuvaeff\Payments\OperationId;
 use Rasuvaeff\Payments\PaymentAttempt;
 use Rasuvaeff\Payments\PaymentGatewayInterface;
 use Rasuvaeff\Payments\PaymentReference;
 use Rasuvaeff\Payments\PaymentState;
+use Rasuvaeff\Payments\RefundAttempt;
+use Rasuvaeff\Payments\RefundGatewayInterface;
+use Rasuvaeff\Payments\RefundState;
 use Rasuvaeff\Payments\RetrievePaymentRequest;
 use Rasuvaeff\Resilience\CompiledPipeline;
 
@@ -31,6 +36,7 @@ final readonly class ResilientPaymentGateway implements PaymentGateway
 {
     public function __construct(
         private PaymentGatewayInterface $gateway,
+        private RefundGatewayInterface $refunds,
         private CompiledPipeline $resilience,
         /**
          * Retries without the charge's circuit breaker: the outcome a
@@ -90,5 +96,32 @@ final readonly class ResilientPaymentGateway implements PaymentGateway
         }
 
         return $attempt->state === PaymentState::Succeeded ? ChargeFinding::Charged : ChargeFinding::NotCharged;
+    }
+
+    public function refund(Charge $charge, string $refundKey): void
+    {
+        [$context] = Context::background()->withTimeout(seconds: $this->deadlineSeconds);
+
+        try {
+            // Like a reconciliation, about a charge already made: retried on
+            // its own, whatever the breaker of new charges says.
+            $attempt = $this->reconciliation->call(
+                callback: fn (): RefundAttempt => $this->refunds->createRefund(new CreateRefundRequest(
+                    operationId: new OperationId(value: $charge->orderId->value),
+                    payment: new PaymentReference(provider: $this->gateway->provider(), id: $charge->idempotencyKey),
+                    amount: Money::minorUnits(amount: $charge->amount->cents, currency: Amount::CURRENCY),
+                    idempotencyKey: $refundKey,
+                )),
+                context: $context,
+            );
+        } catch (PaymentRequestRejectedException $exception) {
+            throw new RefundRefusedException(message: 'The bank refused the refund', previous: $exception);
+        } catch (\Throwable $exception) {
+            throw new GatewayUnavailableException(message: 'The bank did not answer the refund', previous: $exception);
+        }
+
+        if ($attempt->state !== RefundState::Succeeded) {
+            throw new RefundRefusedException(message: 'The bank did not return the money: ' . $attempt->rawStatus);
+        }
     }
 }

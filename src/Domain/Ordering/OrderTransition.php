@@ -21,12 +21,16 @@ enum OrderTransition: string
      */
     case RecoverPayment = 'recover_payment';
 
+    /** The order came back, and the bank has returned the money. */
+    case Refund = 'refund';
+
     public function source(): OrderStatus
     {
         return match ($this) {
             self::StartPayment => OrderStatus::Pending,
             self::MarkPaid, self::MarkFailed => OrderStatus::Processing,
             self::RecoverPayment => OrderStatus::PaymentFailed,
+            self::Refund => OrderStatus::Paid,
         };
     }
 
@@ -36,6 +40,7 @@ enum OrderTransition: string
             self::StartPayment => OrderStatus::Processing,
             self::MarkPaid, self::RecoverPayment => OrderStatus::Paid,
             self::MarkFailed => OrderStatus::PaymentFailed,
+            self::Refund => OrderStatus::Refunded,
         };
     }
 
