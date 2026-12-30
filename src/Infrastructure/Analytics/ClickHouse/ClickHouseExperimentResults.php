@@ -46,15 +46,15 @@ final readonly class ClickHouseExperimentResults implements ExperimentResults
     public function results(string $experiment): array
     {
         $definition = $this->abTesting->experiments()->get($experiment);
-        // One moment and one set of visitors for the whole row: those whose
-        // time to order and to return the order is over. The orders are read
-        // as they stood when the time to return began.
+        // A row of the table comes from one report, so it is about one set of
+        // visitors: those whose time to order and to return the order is over.
+        // The other report is for the verdict on the share of orders.
         $now = $this->clock->now();
         $orders = $this->reader->conversions(
             experiment: $definition,
             goal: CheckoutConversion::GOAL,
             attributionWindow: $this->attributionWindow,
-            asOf: $now->modify(sprintf('-%d seconds', (int) $this->refundWindow->toSeconds())),
+            asOf: $now,
         );
         $revenue = $this->reader->revenue(
             experiment: $definition,
@@ -67,17 +67,15 @@ final readonly class ClickHouseExperimentResults implements ExperimentResults
         );
 
         $variants = [];
-        foreach ($orders->variants as $name => $row) {
-            $money = $revenue->variants[$name];
+        foreach ($revenue->variants as $row) {
             $variants[] = [
                 'variant' => $row->variant,
-                // everybody up to now, those whose time is not over included
-                'assigned' => $money->assigned,
+                'assigned' => $row->assigned,
                 'participants' => $row->participants,
                 'converted' => $row->converted,
-                'grossCents' => $money->gross,
-                'refundsCents' => $money->refunds,
-                'netCents' => $money->net,
+                'grossCents' => $row->gross,
+                'refundsCents' => $row->refunds,
+                'netCents' => $row->net,
             ];
         }
         if (min($definition->variants) === 0) {

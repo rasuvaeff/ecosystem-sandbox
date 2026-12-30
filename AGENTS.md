@@ -168,8 +168,8 @@ docker compose run --rm --no-deps app php -l <file>
   of an order in the test is `CheckoutConversion::keyOf()`, a hash: an order id
   may hold more bytes than an event key. The sum is of placed orders, less
   refunds, and the page says so. A row is about one set of visitors (those
-  whose time to order and to return an order is over): both reports are read
-  at one moment, the orders as they stood when the time to return began. A
+  whose time to order and to return an order is over), so all of it comes from
+  the revenue report. A
   refund also takes the order out of the paid ones in the campaign report
   (PostgreSQL); the payment results in ClickHouse keep what the bank said. The
   verdict is recomputed on every view: a shop that acts on it stores the first
