@@ -107,9 +107,8 @@ return [
         // Payments.
         Route::get(pattern: '/resilience/payment-gateway')->action(middlewareDefinition: PaymentsShowGatewayProtectionAction::class)->name(name: 'resilience.payment_gateway'),
 
-        // Marketing. The visitor cookie and the sticky variant live on this
-        // route alone: a global middleware would put Set-Cookie on every API
-        // answer, replays of the idempotency cache included.
+        // Marketing. The middleware sits on the one route that asks about an
+        // experiment; it sets cookies only when asked.
         Route::get(pattern: '/experiments/checkout-button')
             ->middleware(AbTestingMiddleware::class)
             ->action(middlewareDefinition: MarketingShowExperimentAction::class)

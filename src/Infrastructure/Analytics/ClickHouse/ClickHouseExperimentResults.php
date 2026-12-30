@@ -8,6 +8,7 @@ use App\Application\Analytics\GetAnalyticsReport\ExperimentResults;
 use App\Domain\Marketing\CheckoutConversion;
 use App\Domain\Ordering\Amount;
 use App\Domain\Shared\TableNames;
+use Psr\Clock\ClockInterface;
 use Rasuvaeff\AbTesting\AbTesting;
 use Rasuvaeff\AbTesting\ClickHouse\AnalyticsSchema;
 use Rasuvaeff\AbTesting\ClickHouse\ResultsReader;
@@ -37,6 +38,7 @@ final readonly class ClickHouseExperimentResults implements ExperimentResults
         private ResultsReader $reader,
         private AbTesting $abTesting,
         private ConnectionInterface $db,
+        private ClockInterface $clock,
         private Duration $attributionWindow,
         private Duration $refundWindow,
     ) {}
@@ -44,10 +46,15 @@ final readonly class ClickHouseExperimentResults implements ExperimentResults
     public function results(string $experiment): array
     {
         $definition = $this->abTesting->experiments()->get($experiment);
+        // One moment and one set of visitors for the whole row: those whose
+        // time to order and to return the order is over. The orders are read
+        // as they stood when the time to return began.
+        $now = $this->clock->now();
         $orders = $this->reader->conversions(
             experiment: $definition,
             goal: CheckoutConversion::GOAL,
             attributionWindow: $this->attributionWindow,
+            asOf: $now->modify(sprintf('-%d seconds', (int) $this->refundWindow->toSeconds())),
         );
         $revenue = $this->reader->revenue(
             experiment: $definition,
@@ -56,6 +63,7 @@ final readonly class ClickHouseExperimentResults implements ExperimentResults
             attributionWindow: $this->attributionWindow,
             refundWindow: $this->refundWindow,
             capPerParticipant: self::CAP_CENTS,
+            asOf: $now,
         );
 
         $variants = [];
@@ -91,11 +99,12 @@ final readonly class ClickHouseExperimentResults implements ExperimentResults
         ]];
     }
 
-    public function windows(): array
+    public function terms(): array
     {
         return [
             'attributionSeconds' => (int) $this->attributionWindow->toSeconds(),
             'refundSeconds' => (int) $this->refundWindow->toSeconds(),
+            'capCents' => self::CAP_CENTS,
         ];
     }
 

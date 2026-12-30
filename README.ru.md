@@ -172,7 +172,7 @@ checkout никогда не перезапускает заказ не в ст�
 | `GET/POST /admin/flags…`, `/admin/settings…` | страницы администрирования `yii3-feature-flags-ui` и `yii3-settings-ui` над таблицами `feature_flags` и `settings` (серверный рендеринг, Bootstrap; без аутентификации) |
 | `GET /api/v1/webhooks` | попытки отправителя вебхуков и журнал получателя |
 | `GET /api/v1/analytics` | результаты оплат из ClickHouse (без него `available: false`), A/B-тест по вариантам с вердиктами, кампании из PostgreSQL |
-| `GET /api/v1/experiments/checkout-button` | вариант кнопки оплаты для посетителя (ставит `ab_id` и подписанный cookie `ab_variants`), показ записан через outbox, плюс подписанная квитанция, которую checkout возвращает в `X-Ab-Receipt` |
+| `GET /api/v1/experiments/checkout-button` | вариант кнопки оплаты для посетителя (ставит подписанные cookie `ab_id` и `ab_variants`), показ записан через outbox, плюс подписанная квитанция, которую checkout возвращает в `X-Ab-Receipt` |
 | `GET /api/v1/contract/checkout-cases` | запросы оформления, сгенерированные из OpenAPI-документа; ничего не отправляется |
 | `GET /api/v1/agent/transcript` | разговор по MCP внутри процесса: агент с правами и без, вместе с записанными им строками аудита |
 | `GET /`, `GET /ui/` | веб-интерфейс (только встроенный сервер) |
@@ -240,7 +240,7 @@ CI (`.github/workflows/build.yml`) на каждый push и pull request гон
 | `make centrifugo-smoke` / `centrifugo-http-smoke` / `projection-smoke` | realtime-проекция `order.paid` и `order.payment_failed` in-memory и на реальном Centrifugo v6; ни один результат оплаты не остаётся pending |
 | `make mcp-smoke` / `mcp-rbac-smoke` / `mcp-http-smoke` / `mcp` | MCP-инструменты, fail-closed RBAC, реальный Streamable HTTP эндпоинт; RBAC- и HTTP-смоуки находят свой вызов в `audit_log`, записанный на `MCP_USER_ID` |
 | `make observability-smoke` / `prometheus-outcomes-smoke` / `traces` / `metrics` | серии Prometheus, спаны Jaeger, счётчики `paid` / `failed` / `rejected` |
-| `make ab-smoke` | A/B-тест кнопки оплаты по HTTP: заказ отправлен дважды, возврат запрошен дважды, поддельная квитанция, вердикт на горстке посетителей, новые веса, правило по устройству, два человека в одном браузере |
+| `make ab-smoke` | A/B-тест кнопки оплаты по HTTP: заказ отправлен дважды, возврат запрошен дважды, поддельная квитанция, никто не учтён, пока заказ ещё можно вернуть, вердикт на горстке посетителей, новые веса, правило по устройству, выключатель, два человека в одном браузере |
 | `make analytics-smoke` / `analytics-roundtrip` | опциональный профиль ClickHouse + Grafana и экспорт `order.paid` с чтением назад |
 
 ## Порядок middleware
@@ -312,8 +312,8 @@ status codes, заголовки и тела ответов — это дела�
 | `RESULT_SINKS` | `centrifugo` (`centrifugo,webhooks,receipts` в `make ui`, плюс `clickhouse` в `make ui-full`) | подписчики разносчика результатов, перечисляются явно |
 | `FILES_SIGNING_KEY` | встроенное демо-значение | подписывает ссылки на скачивание чеков (не короче 32 байт) |
 | `AB_EXPORT` | `0` (`1` в `make ui-full`) | worker выгружает A/B-события из outbox в ClickHouse (`sandbox:ab:export`, который один раз создаёт и аналитические таблицы) |
-| `AB_SIGNING_KEY` | встроенное демо-значение | подписывает cookie закреплённого варианта и квитанцию о показе (не короче 32 байт) |
-| `AB_ATTRIBUTION_SECONDS`, `AB_REFUND_SECONDS` | `600`, `600` | сколько у посетителя A/B-теста времени на заказ и сколько у заказа на возврат; отчёт учитывает посетителя, когда прошло и то и другое |
+| `AB_SIGNING_KEY` | встроенное демо-значение | подписывает cookie с id посетителя и с закреплённым вариантом, а также квитанцию о показе (не короче 32 байт) |
+| `AB_ATTRIBUTION_SECONDS`, `AB_REFUND_SECONDS` | `600`, `600` | сколько у посетителя A/B-теста времени на заказ и сколько у заказа на возврат; отчёт учитывает посетителя, когда прошло и то и другое, поэтому заказы и суммы в строке относятся к одним и тем же посетителям. Вердикт пересчитывается при каждом показе; возврат также убирает заказ из оплаченных в отчёте по кампаниям |
 | `CENTRIFUGO_TOKEN_SECRET` | встроенное демо-значение | подписывает токен подключения браузера (не короче 32 байт); compose передаёт одно значение и приложению, и Centrifugo |
 | `CAPTCHA_ENABLED`, `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET`, `RECAPTCHA_VERIFY_URL` | `false`, тестовые ключи Google v2, siteverify Google | опциональный reCAPTCHA-гейт на checkout (`X-Captcha-Token`); выключен по умолчанию: проверке нужен интернет, и любой скриптовый checkout её бы не прошёл |
 | `APP_PUBLIC_URL` | `http://127.0.0.1:17080` | база canonical- и Open Graph-адресов UI-страниц (yii3-seo) |

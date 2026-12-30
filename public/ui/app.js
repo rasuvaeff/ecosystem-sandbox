@@ -141,7 +141,9 @@ function renderExperiment() {
     }
     $('experiment').textContent = experiment === null
         ? ''
-        : t('ab.current', { variant: experiment.variant, kind: t(experiment.sticky ? 'ab.sticky' : 'ab.computed') });
+        : experiment.reason === 'assigned'
+            ? t('ab.current', { variant: experiment.variant, kind: t(experiment.sticky ? 'ab.sticky' : 'ab.computed') })
+            : t('ab.outside');
 }
 
 function render() {

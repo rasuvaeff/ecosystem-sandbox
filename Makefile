@@ -213,9 +213,9 @@ inspect-outbox: ## the outbox rows and their delivery state
 platform-smoke: $(VENDOR) ## tenancy, A/B exposure, ClickHouse routing, file storage, reCAPTCHA semantics
 	$(COMPOSE) run --rm app php bin/platform-smoke.php
 
-ab-smoke: ## the pay-button A/B test over HTTP: weights, device, repeated order, refund, verdict, a shared browser
+ab-smoke: ## the pay-button A/B test over HTTP: weights, device, kill switch, repeated order, refund, verdict, a shared browser
 	bash -c 'source bin/support/require-no-ui-worker.sh'
-	AB_ATTRIBUTION_SECONDS=20 AB_REFUND_SECONDS=10 $(COMPOSE) --profile analytics up -d --build --wait app clickhouse
+	AB_ATTRIBUTION_SECONDS=10 AB_REFUND_SECONDS=20 $(COMPOSE) --profile analytics up -d --build --wait app clickhouse
 	$(COMPOSE) exec -T app ./yii migrate:up -n >/dev/null
 	$(COMPOSE) exec -T app php bin/ab-smoke.php
 	$(COMPOSE) --profile ui --profile realtime --profile analytics --profile budget down -v

@@ -40,7 +40,7 @@ final readonly class GetAnalyticsReportHandler
             'experiment' => [
                 'name' => $experiment,
                 'pending' => $this->experiment->pendingEvents(),
-                ...$this->experiment->windows(),
+                ...$this->experiment->terms(),
                 'variants' => [],
                 'verdicts' => [],
             ],

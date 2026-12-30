@@ -29,7 +29,7 @@ final readonly class Action
         private ResponseFactory $responseFactory,
     ) {}
 
-    #[OA\Get(path: '/api/v1/experiments/checkout-button', operationId: 'experiment.checkoutButton', description: 'Sets the ab_id visitor cookie and the signed ab_variants sticky cookie. Every call records an exposure in the outbox.', summary: 'The pay-button variant for this visitor, with the exposure recorded', responses: [
+    #[OA\Get(path: '/api/v1/experiments/checkout-button', operationId: 'experiment.checkoutButton', description: 'Sets the signed ab_id visitor cookie and the signed ab_variants sticky cookie. Every call records an exposure in the outbox.', summary: 'The pay-button variant for this visitor, with the exposure recorded', responses: [
         new OA\Response(
             response: 200,
             description: 'The assigned variant and a signed exposure receipt',

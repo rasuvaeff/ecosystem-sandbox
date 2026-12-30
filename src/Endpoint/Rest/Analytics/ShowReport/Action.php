@@ -80,7 +80,7 @@ final readonly class Action
                                 new OA\Property(
                                     property: 'experiment',
                                     description: 'The pay-button A/B test: numbers and verdicts from ClickHouse, pending from the outbox',
-                                    required: ['name', 'pending', 'attributionSeconds', 'refundSeconds', 'variants', 'verdicts'],
+                                    required: ['name', 'pending', 'attributionSeconds', 'refundSeconds', 'capCents', 'variants', 'verdicts'],
                                     properties: [
                                         new OA\Property(
                                             property: 'name',
@@ -102,8 +102,14 @@ final readonly class Action
                                             minimum: 0,
                                         ),
                                         new OA\Property(
+                                            property: 'capCents',
+                                            description: 'One visitor counts for the sums up to this much',
+                                            type: 'integer',
+                                            minimum: 1,
+                                        ),
+                                        new OA\Property(
                                             property: 'variants',
-                                            description: 'participants, converted and the sums count visitors whose windows have closed; assigned is everybody',
+                                            description: 'participants, converted and the sums are about the same visitors: those whose time to order and to return an order is over; assigned is everybody',
                                             type: 'array',
                                             items: new OA\Items(
                                                 required: ['variant', 'assigned', 'participants', 'converted', 'grossCents', 'refundsCents', 'netCents'],

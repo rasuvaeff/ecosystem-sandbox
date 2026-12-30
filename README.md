@@ -173,7 +173,7 @@ never restarts a non-`pending` order.
 | `GET/POST /admin/flags…`, `/admin/settings…` | the admin pages of `yii3-feature-flags-ui` and `yii3-settings-ui` over the `feature_flags` and `settings` tables (server-rendered, Bootstrap; no authentication) |
 | `GET /api/v1/webhooks` | sender's webhook attempts and the receiver's journal |
 | `GET /api/v1/analytics` | payment results from ClickHouse (`available: false` without it), the A/B test per variant with its verdicts, campaigns from PostgreSQL |
-| `GET /api/v1/experiments/checkout-button` | the pay-button variant for this visitor (sets `ab_id` and the signed `ab_variants` cookie), the exposure recorded through the outbox, and a signed receipt the checkout sends back as `X-Ab-Receipt` |
+| `GET /api/v1/experiments/checkout-button` | the pay-button variant for this visitor (sets the signed `ab_id` and `ab_variants` cookies), the exposure recorded through the outbox, and a signed receipt the checkout sends back as `X-Ab-Receipt` |
 | `GET /api/v1/contract/checkout-cases` | checkout requests generated from the OpenAPI document; nothing is sent |
 | `GET /api/v1/agent/transcript` | an in-process MCP conversation by a permitted and an unpermitted agent, with the audit rows it wrote |
 | `GET /`, `GET /ui/` | web UI (built-in server only) |
@@ -241,7 +241,7 @@ CI (`.github/workflows/build.yml`) runs every target below on each push and pull
 | `make centrifugo-smoke` / `centrifugo-http-smoke` / `projection-smoke` | realtime projection of `order.paid` and `order.payment_failed`, in-memory and against real Centrifugo v6; no payment result left pending |
 | `make mcp-smoke` / `mcp-rbac-smoke` / `mcp-http-smoke` / `mcp` | MCP tools, RBAC fail-closed, real Streamable HTTP endpoint; both RBAC and HTTP smokes find their call in `audit_log`, credited to `MCP_USER_ID` |
 | `make observability-smoke` / `prometheus-outcomes-smoke` / `traces` / `metrics` | Prometheus series, Jaeger spans, `paid` / `failed` / `rejected` counters |
-| `make ab-smoke` | the pay-button A/B test over HTTP: an order sent twice, a refund asked for twice, a forged receipt, the verdict on a handful of visitors, new weights, a device rule, two people in one browser |
+| `make ab-smoke` | the pay-button A/B test over HTTP: an order sent twice, a refund asked for twice, a forged receipt, nobody counted while an order may come back, the verdict on a handful of visitors, new weights, a device rule, the kill switch, two people in one browser |
 | `make analytics-smoke` / `analytics-roundtrip` | optional ClickHouse + Grafana profile and an `order.paid` export read back |
 
 ## Middleware order
@@ -313,8 +313,8 @@ status codes, headers or response bodies — `openapi-contract` does.
 | `RESULT_SINKS` | `centrifugo` (`centrifugo,webhooks,receipts` for `make ui`, plus `clickhouse` for `make ui-full`) | subscribers of the result fan-out, named explicitly |
 | `FILES_SIGNING_KEY` | built-in demo value | signs receipt download URLs (at least 32 bytes) |
 | `AB_EXPORT` | `0` (`1` for `make ui-full`) | the worker exports A/B events from the outbox to ClickHouse (`sandbox:ab:export`, which also creates the analytics tables once) |
-| `AB_SIGNING_KEY` | built-in demo value | signs the kept-variant cookie and the exposure receipt (at least 32 bytes) |
-| `AB_ATTRIBUTION_SECONDS`, `AB_REFUND_SECONDS` | `600`, `600` | how long a visitor of the A/B test has to order, and an order to come back; the report counts a visitor once both have passed |
+| `AB_SIGNING_KEY` | built-in demo value | signs the visitor-id and kept-variant cookies and the exposure receipt (at least 32 bytes) |
+| `AB_ATTRIBUTION_SECONDS`, `AB_REFUND_SECONDS` | `600`, `600` | how long a visitor of the A/B test has to order, and an order to come back; the report counts a visitor once both have passed, so orders and sums of a row are about the same visitors. The verdict is recomputed on every view; a refund also takes the order out of the paid ones in the campaign report |
 | `CENTRIFUGO_TOKEN_SECRET` | built-in demo value | signs the browser's connection token (at least 32 bytes); compose hands the same value to the app and to Centrifugo |
 | `CAPTCHA_ENABLED`, `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET`, `RECAPTCHA_VERIFY_URL` | `false`, Google's v2 test keys, Google's siteverify | the opt-in reCAPTCHA gate on the checkout (`X-Captcha-Token`); off by default because the check needs the internet and every scripted checkout would fail it |
 | `APP_PUBLIC_URL` | `http://127.0.0.1:17080` | base of the UI pages' canonical and Open Graph URLs (yii3-seo) |

@@ -21,11 +21,12 @@ interface ExperimentResults
     public function results(string $experiment): array;
 
     /**
-     * How long a visitor has to order, and how long an order may come back.
+     * How long a visitor has to order, how long an order may come back, and
+     * up to what sum one visitor counts.
      *
-     * @return array{attributionSeconds: int, refundSeconds: int}
+     * @return array{attributionSeconds: int, refundSeconds: int, capCents: int}
      */
-    public function windows(): array;
+    public function terms(): array;
 
     /** A/B events still waiting in the outbox for the exporter. */
     public function pendingEvents(): int;

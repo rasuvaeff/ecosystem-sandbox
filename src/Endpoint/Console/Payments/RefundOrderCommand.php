@@ -8,6 +8,7 @@ use App\Application\Payments\RefundPayment\RefundPaymentCommand;
 use App\Application\Payments\RefundPayment\RefundPaymentHandler;
 use App\Domain\Ordering\OrderId;
 use App\Domain\Shared\Exception\DomainException;
+use App\Domain\Shared\Refusal\Refusal;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -33,14 +34,24 @@ final class RefundOrderCommand extends Command
         $orderId = $input->getArgument('order');
 
         try {
-            $this->refund->handle(command: new RefundPaymentCommand(orderId: new OrderId(value: $orderId)));
+            $refunded = $this->refund->handle(command: new RefundPaymentCommand(orderId: new OrderId(value: $orderId)));
         } catch (DomainException|\InvalidArgumentException $exception) {
             $output->writeln('<error>' . $exception->getMessage() . '</error>');
 
             return Command::FAILURE;
         }
-        $output->writeln('refunded ' . $orderId);
 
-        return Command::SUCCESS;
+        return $refunded->match(
+            ok: static function (OrderId $refunded) use ($output): int {
+                $output->writeln('refunded ' . $refunded->value);
+
+                return Command::SUCCESS;
+            },
+            err: static function (Refusal $refusal) use ($output): int {
+                $output->writeln('<error>' . $refusal->reason() . '</error>');
+
+                return Command::FAILURE;
+            },
+        );
     }
 }

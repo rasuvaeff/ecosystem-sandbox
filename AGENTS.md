@@ -157,8 +157,9 @@ docker compose run --rm --no-deps app php -l <file>
   Processor and the result fan-out claim disjoint types; `sandbox:ab:export`
   claims these through `yii3-outbox-clickhouse`, in the background only with
   `AB_EXPORT=1` (`make ui-full`). `AbTestingMiddleware` is route-level on the
-  experiment endpoint: global placement would put `Set-Cookie` on every API
-  answer, idempotency replays included. Never add the receipt to the checkout
+  experiment endpoint, the one route that asks about an experiment. It sets
+  cookies only when a handler asks, so a wider placement would add none: the
+  route says where the test lives. Never add the receipt to the checkout
   body — the checkout's `Input` is the single payload definition.
 - **The A/B report has no SQL and no statistics of its own.** Numbers come
   from ab-testing-clickhouse's `ResultsReader`, verdicts from its results'
@@ -166,7 +167,13 @@ docker compose run --rm --no-deps app php -l <file>
   Grafana panel included: a rate by eye calls a winner on ten orders. The key
   of an order in the test is `CheckoutConversion::keyOf()`, a hash: an order id
   may hold more bytes than an event key. The sum is of placed orders, less
-  refunds, and the page says so.
+  refunds, and the page says so. A row is about one set of visitors (those
+  whose time to order and to return an order is over): both reports are read
+  at one moment, the orders as they stood when the time to return began. A
+  refund also takes the order out of the paid ones in the campaign report
+  (PostgreSQL); the payment results in ClickHouse keep what the bank said. The
+  verdict is recomputed on every view: a shop that acts on it stores the first
+  decision and stops the test (ab-testing-stats).
 - **The experiment is a row, and operators change it.** A migration creates
   `checkout-button`; weights, targeting and the switch are the
   `./yii ab-testing:*` commands of yii3-ab-testing-db. `make ab-smoke` runs

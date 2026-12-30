@@ -11,9 +11,10 @@ return [
     // refunds go to the outbox, and `make ui-full` exports them to ClickHouse.
     'rasuvaeff/yii3-ab-testing' => [
         'dimensions' => [App\Infrastructure\Marketing\Http\DeviceContext::DEVICE],
-        // Signs the kept variants (cookie) and the exposure receipt that comes
-        // back with the checkout, so a client cannot claim the other variant.
-        'signingKeys' => [App\Environment::string(name: 'AB_SIGNING_KEY', default: 'sandbox-ab-signing-key-0123456789abcdef')],
+        // Signs the visitor id, the kept variants (cookies) and the exposure
+        // receipt that comes back with the checkout, so a client can claim
+        // neither another visitor nor the other variant.
+        'signingKey' => App\Environment::string(name: 'AB_SIGNING_KEY', default: 'sandbox-ab-signing-key-0123456789abcdef'),
         // Served over plain HTTP (a LAN address included): a Secure cookie
         // would be dropped there, making a new visitor of every page view.
         'cookies' => ['secure' => false],

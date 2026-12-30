@@ -8,10 +8,13 @@ declare(strict_types=1);
  * to return an order last seconds there.
  *
  * - a visitor keeps the variant, and an order sent twice converts once;
- * - an order returned twice is refunded once, at the bank and in the report;
+ * - a refund asked for twice returns the money once, at the bank and in the report;
  * - a forged receipt converts nobody;
  * - a handful of visitors gives numbers and no verdict;
+ * - a row of the report is about one set of visitors: nobody is counted
+ *   while an order may still come back;
  * - new weights apply to newcomers only, a device rule to one kind of device;
+ * - the kill switch puts everyone on the usual button;
  * - two people who share a browser do not share a variant.
  */
 
@@ -113,14 +116,15 @@ foreach ([$order($returning, $paid, 2700, $again['receipt']), $order($returning,
 check($order($buyer, "{$run}-control", 3100, $view['receipt'])->getStatusCode() === 202, 'the control order must be accepted');
 check($order($buyer, "{$run}-forged", 9900, 'forged.' . str_repeat('0', 64))->getStatusCode() === 202, 'a forged receipt must not cost the shop an order');
 
-// The refund: refused before the payment, then done once however often asked.
+// The refund: refused before the payment, done once, refused when asked again.
 [$exit, $output] = yii('sandbox:orders:refund', $paid);
-check($exit === 1 && str_contains($output, 'Only a paid order'), "an unpaid order must not be refunded: {$output}");
+check($exit === 1 && str_contains($output, 'Transition "refund" is not allowed'), "an unpaid order must not be refunded: {$output}");
 run('sandbox:outbox:run');
 check($status($paid) === 'paid', 'the order must be paid, got ' . $status($paid));
 run('sandbox:orders:refund', $paid);
-run('sandbox:orders:refund', $paid);
 check($status($paid) === 'refunded', 'the order must be refunded, got ' . $status($paid));
+[$exit, $output] = yii('sandbox:orders:refund', $paid);
+check($exit === 1 && str_contains($output, 'not allowed from "refunded"'), "a refunded order has nothing more to return: {$output}");
 $bank = json(new Client(['base_uri' => getenv('PAYMENT_GATEWAY_URL')])->get('/ledger/' . rawurlencode(PaymentIdempotencyKey::forOrder(orderId: new OrderId(value: $paid)))));
 check([$bank['charges'], $bank['refunds']] === [1, 1], 'the bank must have charged and returned once: ' . json_encode($bank));
 $results[] = 'refund=once';
@@ -131,7 +135,13 @@ run('sandbox:ab:export');
 run('sandbox:ab:export');
 $early = $experiment();
 check($early['pending'] === 0, 'the exporter must have sent every event: ' . json_encode($early));
-sleep($early['attributionSeconds'] + $early['refundSeconds'] + 2);
+// The time to order is over, the time to return is not: the row still counts
+// nobody, rather than an order with no money next to it.
+sleep($early['attributionSeconds'] + 2);
+foreach ($experiment()['variants'] as $row) {
+    check([$row['participants'], $row['converted'], $row['grossCents']] === [0, 0, 0], 'nobody is counted while an order may come back: ' . json_encode($row));
+}
+sleep($early['refundSeconds'] + 1);
 $report = $experiment();
 $variants = array_column($report['variants'], null, 'variant');
 $money = static fn (array $row): array => [$row['converted'], $row['grossCents'], $row['refundsCents'], $row['netCents']];
@@ -160,6 +170,15 @@ check(shown(browser(PHONE))['reason'] === 'assigned', 'a phone must take part');
 run('ab-testing:target', CheckoutConversion::EXPERIMENT, 'everyone');
 check(shown(browser())['reason'] === 'assigned', 'without the rule a desktop must take part again');
 $results[] = 'targeting=phone';
+
+// The kill switch: the usual button for everyone, the visitor of green included.
+run('ab-testing:disable', CheckoutConversion::EXPERIMENT);
+foreach ([shown(browser()), shown($returning)] as $off) {
+    check([$off['variant'], $off['reason']] === ['control', 'fallback_disabled'], 'a stopped test must show the usual button: ' . json_encode($off));
+}
+run('ab-testing:enable', CheckoutConversion::EXPERIMENT);
+check(shown($returning)['variant'] === 'green', 'the visitor of green must get it back once the test runs again');
+$results[] = 'kill-switch=usual-button';
 
 // Two people, one browser. The shop has no sign-in, so the application's
 // container gets the one service a shop with accounts would bind.

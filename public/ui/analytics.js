@@ -48,6 +48,7 @@ function render() {
     $('ab-windows').textContent = t('analytics.ab.windows', {
         order: Math.ceil(ab.attributionSeconds / 60),
         refund: Math.ceil(ab.refundSeconds / 60),
+        cap: UI.money(ab.capCents),
     });
     $('grafana-link').hidden = !view.data.grafana;
     $('grafana-off').hidden = view.data.grafana;
