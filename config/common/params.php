@@ -21,7 +21,7 @@ return [
     ],
     'rasuvaeff/yii3-ab-testing-db' => [
         'table' => App\Domain\Shared\TableNames::AB_EXPERIMENTS,
-        'assignments_table' => App\Domain\Shared\TableNames::AB_ASSIGNMENTS,
+        'assignmentsTable' => App\Domain\Shared\TableNames::AB_ASSIGNMENTS,
     ],
     // PostgreSQL: yiisoft/db-migration's migrate:up over every package's
     // migration namespace plus the application's own; the history table

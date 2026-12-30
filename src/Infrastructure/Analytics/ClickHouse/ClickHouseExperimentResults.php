@@ -71,7 +71,8 @@ final readonly class ClickHouseExperimentResults implements ExperimentResults
             $money = $revenue->variants[$name];
             $variants[] = [
                 'variant' => $row->variant,
-                'assigned' => $row->assigned,
+                // everybody up to now, those whose time is not over included
+                'assigned' => $money->assigned,
                 'participants' => $row->participants,
                 'converted' => $row->converted,
                 'grossCents' => $money->gross,
