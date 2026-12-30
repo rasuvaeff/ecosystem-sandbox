@@ -5,7 +5,10 @@ declare(strict_types=1);
 /**
  * Real application container for standalone smoke scripts: the same config
  * groups the console runner uses, so a smoke that resolves a service proves
- * the DI wiring of this sandbox and not a hand-built graph.
+ * the DI wiring of this sandbox and not a hand-built graph. A script that sets
+ * `$definitions` first replaces services with them.
+ *
+ * @var array<string, mixed>|null $definitions
  *
  * @return ContainerInterface
  */
@@ -30,6 +33,6 @@ $config = new Config(
 return new Container(
     ContainerConfig::create()
         ->withValidate(false)
-        ->withDefinitions($config->get('di-console'))
+        ->withDefinitions([...$config->get('di-console'), ...$definitions ?? []])
         ->withProviders($config->get('di-providers-console')),
 );

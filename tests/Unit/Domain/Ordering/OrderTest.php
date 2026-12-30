@@ -98,6 +98,7 @@ final class OrderTest
             ['name' => 'mark_paid', 'from' => OrderStatus::Processing, 'to' => OrderStatus::Paid],
             ['name' => 'mark_failed', 'from' => OrderStatus::Processing, 'to' => OrderStatus::PaymentFailed],
             ['name' => 'recover_payment', 'from' => OrderStatus::PaymentFailed, 'to' => OrderStatus::Paid],
+            ['name' => 'refund', 'from' => OrderStatus::Paid, 'to' => OrderStatus::Refunded],
         ]);
     }
 

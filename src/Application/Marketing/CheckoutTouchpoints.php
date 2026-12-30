@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\Marketing;
 
-use Rasuvaeff\Yii3AbTesting\AssignmentReceipt;
+use Rasuvaeff\AbTesting\Event\AssignmentReceipt;
 use Rasuvaeff\Yii3Utm\UtmTouchpoint;
 
 /**

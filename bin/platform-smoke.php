@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 use HttpSoft\Message\ServerRequest;
 use HttpSoft\Message\StreamFactory;
+use Rasuvaeff\AbTesting\AbTesting;
+use Rasuvaeff\AbTesting\ConfigExperimentProvider;
 use Rasuvaeff\Outbox\OutboxMessage;
 use Rasuvaeff\Understudy\Understudy;
-use Rasuvaeff\Yii3AbTesting\AbTesting;
-use Rasuvaeff\Yii3AbTesting\ConfigExperimentProvider;
-use Rasuvaeff\Yii3AbTesting\WeightedHashAssignmentStrategy;
 use Rasuvaeff\Yii3Filestorage\Path\RandomPathGenerator;
 use Rasuvaeff\Yii3Filestorage\Test\InMemoryStore;
 use Rasuvaeff\Yii3Filestorage\Upload;
@@ -30,21 +29,17 @@ if ($tenant?->id !== 'acme') {
     throw new RuntimeException('Tenancy header/provider resolution failed');
 }
 
-$ab = new AbTesting(
-    provider: new ConfigExperimentProvider([
-        'checkout-button' => ['salt' => 'sandbox-v1', 'fallbackVariant' => 'control', 'variants' => ['control' => 50, 'green' => 50]],
-    ]),
-    strategy: new WeightedHashAssignmentStrategy(),
-);
+$ab = new AbTesting(experiments: new ConfigExperimentProvider([
+    'checkout-button' => ['fallbackVariant' => 'control', 'variants' => ['control' => 50, 'green' => 50]],
+]));
 $first = $ab->assign(experiment: 'checkout-button', subjectId: 'customer-42');
 $second = $ab->assign(experiment: 'checkout-button', subjectId: 'customer-42');
 if ($first->variant !== $second->variant) {
     throw new RuntimeException('A/B assignment is not deterministic');
 }
-$exposure = $ab->trackExposure($first);
-$conversion = $ab->trackConversion($first, goal: 'purchase', exposure: $exposure);
-if ($conversion->experiment !== 'checkout-button' || $conversion->goal !== 'purchase') {
-    throw new RuntimeException('A/B exposure/conversion event contract failed');
+$conversion = $ab->convert(source: $first, goal: 'purchase', key: 'order-42');
+if ($conversion?->eventId !== $ab->convert(source: $first, goal: 'purchase', key: 'order-42')?->eventId) {
+    throw new RuntimeException('An order reported twice must be one A/B conversion');
 }
 
 $message = OutboxMessage::create(

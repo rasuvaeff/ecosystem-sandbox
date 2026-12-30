@@ -52,6 +52,7 @@ make contract-smoke        # OpenAPI request/response over real HTTP
 make testo-integration     # Testo against live PostgreSQL and Redis
 make correlation-smoke     # checkout and worker share one correlation id
 make budget-smoke          # one request budget: retry, second service, PostgreSQL
+make ab-smoke              # the A/B test: weights, device, refund, verdict
 make simulate-maintenance  # 503 + Retry-After, health open, no 503 replayed
 make inspect-order ID=<id> # database evidence for one order
 ```
@@ -148,15 +149,35 @@ docker compose run --rm --no-deps app php -l <file>
   OrderSource::SHOP_CUSTOMER_ID`), because the contract page
   sends generated `X-Utm-*` headers too.
 - **A/B events ride the outbox, and only the exporter takes them.** The
-  exposure (`RecordExposureHandler`, in its own transaction) and the conversion (in
-  the checkout's transaction, from the signed `X-Ab-Receipt`) are outbox rows of
-  types `ab.exposure`/`ab.conversion`. The payment Processor and the result
-  fan-out claim disjoint types; `sandbox:ab:export` claims these through
-  `yii3-outbox-clickhouse` and runs only with `AB_EXPORT=1` (`make ui-full`).
-  The visitor and sticky-variant middleware are route-level on the experiment
-  endpoint: global placement would put `Set-Cookie` on every API answer,
-  idempotency replays included. Never add the receipt to the checkout body —
-  the checkout's `Input` is the single payload definition.
+  exposure (the experiment endpoint, in its own transaction: this outbox
+  refuses a write outside one), the conversion (in the checkout's
+  transaction, from the signed `X-Ab-Receipt`) and the refund (in the
+  transaction that refunds the order) are outbox rows of types
+  `ab.exposure.v1`, `ab.conversion.v1` and `ab.refund.v1`. The payment
+  Processor and the result fan-out claim disjoint types; `sandbox:ab:export`
+  claims these through `yii3-outbox-clickhouse`, in the background only with
+  `AB_EXPORT=1` (`make ui-full`). `AbTestingMiddleware` is route-level on the
+  experiment endpoint, the one route that asks about an experiment. It sets
+  cookies only when a handler asks, so a wider placement would add none: the
+  route says where the test lives. Never add the receipt to the checkout
+  body — the checkout's `Input` is the single payload definition.
+- **The A/B report has no SQL and no statistics of its own.** Numbers come
+  from ab-testing-clickhouse's `ResultsReader`, verdicts from its results'
+  `verdict()` (ab-testing-stats). Do not compare the variants anywhere else, a
+  Grafana panel included: a rate by eye calls a winner on ten orders. The key
+  of an order in the test is `CheckoutConversion::keyOf()`, a hash: an order id
+  may hold more bytes than an event key. The sum is of placed orders, less
+  refunds, and the page says so. A row is about one set of visitors (those
+  whose time to order and to return an order is over), so all of it comes from
+  the revenue report. A
+  refund also takes the order out of the paid ones in the campaign report
+  (PostgreSQL); the payment results in ClickHouse keep what the bank said. The
+  verdict is recomputed on every view: a shop that acts on it stores the first
+  decision and stops the test (ab-testing-stats).
+- **The experiment is a row, and operators change it.** A migration creates
+  `checkout-button`; weights, targeting and the switch are the
+  `./yii ab-testing:*` commands of yii3-ab-testing-db. `make ab-smoke` runs
+  them against live visitors.
 - **A 500 is logged by `App\Infrastructure\Shared\Http\ServerErrorReporter`.** `ProblemDetailsMiddleware`
   catches everything below it, so the `ErrorCatcher` outside never sees an
   exception; without the reporter an unhandled error left no log line at all.
@@ -266,7 +287,10 @@ docker compose run --rm --no-deps app php -l <file>
   same transaction as the saga's step, and the partner hears `order.paid`
   after `order.payment_failed`. The saga never refunds: an order id is one
   purchase and checkout never restarts a failed one, so the found charge is
-  the only one. A charge found before the decline has failed the order is
+  the only one. A refund is an operator's decision, `./yii
+  sandbox:orders:refund <order>`: the bank first, under one refund key per
+  order, then `PaymentRefunded` → `refund` (`paid → refunded`); the partner is
+  not told. A charge found before the decline has failed the order is
   refused by throwing (`PaymentNotFailedYetException`), the transaction rolls
   back and the outbox repeats it. Bank calls never run inside a transaction; they go
   through their own pipeline, outside the charge's breaker, which the lost
@@ -351,7 +375,7 @@ docker compose run --rm --no-deps app php -l <file>
   migration, once). ClickHouse: yii3-clickhouse-toolkit's
   `./yii clickhouse:migrations:migrate` over
   `src/Infrastructure/Migration/ClickHouse/*.sql`; the A/B tables are
-  yii3-ab-testing-clickhouse's own `SchemaMigrations`, applied by
+  ab-testing-clickhouse's own `SchemaMigrations`, applied by
   `sandbox:ab:export`. A table is never created from application code. A
   volume made before a migration moved has a history that names the old
   class: `make down` (it drops the volumes) once.

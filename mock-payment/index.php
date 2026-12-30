@@ -21,6 +21,10 @@ if ($path === '/recaptcha/siteverify' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') =
 // one process per request, and a charge must outlive the request that made it.
 $ledger = static fn (string $key, string $kind): string => sys_get_temp_dir() . '/payment-mock-' . $kind . '-' . hash('sha256', $key);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+/** The keys the refunds of a charge came under. */
+$refundKeys = static fn (string $payment): array => is_file($ledger($payment, 'refund-keys'))
+    ? explode("\n", (string) file_get_contents($ledger($payment, 'refund-keys')))
+    : [];
 
 // Reconciliation: what became of the charge made under this key.
 if ($method === 'GET' && preg_match('#^/payments/([^/]+)$#', $path, $match) === 1) {
@@ -33,7 +37,30 @@ if ($method === 'GET' && preg_match('#^/payments/([^/]+)$#', $path, $match) === 
 // under a key.
 if ($method === 'GET' && preg_match('#^/ledger/([^/]+)$#', $path, $match) === 1) {
     $key = rawurldecode($match[1]);
-    respond(200, ['key' => $key, 'charges' => is_file($ledger($key, 'charge')) ? 1 : 0]);
+    respond(200, ['key' => $key, 'charges' => is_file($ledger($key, 'charge')) ? 1 : 0, 'refunds' => count($refundKeys($key))]);
+}
+
+// The money goes back under the key the shop names: a repeat under the same
+// key is the same refund, another key is one more, and the ledger counts
+// them. A charge the bank does not hold cannot be returned.
+$refund = static fn (string $payment): array => ['state' => 'succeeded', 'amountCents' => (int) file_get_contents($ledger($payment, 'refund')), 'payment' => $payment, 'reference' => $payment];
+if ($method === 'POST' && $path === '/refund') {
+    $body = json_decode((string) file_get_contents('php://input'), true);
+    $payment = is_array($body) ? (string) ($body['payment'] ?? '') : '';
+    if ($payment === '' || !is_file($ledger($payment, 'charge'))) {
+        respond(422, ['error' => 'no_such_charge']);
+    }
+    $key = (string) ($_SERVER['HTTP_IDEMPOTENCY_KEY'] ?? '');
+    if ($key === '') {
+        respond(422, ['error' => 'no_idempotency_key']);
+    }
+    copy($ledger($payment, 'charge'), $ledger($payment, 'refund'));
+    file_put_contents($ledger($payment, 'refund-keys'), implode("\n", array_unique([...$refundKeys($payment), $key])), LOCK_EX);
+    respond(200, $refund($payment));
+}
+if ($method === 'GET' && preg_match('#^/refunds/([^/]+)$#', $path, $match) === 1) {
+    $payment = rawurldecode($match[1]);
+    is_file($ledger($payment, 'refund')) ? respond(200, $refund($payment)) : respond(404, ['error' => 'not_found']);
 }
 
 if ($path !== '/charge' || $method !== 'POST') {

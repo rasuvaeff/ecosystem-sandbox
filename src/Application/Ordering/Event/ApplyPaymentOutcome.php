@@ -14,6 +14,7 @@ use App\Domain\Ordering\OrderTransition;
 use App\Domain\Payments\Event\PaymentCaptured;
 use App\Domain\Payments\Event\PaymentDeclined;
 use App\Domain\Payments\Event\PaymentRecovered;
+use App\Domain\Payments\Event\PaymentRefunded;
 use App\Domain\Shared\Transaction\TransactionManager;
 use Psr\EventDispatcher\EventDispatcherInterface;
 
@@ -50,6 +51,11 @@ final readonly class ApplyPaymentOutcome
     public function onRecovered(PaymentRecovered $event): void
     {
         $this->move(orderId: $event->orderId, transition: OrderTransition::RecoverPayment, attemptKey: $event->recoveryKey);
+    }
+
+    public function onRefunded(PaymentRefunded $event): void
+    {
+        $this->move(orderId: $event->orderId, transition: OrderTransition::Refund, attemptKey: $event->refundKey);
     }
 
     /**

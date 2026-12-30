@@ -22,6 +22,8 @@ final readonly class TableNames
     public const string WEBHOOK_DELIVERIES = 'webhook_deliveries';
     public const string WEBHOOK_NONCES = 'webhook_nonces';
     public const string UTM_ATTRIBUTION = 'utm_attribution';
+    public const string AB_EXPERIMENTS = 'ab_experiments';
+    public const string AB_ASSIGNMENTS = 'ab_assignments';
     public const string FEATURE_FLAGS = 'feature_flags';
     public const string SETTINGS = 'settings';
     public const string FILESTORAGE_FILE = 'filestorage_file';

@@ -125,6 +125,7 @@ jobs:
           - ui-browser-smoke
           - testo-integration
           - platform-smoke
+          - ab-smoke
           - analytics-smoke
           - analytics-roundtrip
           - correlation-smoke

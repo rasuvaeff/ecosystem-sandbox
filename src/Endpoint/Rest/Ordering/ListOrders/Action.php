@@ -33,7 +33,7 @@ final readonly class Action
                 in: 'query',
                 schema: new OA\Schema(
                     type: 'string',
-                    enum: ['pending', 'processing', 'paid', 'payment_failed'],
+                    enum: ['pending', 'processing', 'paid', 'payment_failed', 'refunded'],
                 ),
             ),
             new OA\Parameter(

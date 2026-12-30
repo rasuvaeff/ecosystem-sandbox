@@ -30,13 +30,26 @@ function render() {
     $('ab-table').hidden = ab.variants.length === 0;
     $('ab-variants').replaceChildren(...ab.variants.map((row) => {
         const tr = UI.el('tr');
-        const rate = row.visitors === 0 ? '—' : (100 * row.converted / row.visitors).toFixed(1) + ' %';
-        for (const value of [row.variant, String(row.visitors), String(row.converted), rate]) {
+        const rate = row.participants === 0 ? '—' : (100 * row.converted / row.participants).toFixed(1) + ' %';
+        for (const value of [row.variant, String(row.assigned), String(row.participants), String(row.converted), rate, UI.money(row.grossCents), UI.money(row.refundsCents), UI.money(row.netCents)]) {
             tr.append(UI.el('td', '', value));
         }
 
         return tr;
     }));
+    // The verdict is the server's: a page that compared the rates by eye would
+    // call a winner on the first ten orders.
+    $('ab-verdicts').hidden = ab.verdicts.length === 0;
+    $('ab-verdicts').replaceChildren(...ab.verdicts.map((row) => UI.el('li', '', t('analytics.ab.verdict', {
+        metric: t('analytics.ab.metric.' + row.metric),
+        variant: row.variant,
+        outcome: t('analytics.ab.outcome.' + (row.reason ?? row.outcome)),
+    }))));
+    $('ab-windows').textContent = t('analytics.ab.windows', {
+        order: Math.ceil(ab.attributionSeconds / 60),
+        refund: Math.ceil(ab.refundSeconds / 60),
+        cap: UI.money(ab.capCents),
+    });
     $('grafana-link').hidden = !view.data.grafana;
     $('grafana-off').hidden = view.data.grafana;
     $('off').hidden = view.data.available;

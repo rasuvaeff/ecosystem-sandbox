@@ -7,6 +7,7 @@ namespace App\Domain\Payments;
 use App\Domain\Ordering\OrderId;
 use App\Domain\Payments\Exception\ChargeRejectedException;
 use App\Domain\Payments\Exception\GatewayUnavailableException;
+use App\Domain\Payments\Exception\RefundRefusedException;
 
 interface PaymentGateway
 {
@@ -24,4 +25,15 @@ interface PaymentGateway
      * @throws GatewayUnavailableException
      */
     public function find(OrderId $orderId, string $gatewayKey): ChargeFinding;
+
+    /**
+     * Returns the whole charge. Repeating it under the same refund key
+     * returns the money once.
+     *
+     * @param non-empty-string $refundKey
+     *
+     * @throws RefundRefusedException the bank will not return it; repeating cannot help
+     * @throws GatewayUnavailableException no answer; asking again is safe
+     */
+    public function refund(Charge $charge, string $refundKey): void;
 }

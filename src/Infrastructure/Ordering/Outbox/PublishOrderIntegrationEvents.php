@@ -7,6 +7,7 @@ namespace App\Infrastructure\Ordering\Outbox;
 use App\Application\Ordering\Integration\OrderPaid;
 use App\Application\Ordering\Integration\OrderPaymentFailed;
 use App\Application\Ordering\Integration\PaymentRequested;
+use App\Application\Shared\Integration\IntegrationEvent;
 use App\Application\Shared\Integration\IntegrationEventBus;
 use App\Domain\Ordering\Event\OrderStatusChanged;
 use App\Domain\Ordering\OrderTransition;
@@ -31,7 +32,7 @@ final readonly class PublishOrderIntegrationEvents
     public function __invoke(OrderStatusChanged $event): void
     {
         $orderId = $event->orderId->value;
-        $this->bus->publish(event: match ($event->transition) {
+        $published = match ($event->transition) {
             OrderTransition::StartPayment => new PaymentRequested(
                 orderId: $orderId,
                 amountCents: $event->amount->cents,
@@ -48,6 +49,12 @@ final readonly class PublishOrderIntegrationEvents
             // heard had failed is paid.
             OrderTransition::MarkPaid, OrderTransition::RecoverPayment => new OrderPaid(orderId: $orderId),
             OrderTransition::MarkFailed => new OrderPaymentFailed(orderId: $orderId),
-        });
+            // The subscribers follow a payment to its result; no one has asked
+            // to hear of a refund yet.
+            OrderTransition::Refund => null,
+        };
+        if ($published instanceof IntegrationEvent) {
+            $this->bus->publish(event: $published);
+        }
     }
 }

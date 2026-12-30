@@ -86,32 +86,21 @@ foreach ($messageIds as $messageId) {
     }
 }
 
-// The pay-button A/B test: a visitor sees a variant (exposure), checks out with
-// the signed receipt (conversion), and the worker exports both to ClickHouse.
-// A forged receipt converts nothing.
-$converted = static fn (array $report): int => array_sum(array_column($report['experiment']['variants'], 'converted'));
-$abBefore = $converted(json_decode((string) $client->get('/api/v1/analytics')->getBody(), true, 512, JSON_THROW_ON_ERROR));
+// The pay-button A/B test: what a visitor saw reaches the report through the
+// worker's own export loop. The rest of the test is `make ab-smoke`'s, with
+// windows short enough to wait for.
+$assigned = static fn (): int => array_sum(array_column(json_decode((string) $client->get('/api/v1/analytics')->getBody(), true, 512, JSON_THROW_ON_ERROR)['experiment']['variants'], 'assigned'));
+$abBefore = $assigned();
 $visitor = new Client(['base_uri' => getenv('BASE_URL') ?: 'http://127.0.0.1:8080', 'http_errors' => false, 'cookies' => true]);
+$visitor->get('/api/v1/experiments/checkout-button');
 $shown = json_decode((string) $visitor->get('/api/v1/experiments/checkout-button')->getBody(), true, 512, JSON_THROW_ON_ERROR);
-$again = json_decode((string) $visitor->get('/api/v1/experiments/checkout-button')->getBody(), true, 512, JSON_THROW_ON_ERROR);
-if ($again['variant'] !== $shown['variant']) {
-    fwrite(STDERR, "UI FULL SMOKE FAIL: the same visitor got another variant on the second view\n");
-    exit(1);
-}
-$shop = App\Domain\Analytics\OrderSource::SHOP_CUSTOMER_ID;
-$visitor->post('/api/v1/checkout', ['headers' => ['X-Ab-Receipt' => $shown['receipt']], 'json' => ['orderId' => "{$run}-ab", 'customerId' => $shop, 'amountCents' => 2700]]);
-$visitor->post('/api/v1/checkout', ['headers' => ['X-Ab-Receipt' => 'forged.' . str_repeat('0', 64)], 'json' => ['orderId' => "{$run}-ab-forged", 'customerId' => $shop, 'amountCents' => 2800]]);
-$abAfter = $abBefore;
-for ($attempt = 0; $attempt < 30 && $abAfter === $abBefore; ++$attempt) {
+for ($attempt = 0; $attempt < 30 && $assigned() === $abBefore; ++$attempt) {
     sleep(1);
-    $abAfter = $converted(json_decode((string) $client->get('/api/v1/analytics')->getBody(), true, 512, JSON_THROW_ON_ERROR));
 }
-// A second conversion (the forged receipt) would land in the same export batch
-// or the next one; give it that next one before counting.
+// The second view could still be on its way.
 sleep(2);
-$report = json_decode((string) $client->get('/api/v1/analytics')->getBody(), true, 512, JSON_THROW_ON_ERROR);
-if ($converted($report) !== $abBefore + 1 || !in_array($shown['variant'], array_column($report['experiment']['variants'], 'variant'), true)) {
-    fwrite(STDERR, 'UI FULL SMOKE FAIL: one signed receipt must convert exactly once, the forged one never: ' . json_encode($report['experiment']) . "\n");
+if ($assigned() !== $abBefore + 1) {
+    fwrite(STDERR, "UI FULL SMOKE FAIL: a visitor who saw the button twice must be one visitor of the A/B test\n");
     exit(1);
 }
 
@@ -139,4 +128,4 @@ if (!in_array($shown['variant'], $abFrames[0]['data']['values'][0] ?? [], true))
     exit(1);
 }
 
-echo "UI FULL SMOKE PASS: paid and payment_failed exported to ClickHouse once each despite the webhook retry, inbox: each result handled once by " . implode('+', $sinks) . ", a scripted order counted apart, Grafana reads the shop orders from ClickHouse, A/B {$shown['variant']} converted once (forged receipt ignored)\n";
+echo "UI FULL SMOKE PASS: paid and payment_failed exported to ClickHouse once each despite the webhook retry, inbox: each result handled once by " . implode('+', $sinks) . ", a scripted order counted apart, Grafana reads the shop orders from ClickHouse, one A/B visitor of {$shown['variant']} counted once\n";

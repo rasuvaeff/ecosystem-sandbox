@@ -63,14 +63,14 @@ description, canonical URL, Open Graph, JSON-LD; the personal order page is
 
 | Page | What it shows | Packages behind it |
 |---|---|---|
-| Paying for an order | place an order with a test card and watch it step by step: the workflow graph (path taken, transitions possible now), the audit log, a live circuit breaker strip, a status pushed over WebSocket, the replayed request; "ad" links carry a campaign that the order is attributed to; the pay button is an A/B test (control / green); a paid order gets a receipt file behind a signed link | workflow, outbox, audit-log, idempotency, centrifugo, utm, utm-db, ab-testing, ab-testing-web, filestorage, filestorage-db, filestorage-web, filestorage-attachments |
+| Paying for an order | place an order with a test card and watch it step by step: the workflow graph (path taken, transitions possible now), the audit log, a live circuit breaker strip, a status pushed over WebSocket, the replayed request; "ad" links carry a campaign that the order is attributed to; the pay button is an A/B test (control / green), with its definition in PostgreSQL; a paid order gets a receipt file behind a signed link | workflow, outbox, audit-log, idempotency, centrifugo, utm, utm-db, ab-testing, ab-testing-web, yii3-ab-testing, yii3-ab-testing-db, filestorage, filestorage-db, filestorage-web, filestorage-attachments |
 | Circuit breaker | breaker state, failure window, countdown to the probe, bulkhead slots — polled from Redis | circuit-breaker, bulkhead, resilience, retry |
 | Tracing | one order's trace as a waterfall: the HTTP request, the worker's job, the bank call — one trace across the outbox; the read itself runs under a request budget (`X-Request-Timeout-Ms` shortens it, 1 ms gives a 504) | telemetry, telemetry-otel, context, context-http |
 | Operator console | dependency health, feature flags with the reason, maintenance, typed settings, the real audit masker on a sample; flags and settings are changed on the packages' own admin pages (`/admin/flags`, `/admin/settings`) | health-check, feature-flags, feature-flags-db, feature-flags-ui, maintenance-mode, settings, settings-db, settings-ui, audit-log |
 | API contract | requests generated from the OpenAPI document, valid and deliberately broken, sent by the browser to the real API; every disagreement is shown | openapi-contract, property-testing-openapi |
 | AI agent | a scripted MCP conversation about an order (no AI model: the shop's real MCP server answers), by an agent with permissions and one without (fail-closed); each call that reaches a tool is shown as its audit row | mcp, mcp-rbac-bridge, mcp-audit-log-bridge |
 | Webhooks | the sender's attempt log next to the receiver's journal: HMAC signature, the deliberate 500, the retry | webhooks, webhooks-db, outbox-webhooks-bridge |
-| Analytics | payment results in ClickHouse (`make ui-full`): the report covers shop-page orders, generated and scripted ones are counted apart; Grafana charts Prometheus and queries ClickHouse directly; a campaign report from PostgreSQL works in plain `make ui` too; the A/B test compares visitors and conversions per variant (in plain `make ui` its events wait in the outbox) | clickhouse-toolkit, utm-db, ab-testing-outbox, ab-testing-clickhouse, outbox-clickhouse |
+| Analytics | payment results in ClickHouse (`make ui-full`): the report covers shop-page orders, generated and scripted ones are counted apart; Grafana charts Prometheus and queries ClickHouse directly; a campaign report from PostgreSQL works in plain `make ui` too; the A/B test shows orders, their sum less refunds and a verdict: better, worse or no decision yet (in plain `make ui` its events wait in the outbox) | clickhouse-toolkit, utm-db, ab-testing-outbox, ab-testing-clickhouse, ab-testing-stats, outbox-clickhouse |
 | Tests | how the shop tests itself, from the reports the last `make testo`, `make property-test` and `make mutation` left under `build/`: the unit tests layer by layer, how each property test's generated cases fell across its branches, and the mutation gate — bugs planted on purpose, where, and a few of them with the test that caught each | testo, property-testing-testo, infection, mutation-history |
 
 | Card | Amount | What happens |
@@ -96,7 +96,7 @@ run alongside them: those scenarios refuse to start while it runs, and
 | Check | Proves |
 |---|---|
 | `make ui-smoke` | every page and its assets, the text keys of both languages, all four cards end to end, the fan-out (Centrifugo history, webhook refused then taken, signed), one trace from request to bank call |
-| `make ui-full-smoke` | results reach ClickHouse once each although every one is delivered twice; a scripted order stays out of the report; Grafana's ClickHouse panel returns the shop orders; one visitor keeps their variant, a signed receipt converts once and a forged one never |
+| `make ui-full-smoke` | results reach ClickHouse once each although every one is delivered twice; a scripted order stays out of the report; Grafana's ClickHouse panel returns the shop orders; a visitor who saw the pay button twice is one visitor of the A/B test |
 | `make ui-browser-smoke` | starts the `ui` stack, drives it from the host (Node 22+, Chrome) and stops it: no page throws, the order page receives the WebSocket push, the contract page finds no disagreement |
 
 ## The scenario
@@ -123,6 +123,9 @@ worker (reconciliation)
   -> asks the bank what became of the charge (GET /payments/{key})
   -> charged: payment_failed -> paid in the saga step's transaction,
      order.paid outbox row
+operator (sandbox:orders:refund <order>)
+  -> bank returns the money (POST /refund, one refund key per order)
+  -> paid -> refunded, ab.refund.v1 outbox row; asking again changes nothing
 ```
 
 The external payment never runs inside a database transaction, so a rollback
@@ -169,8 +172,8 @@ never restarts a non-`pending` order.
 | `GET /api/v1/operator` | flags, maintenance, settings, audit masker — read-only, no secrets |
 | `GET/POST /admin/flags…`, `/admin/settings…` | the admin pages of `yii3-feature-flags-ui` and `yii3-settings-ui` over the `feature_flags` and `settings` tables (server-rendered, Bootstrap; no authentication) |
 | `GET /api/v1/webhooks` | sender's webhook attempts and the receiver's journal |
-| `GET /api/v1/analytics` | payment results from ClickHouse (`available: false` without it), the A/B test per variant, campaigns from PostgreSQL |
-| `GET /api/v1/experiments/checkout-button` | the pay-button variant for this visitor (sets `ab_id` and the signed `ab_variants` cookie), the exposure recorded through the outbox, and a signed receipt the checkout sends back as `X-Ab-Receipt` |
+| `GET /api/v1/analytics` | payment results from ClickHouse (`available: false` without it), the A/B test per variant with its verdicts, campaigns from PostgreSQL |
+| `GET /api/v1/experiments/checkout-button` | the pay-button variant for this visitor (sets the signed `ab_id` and `ab_variants` cookies), the exposure recorded through the outbox, and a signed receipt the checkout sends back as `X-Ab-Receipt` |
 | `GET /api/v1/contract/checkout-cases` | checkout requests generated from the OpenAPI document; nothing is sent |
 | `GET /api/v1/agent/transcript` | an in-process MCP conversation by a permitted and an unpermitted agent, with the audit rows it wrote |
 | `GET /`, `GET /ui/` | web UI (built-in server only) |
@@ -222,7 +225,7 @@ CI (`.github/workflows/build.yml`) runs every target below on each push and pull
 | `make contract-smoke` / `contract-test` | OpenAPI request/response validation over real HTTP (202, 200, 400, 404, 409), list filters applied, percent-encoded order ids |
 | `make property-openapi-smoke` | 100 valid and 50 negative generated cases with a deterministic seed |
 | `make testo-integration` / `integration-test` | Testo against live PostgreSQL and Redis |
-| `make platform-smoke` | tenancy, A/B exposure, ClickHouse routing, file storage, reCAPTCHA semantics |
+| `make platform-smoke` | tenancy, A/B assignment, ClickHouse routing, file storage, reCAPTCHA semantics |
 
 ### Package profiles
 
@@ -238,6 +241,7 @@ CI (`.github/workflows/build.yml`) runs every target below on each push and pull
 | `make centrifugo-smoke` / `centrifugo-http-smoke` / `projection-smoke` | realtime projection of `order.paid` and `order.payment_failed`, in-memory and against real Centrifugo v6; no payment result left pending |
 | `make mcp-smoke` / `mcp-rbac-smoke` / `mcp-http-smoke` / `mcp` | MCP tools, RBAC fail-closed, real Streamable HTTP endpoint; both RBAC and HTTP smokes find their call in `audit_log`, credited to `MCP_USER_ID` |
 | `make observability-smoke` / `prometheus-outcomes-smoke` / `traces` / `metrics` | Prometheus series, Jaeger spans, `paid` / `failed` / `rejected` counters |
+| `make ab-smoke` | the pay-button A/B test over HTTP: an order sent twice, a refund asked for twice, a forged receipt, nobody counted while an order may come back, the verdict on a handful of visitors, new weights, a device rule, the kill switch, two people in one browser |
 | `make analytics-smoke` / `analytics-roundtrip` | optional ClickHouse + Grafana profile and an `order.paid` export read back |
 
 ## Middleware order
@@ -309,7 +313,8 @@ status codes, headers or response bodies — `openapi-contract` does.
 | `RESULT_SINKS` | `centrifugo` (`centrifugo,webhooks,receipts` for `make ui`, plus `clickhouse` for `make ui-full`) | subscribers of the result fan-out, named explicitly |
 | `FILES_SIGNING_KEY` | built-in demo value | signs receipt download URLs (at least 32 bytes) |
 | `AB_EXPORT` | `0` (`1` for `make ui-full`) | the worker exports A/B events from the outbox to ClickHouse (`sandbox:ab:export`, which also creates the analytics tables once) |
-| `AB_AGGREGATE_SECRET`, `AB_COOKIE_SECRET`, `AB_RECEIPT_SECRET` | built-in demo values | pseudonymous outbox aggregate ids, the sticky-variant cookie signature, the exposure receipt signature |
+| `AB_SIGNING_KEY` | built-in demo value | signs the visitor-id and kept-variant cookies and the exposure receipt (at least 32 bytes) |
+| `AB_ATTRIBUTION_SECONDS`, `AB_REFUND_SECONDS` | `600`, `600` | how long a visitor of the A/B test has to order, and an order to come back; the report counts a visitor once both have passed, so orders and sums of a row are about the same visitors. The verdict is recomputed on every view; a refund also takes the order out of the paid ones in the campaign report |
 | `CENTRIFUGO_TOKEN_SECRET` | built-in demo value | signs the browser's connection token (at least 32 bytes); compose hands the same value to the app and to Centrifugo |
 | `CAPTCHA_ENABLED`, `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET`, `RECAPTCHA_VERIFY_URL` | `false`, Google's v2 test keys, Google's siteverify | the opt-in reCAPTCHA gate on the checkout (`X-Captcha-Token`); off by default because the check needs the internet and every scripted checkout would fail it |
 | `APP_PUBLIC_URL` | `http://127.0.0.1:17080` | base of the UI pages' canonical and Open Graph URLs (yii3-seo) |
@@ -342,7 +347,7 @@ See [.env.example](.env.example) for the full list.
   pays the order;
 - Kafka is deliberately absent: no monorepo package implements a Kafka
   transport, so the runnable queue profile uses Redis Streams;
-- DB-backed tenancy and A/B registries, browser A/B cookies, file upload
-  endpoints remain separate profiles outside the checkout path;
+- the DB-backed tenancy registry and file upload endpoints remain separate
+  profiles outside the checkout path;
 - the Stripe and PayPal adapters are not part of the sandbox: they are not
   published, and the sandbox only uses released packages.

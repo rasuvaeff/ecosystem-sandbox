@@ -26,17 +26,17 @@ use OpenApi\Attributes as OA;
                 new OA\Property(
                     property: 'transition',
                     type: 'string',
-                    enum: ['start_payment', 'mark_paid', 'mark_failed'],
+                    enum: ['start_payment', 'mark_paid', 'mark_failed', 'recover_payment', 'refund'],
                 ),
                 new OA\Property(
                     property: 'from',
                     type: 'string',
-                    enum: ['pending', 'processing', 'paid', 'payment_failed'],
+                    enum: ['pending', 'processing', 'paid', 'payment_failed', 'refunded'],
                 ),
                 new OA\Property(
                     property: 'to',
                     type: 'string',
-                    enum: ['pending', 'processing', 'paid', 'payment_failed'],
+                    enum: ['pending', 'processing', 'paid', 'payment_failed', 'refunded'],
                 ),
                 new OA\Property(
                     property: 'at',

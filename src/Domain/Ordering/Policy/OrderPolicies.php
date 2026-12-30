@@ -19,13 +19,14 @@ final readonly class OrderPolicies
 {
     /**
      * A payment ended, one way or the other: checkout never starts it again.
-     * The one move left is the reconciliation's: a failed order whose money
-     * the bank turns out to have taken becomes paid (RecoverPayment).
+     * Two moves are left, and both stay settled: a failed order whose money
+     * the bank turns out to have taken becomes paid (RecoverPayment), and a
+     * paid order that came back is refunded (Refund).
      */
     public static function settled(): Specification
     {
         return SpecificationBuilder::create()
-            ->whereIn(column: 'status', values: [OrderStatus::Paid->value, OrderStatus::PaymentFailed->value])
+            ->whereIn(column: 'status', values: [OrderStatus::Paid->value, OrderStatus::PaymentFailed->value, OrderStatus::Refunded->value])
             ->build();
     }
 

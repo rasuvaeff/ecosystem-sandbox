@@ -32,7 +32,7 @@ use OpenApi\Attributes as OA;
     new OA\Property(
         property: 'status',
         type: 'string',
-        enum: ['pending', 'processing', 'paid', 'payment_failed'],
+        enum: ['pending', 'processing', 'paid', 'payment_failed', 'refunded'],
     ),
 ], type: 'object', additionalProperties: false)]
 final readonly class OrderResult implements \JsonSerializable

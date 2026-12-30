@@ -10,7 +10,9 @@ use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\ResponseInterface;
 use Rasuvaeff\Payments\CapabilitySet;
 use Rasuvaeff\Payments\CreatePaymentRequest;
+use Rasuvaeff\Payments\CreateRefundRequest;
 use Rasuvaeff\Payments\Money;
+use Rasuvaeff\Payments\OperationId;
 use Rasuvaeff\Payments\PaymentAttempt;
 use Rasuvaeff\Payments\PaymentFailure;
 use Rasuvaeff\Payments\PaymentGatewayInterface;
@@ -18,12 +20,17 @@ use Rasuvaeff\Payments\PaymentProvider;
 use Rasuvaeff\Payments\PaymentReference;
 use Rasuvaeff\Payments\PaymentState;
 use Rasuvaeff\Payments\ProviderRequestInfo;
+use Rasuvaeff\Payments\RefundAttempt;
+use Rasuvaeff\Payments\RefundGatewayInterface;
+use Rasuvaeff\Payments\RefundReference;
+use Rasuvaeff\Payments\RefundState;
 use Rasuvaeff\Payments\RetrievePaymentRequest;
+use Rasuvaeff\Payments\RetrieveRefundRequest;
 use Rasuvaeff\Payments\SandboxCapability;
 use Rasuvaeff\Schema\Schema;
 use Rasuvaeff\Schema\Unknown;
 
-final readonly class HttpPaymentGateway implements PaymentGatewayInterface
+final readonly class HttpPaymentGateway implements PaymentGatewayInterface, RefundGatewayInterface
 {
     private const int PAYMENT_REQUIRED = 402;
 
@@ -154,6 +161,64 @@ final readonly class HttpPaymentGateway implements PaymentGatewayInterface
             requestInfo: new ProviderRequestInfo(receivedAt: $now),
             failure: $charged ? null : new PaymentFailure(code: 'not_found', message: 'The bank holds no charge under this key'),
             capturedAmount: Money::minorUnits(amount: $charged ? $payment['amountCents'] : 0, currency: 'USD'),
+        );
+    }
+
+    public function createRefund(CreateRefundRequest $request): RefundAttempt
+    {
+        return $this->refund(operationId: $request->operationId, response: $this->client->sendRequest(new Request(
+            method: 'POST',
+            uri: $this->baseUrl . '/refund',
+            headers: [
+                'Accept' => 'application/json',
+                'Content-Type' => 'application/json',
+                'Idempotency-Key' => (string) $request->idempotencyKey,
+            ],
+            body: json_encode(['payment' => $request->payment->id, 'amountCents' => $request->amount?->minorUnits], JSON_THROW_ON_ERROR),
+        )));
+    }
+
+    public function retrieveRefund(RetrieveRefundRequest $request): RefundAttempt
+    {
+        return $this->refund(operationId: $request->operationId, response: $this->client->sendRequest(new Request(
+            method: 'GET',
+            uri: $this->baseUrl . '/refunds/' . rawurlencode($request->refund->id),
+            headers: ['Accept' => 'application/json'],
+        )));
+    }
+
+    /**
+     * The sandbox bank returns the whole charge or nothing, and names both
+     * by the keys the shop gave them.
+     */
+    private function refund(OperationId $operationId, ResponseInterface $response): RefundAttempt
+    {
+        $parsed = Schema::object([
+            'state' => Schema::string(),
+            'amountCents' => Schema::int()->min(value: 1),
+            'payment' => Schema::string()->min(length: 1)->max(length: 255),
+            'reference' => Schema::string()->min(length: 1)->max(length: 255),
+        ], unknown: Unknown::Strip)->parse(input: $this->decoded(response: $response));
+        if (!$parsed->ok) {
+            throw new \RuntimeException(message: 'Payment gateway returned an unreadable refund');
+        }
+        $refund = $parsed->orThrow();
+        $now = $this->clock->now();
+        $amount = Money::minorUnits(amount: $refund['amountCents'], currency: 'USD');
+        $returned = $refund['state'] === 'succeeded';
+
+        return new RefundAttempt(
+            operationId: $operationId,
+            provider: $this->provider(),
+            refund: new RefundReference(provider: $this->provider(), id: $refund['reference']),
+            payment: new PaymentReference(provider: $this->provider(), id: $refund['payment']),
+            requestedAmount: $amount,
+            actualAmount: $returned ? $amount : null,
+            state: $returned ? RefundState::Succeeded : RefundState::Failed,
+            rawStatus: $returned ? 'succeeded' : 'failed',
+            createdAt: $now,
+            updatedAt: $now,
+            requestInfo: new ProviderRequestInfo(receivedAt: $now),
         );
     }
 

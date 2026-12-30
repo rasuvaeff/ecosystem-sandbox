@@ -64,7 +64,7 @@ final class OrderMachine
         }
         Assert::same($result->value(), $transition->target());
         $this->model = $transition->target();
-        $this->settledOnce = $this->settledOnce || in_array(needle: $this->model, haystack: [OrderStatus::Paid, OrderStatus::PaymentFailed], strict: true);
+        $this->settledOnce = $this->settledOnce || in_array(needle: $this->model, haystack: [OrderStatus::Paid, OrderStatus::PaymentFailed, OrderStatus::Refunded], strict: true);
 
         $events = $this->order->releaseEvents();
         Assert::same(count($events), expected: 1);
@@ -82,8 +82,8 @@ final class OrderMachine
     }
 
     /**
-     * A paid or failed order never leaves the settled set: its one move left,
-     * the recovery, goes from failed to paid.
+     * A paid or failed order never leaves the settled set: the moves left, the
+     * recovery and the refund, go from failed to paid and from paid to refunded.
      */
     #[Invariant]
     public function aSettledOrderStaysSettled(): void
@@ -101,7 +101,7 @@ final class OrderMachine
     #[Invariant]
     public function thePoliciesAgreeWithTheModel(): void
     {
-        $settled = in_array(needle: $this->model, haystack: [OrderStatus::Paid, OrderStatus::PaymentFailed], strict: true);
+        $settled = in_array(needle: $this->model, haystack: [OrderStatus::Paid, OrderStatus::PaymentFailed, OrderStatus::Refunded], strict: true);
         Assert::same($this->order->satisfies(policy: OrderPolicies::settled()), $settled);
         Assert::same($this->order->satisfies(policy: OrderPolicies::open()), !$settled);
         Assert::same($this->order->satisfies(policy: OrderPolicies::payable()), $this->model === OrderStatus::Pending);

@@ -6,60 +6,132 @@ namespace App\Infrastructure\Analytics\ClickHouse;
 
 use App\Application\Analytics\GetAnalyticsReport\ExperimentResults;
 use App\Domain\Marketing\CheckoutConversion;
+use App\Domain\Ordering\Amount;
 use App\Domain\Shared\TableNames;
-use Rasuvaeff\ClickHouseToolkit\ClickHouseClientFactory;
-use Rasuvaeff\Yii3AbTestingClickHouse\AnalyticsSchemaV2;
-use Rasuvaeff\Yii3AbTestingOutbox\AbTestingOutboxEventType;
-use SimPod\ClickHouseClient\Format\JsonEachRow;
+use Psr\Clock\ClockInterface;
+use Rasuvaeff\AbTesting\AbTesting;
+use Rasuvaeff\AbTesting\ClickHouse\AnalyticsSchema;
+use Rasuvaeff\AbTesting\ClickHouse\ResultsReader;
+use Rasuvaeff\AbTesting\Stats\Report;
+use Rasuvaeff\AbTesting\Stats\TestPlan;
+use Rasuvaeff\Duration\Duration;
 use Yiisoft\Db\Connection\ConnectionInterface;
 use Yiisoft\Db\Query\Query;
 
 /**
- * The pay-button A/B test as yii3-ab-testing-clickhouse's tables hold it.
- * Read with FINAL (at-least-once delivery); only `decision_reason = assigned`
- * counts. The join is beyond clickhouse-toolkit's builder, so the skeleton
- * is a constant and every value is bound as {name:Type}.
+ * The pay-button A/B test: the numbers come from ab-testing-clickhouse, the
+ * verdict from ab-testing-stats.
+ *
+ * @psalm-import-type Verdict from ExperimentResults
  */
 final readonly class ClickHouseExperimentResults implements ExperimentResults
 {
-    private const string VARIANTS = 'SELECT e.variant AS variant, uniqExact(e.subject_id) AS visitors, uniqExactIf(e.subject_id, c.subject_id != \'\') AS converted '
-        . 'FROM (SELECT variant, subject_id FROM ' . AnalyticsSchemaV2::EXPOSURES_TABLE . ' FINAL '
-        . 'WHERE experiment = {experiment:String} AND decision_reason = {assigned:String}) AS e '
-        . 'LEFT JOIN (SELECT DISTINCT variant, subject_id FROM ' . AnalyticsSchemaV2::CONVERSIONS_TABLE . ' FINAL '
-        . 'WHERE experiment = {experiment:String} AND decision_reason = {assigned:String} AND goal = {goal:String}) AS c '
-        . 'ON c.variant = e.variant AND c.subject_id = e.subject_id '
-        . 'GROUP BY e.variant ORDER BY e.variant';
+    private const string NET_REVENUE = 'net_revenue';
+
+    /**
+     * What one visitor brings counts up to this sum: a single wholesale order
+     * must not decide the test.
+     */
+    private const int CAP_CENTS = 50_000;
 
     public function __construct(
-        private ClickHouseClientFactory $clientFactory,
-        private AbTestingSchema $schema,
+        private ResultsReader $reader,
+        private AbTesting $abTesting,
         private ConnectionInterface $db,
+        private ClockInterface $clock,
+        private Duration $attributionWindow,
+        private Duration $refundWindow,
     ) {}
 
-    public function variants(string $experiment): array
+    public function results(string $experiment): array
     {
-        $client = $this->clientFactory->create();
-        if (!$this->schema->isInstalled()) {
-            return [];
+        $definition = $this->abTesting->experiments()->get($experiment);
+        // A row of the table comes from one report, so it is about one set of
+        // visitors: those whose time to order and to return the order is over.
+        // The other report is for the verdict on the share of orders.
+        $now = $this->clock->now();
+        $orders = $this->reader->conversions(
+            experiment: $definition,
+            goal: CheckoutConversion::GOAL,
+            attributionWindow: $this->attributionWindow,
+            asOf: $now,
+        );
+        $revenue = $this->reader->revenue(
+            experiment: $definition,
+            goal: CheckoutConversion::GOAL,
+            currency: Amount::CURRENCY,
+            attributionWindow: $this->attributionWindow,
+            refundWindow: $this->refundWindow,
+            capPerParticipant: self::CAP_CENTS,
+            asOf: $now,
+        );
+
+        $variants = [];
+        foreach ($revenue->variants as $row) {
+            $variants[] = [
+                'variant' => $row->variant,
+                'assigned' => $row->assigned,
+                'participants' => $row->participants,
+                'converted' => $row->converted,
+                'grossCents' => $row->gross,
+                'refundsCents' => $row->refunds,
+                'netCents' => $row->net,
+            ];
+        }
+        if (min($definition->variants) === 0) {
+            return ['variants' => $variants, 'verdicts' => []];
         }
 
-        $rows = $client->selectWithParams(
-            self::VARIANTS,
-            ['experiment' => $experiment, 'assigned' => 'assigned', 'goal' => CheckoutConversion::GOAL],
-            new JsonEachRow(),
-        )->data;
-
-        return array_map(
-            callback: static fn (array $row): array => ['variant' => (string) $row['variant'], 'visitors' => (int) $row['visitors'], 'converted' => (int) $row['converted']],
-            array: $rows,
+        // Written down before the start: three visitors of ten order today,
+        // and a change by a tenth of that is worth finding.
+        $plan = TestPlan::forConversion(
+            control: $definition->fallbackVariant,
+            weights: $definition->variants,
+            decidingMetrics: [CheckoutConversion::GOAL, self::NET_REVENUE],
+            baselineRate: 0.3,
+            minimalLift: 0.1,
         );
+
+        return ['variants' => $variants, 'verdicts' => [
+            ...$this->verdicts(report: $orders->verdict(plan: $plan, metric: CheckoutConversion::GOAL)),
+            ...$this->verdicts(report: $revenue->verdict(plan: $plan, metric: self::NET_REVENUE)),
+        ]];
+    }
+
+    public function terms(): array
+    {
+        return [
+            'attributionSeconds' => (int) $this->attributionWindow->toSeconds(),
+            'refundSeconds' => (int) $this->refundWindow->toSeconds(),
+            'capCents' => self::CAP_CENTS,
+        ];
     }
 
     public function pendingEvents(): int
     {
         return (int) new Query(db: $this->db)
             ->from(tables: TableNames::OUTBOX)
-            ->where(condition: ['type' => [AbTestingOutboxEventType::Exposure->value, AbTestingOutboxEventType::Conversion->value], 'status' => 'pending'])
+            ->where(condition: ['type' => array_keys(new AnalyticsSchema()->routes()), 'status' => 'pending'])
             ->count();
+    }
+
+    /**
+     * @return list<Verdict>
+     */
+    private function verdicts(Report $report): array
+    {
+        $verdicts = [];
+        foreach ($report->comparisons as $comparison) {
+            $verdicts[] = [
+                'metric' => $report->metric,
+                'variant' => $comparison->variant,
+                'outcome' => $comparison->outcome->value,
+                'reason' => $comparison->reason?->value,
+                'lower' => $comparison->difference?->lower,
+                'upper' => $comparison->difference?->upper,
+            ];
+        }
+
+        return $verdicts;
     }
 }

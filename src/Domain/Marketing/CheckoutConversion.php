@@ -4,11 +4,26 @@ declare(strict_types=1);
 
 namespace App\Domain\Marketing;
 
+use App\Domain\Ordering\OrderId;
+
 /**
- * The A/B goal a placed order converts: the checkout credits it, the
- * analytics report counts it.
+ * The pay-button A/B test: the button is shown, a placed order is the goal.
+ * The checkout credits it, a refund takes the money off, the analytics
+ * report judges it.
  */
 final class CheckoutConversion
 {
+    public const string EXPERIMENT = 'checkout-button';
     public const string GOAL = 'checkout';
+
+    /**
+     * What ties the order to its refund in the events. Hashed, because an
+     * order id may hold any character and be longer than a key can.
+     *
+     * @return non-empty-string
+     */
+    public static function keyOf(OrderId $orderId): string
+    {
+        return hash(algo: 'sha256', data: $orderId->value);
+    }
 }

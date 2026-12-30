@@ -7,10 +7,12 @@ namespace App\Application\Marketing\Event;
 use App\Application\Marketing\CheckoutTouchpoints;
 use App\Domain\Marketing\CheckoutConversion;
 use App\Domain\Marketing\Event\CheckoutAttributed;
+use App\Domain\Ordering\Amount;
 use App\Domain\Ordering\Event\OrderPlaced;
 use Psr\EventDispatcher\EventDispatcherInterface;
-use Rasuvaeff\Yii3AbTesting\AbTesting;
-use Rasuvaeff\Yii3AbTesting\AssignmentReceipt;
+use Rasuvaeff\AbTesting\AbTesting;
+use Rasuvaeff\AbTesting\Event\AssignmentReceipt;
+use Rasuvaeff\AbTesting\Event\ConversionValue;
 use Rasuvaeff\Yii3Utm\ChannelResolver;
 use Rasuvaeff\Yii3Utm\InteractionType;
 use Rasuvaeff\Yii3Utm\UtmAttributionEvent;
@@ -56,7 +58,12 @@ final readonly class CreditOrderToMarketing
         }
         $receipt = $this->touchpoints->receipt();
         if ($receipt instanceof AssignmentReceipt) {
-            $this->abTesting->trackConversionForReceipt(receipt: $receipt, goal: CheckoutConversion::GOAL);
+            $this->abTesting->convert(
+                source: $receipt,
+                goal: CheckoutConversion::GOAL,
+                key: CheckoutConversion::keyOf(orderId: $event->orderId),
+                value: new ConversionValue(minor: $event->amount->cents, currency: Amount::CURRENCY),
+            );
         }
     }
 }

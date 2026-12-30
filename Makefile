@@ -16,7 +16,7 @@ $(VENDOR): composer.json composer.lock
 ##@ By hand: checkout checkout-replay inspect-order inspect-outbox
 ##@ Static checks: check cs cs-fix psalm rector rector-fix deptrac audit
 ##@ Tests: testo property-test mutation testo-integration
-##@ Scenarios (each asserts an effect, on a fresh volume): smoke contract-smoke property-openapi-smoke specification-smoke centrifugo-smoke centrifugo-http-smoke projection-smoke redis-smoke db-adapters-smoke mcp-smoke mcp-rbac-smoke mcp-http-smoke payments-testing-smoke settings-smoke utm-smoke webhook-smoke webhook-http-smoke observability observability-smoke prometheus-outcomes-smoke redis-queue-smoke ui-smoke ui-full-smoke ui-browser-smoke platform-smoke analytics-smoke analytics-roundtrip correlation-smoke budget-smoke
+##@ Scenarios (each asserts an effect, on a fresh volume): smoke contract-smoke property-openapi-smoke specification-smoke centrifugo-smoke centrifugo-http-smoke projection-smoke redis-smoke db-adapters-smoke mcp-smoke mcp-rbac-smoke mcp-http-smoke payments-testing-smoke settings-smoke utm-smoke webhook-smoke webhook-http-smoke observability observability-smoke prometheus-outcomes-smoke redis-queue-smoke ui-smoke ui-full-smoke ui-browser-smoke platform-smoke ab-smoke analytics-smoke analytics-roundtrip correlation-smoke budget-smoke
 ##@ Failure simulations: simulate-maintenance simulate-network-collapse simulate-lost-reply simulate-race-condition simulate-kill-switch captcha-smoke
 
 help: ## this list
@@ -32,7 +32,7 @@ help: ## this list
 	        } \
 	    }' $(MAKEFILE_LIST)
 
-.PHONY: help audit check cs cs-fix psalm rector rector-fix deptrac up down logs migrate smoke shell checkout checkout-replay inspect-order inspect-outbox unit-test integration-test contract-test property-test traces metrics mcp observability observability-smoke prometheus-outcomes-smoke correlation-smoke simulate-maintenance redis-queue-smoke contract-smoke property-openapi-smoke specification-smoke centrifugo-smoke centrifugo-http-smoke projection-smoke redis-smoke db-adapters-smoke mcp-smoke mcp-rbac-smoke mcp-http-smoke payments-testing-smoke settings-smoke utm-smoke webhook-smoke webhook-http-smoke simulate-network-collapse simulate-race-condition simulate-lost-reply simulate-kill-switch captcha-smoke ui ui-full ui-down ui-smoke ui-full-smoke ui-browser-smoke testo mutation testo-integration analytics-smoke analytics-roundtrip platform-smoke
+.PHONY: help audit check cs cs-fix psalm rector rector-fix deptrac up down logs migrate smoke shell checkout checkout-replay inspect-order inspect-outbox unit-test integration-test contract-test property-test traces metrics mcp observability observability-smoke prometheus-outcomes-smoke correlation-smoke simulate-maintenance redis-queue-smoke contract-smoke property-openapi-smoke specification-smoke centrifugo-smoke centrifugo-http-smoke projection-smoke redis-smoke db-adapters-smoke mcp-smoke mcp-rbac-smoke mcp-http-smoke payments-testing-smoke settings-smoke utm-smoke webhook-smoke webhook-http-smoke simulate-network-collapse simulate-race-condition simulate-lost-reply simulate-kill-switch captcha-smoke ui ui-full ui-down ui-smoke ui-full-smoke ui-browser-smoke testo mutation testo-integration analytics-smoke analytics-roundtrip platform-smoke ab-smoke
 
 up: ## start the app and its services (PostgreSQL, Redis, Jaeger, mocks)
 	$(COMPOSE) up -d --build --wait app
@@ -212,6 +212,13 @@ inspect-outbox: ## the outbox rows and their delivery state
 
 platform-smoke: $(VENDOR) ## tenancy, A/B exposure, ClickHouse routing, file storage, reCAPTCHA semantics
 	$(COMPOSE) run --rm app php bin/platform-smoke.php
+
+ab-smoke: ## the pay-button A/B test over HTTP: weights, device, kill switch, repeated order, refund, verdict, a shared browser
+	bash -c 'source bin/support/require-no-ui-worker.sh'
+	AB_ATTRIBUTION_SECONDS=10 AB_REFUND_SECONDS=20 $(COMPOSE) --profile analytics up -d --build --wait app clickhouse
+	$(COMPOSE) exec -T app ./yii migrate:up -n >/dev/null
+	$(COMPOSE) exec -T app php bin/ab-smoke.php
+	$(COMPOSE) --profile ui --profile realtime --profile analytics --profile budget down -v
 
 analytics-smoke: ## ClickHouse and Grafana are healthy, the dashboard is provisioned
 	$(COMPOSE) --profile analytics up -d --wait prometheus clickhouse grafana
