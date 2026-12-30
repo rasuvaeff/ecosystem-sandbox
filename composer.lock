@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a35a4b9ddc8196f93faa02f045d9706b",
+    "content-hash": "ceb00690be6b44e1fdbf67ce37d958f8",
     "packages": [
         {
             "name": "alexkart/curl-builder",
@@ -2399,16 +2399,16 @@
         },
         {
             "name": "predis/predis",
-            "version": "v3.8.2",
+            "version": "v3.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/predis/predis.git",
-                "reference": "8ff5e849413ea5891fe64582dcb070467adfb748"
+                "reference": "96e4f89bcf20ddb516b124d77f7138b8e9a8e330"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/predis/predis/zipball/8ff5e849413ea5891fe64582dcb070467adfb748",
-                "reference": "8ff5e849413ea5891fe64582dcb070467adfb748",
+                "url": "https://api.github.com/repos/predis/predis/zipball/96e4f89bcf20ddb516b124d77f7138b8e9a8e330",
+                "reference": "96e4f89bcf20ddb516b124d77f7138b8e9a8e330",
                 "shasum": ""
             },
             "require": {
@@ -2422,7 +2422,8 @@
                 "phpunit/phpunit": "^8.0 || ^9.6"
             },
             "suggest": {
-                "ext-relay": "Faster connection with in-memory caching (>=0.6.2)"
+                "ext-relay": "Faster connection with in-memory caching (>=0.6.2)",
+                "open-telemetry/api": "Export client metrics using OpenTelemetry (>=1.1, requires PHP >=8.1)"
             },
             "type": "library",
             "autoload": {
@@ -2450,7 +2451,7 @@
             ],
             "support": {
                 "issues": "https://github.com/predis/predis/issues",
-                "source": "https://github.com/predis/predis/tree/v3.8.2"
+                "source": "https://github.com/predis/predis/tree/v3.9.0"
             },
             "funding": [
                 {
@@ -2458,8 +2459,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T20:46:59+00:00",
-            "published-time": "2026-12-18T20:52:01+00:00"
+            "time": "2026-12-28T18:40:13+00:00",
+            "published-time": "2026-12-28T18:41:27+00:00"
         },
         {
             "name": "promphp/prometheus_client_php",
@@ -3314,6 +3315,386 @@
             "time": "2026-09-16T11:39:30+00:00"
         },
         {
+            "name": "rasuvaeff/ab-testing",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rasuvaeff/ab-testing.git",
+                "reference": "91462120933eeae79e5616237dcda0255b6db66f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rasuvaeff/ab-testing/zipball/91462120933eeae79e5616237dcda0255b6db66f",
+                "reference": "91462120933eeae79e5616237dcda0255b6db66f",
+                "shasum": ""
+            },
+            "require": {
+                "php": "8.3 - 8.6",
+                "php-64bit": "*",
+                "psr/clock": "^1.0",
+                "psr/log": "^3.0"
+            },
+            "require-dev": {
+                "ergebnis/composer-normalize": "^2.51",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.17",
+                "rasuvaeff/property-testing-testo": "^1.4",
+                "rasuvaeff/rector-named-literals": "^1.0",
+                "rector/rector": "^2.4",
+                "roave/backward-compatibility-check": "^8.0",
+                "testo/bridge-infection": "^0.1.6",
+                "testo/testo": "^0.10.62",
+                "vimeo/psalm": "^7.23"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-master": "0.1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Rasuvaeff\\AbTesting\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Victor Razuvaev",
+                    "email": "rasuvaeff@gmail.com"
+                }
+            ],
+            "description": "Deterministic A/B testing: assignment, targeting, sticky variants, exposure, conversion and refund events",
+            "homepage": "https://github.com/rasuvaeff/ab-testing",
+            "keywords": [
+                "a-b-test",
+                "ab-testing",
+                "experiment",
+                "feature-experiment",
+                "split-testing",
+                "sticky-assignment"
+            ],
+            "support": {
+                "issues": "https://github.com/rasuvaeff/ab-testing/issues",
+                "source": "https://github.com/rasuvaeff/ab-testing"
+            },
+            "time": "2026-12-30T16:48:32+00:00",
+            "published-time": "2026-12-30T16:52:10+00:00"
+        },
+        {
+            "name": "rasuvaeff/ab-testing-clickhouse",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rasuvaeff/ab-testing-clickhouse.git",
+                "reference": "3884daa8371b26f485f7c38d56696376923893b5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rasuvaeff/ab-testing-clickhouse/zipball/3884daa8371b26f485f7c38d56696376923893b5",
+                "reference": "3884daa8371b26f485f7c38d56696376923893b5",
+                "shasum": ""
+            },
+            "require": {
+                "php": "8.3 - 8.6",
+                "php-64bit": "*",
+                "psr/log": "^3.0",
+                "rasuvaeff/ab-testing": "^0.1",
+                "rasuvaeff/ab-testing-stats": "^0.1",
+                "rasuvaeff/clickhouse-toolkit": "^1.14",
+                "rasuvaeff/duration": "^1.2",
+                "simpod/clickhouse-client": "^0.8"
+            },
+            "require-dev": {
+                "ergebnis/composer-normalize": "^2.51",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "guzzlehttp/guzzle": "^7.9",
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.17",
+                "rasuvaeff/ab-testing-outbox": "^0.1",
+                "rasuvaeff/outbox": "^1.0",
+                "rasuvaeff/rector-named-literals": "^1.0",
+                "rasuvaeff/yii3-outbox-clickhouse": "^2.1",
+                "rector/rector": "^2.4",
+                "roave/backward-compatibility-check": "^8.0",
+                "testo/bridge-infection": "^0.1.6",
+                "testo/testo": "^0.10.25",
+                "vimeo/psalm": "^7.0"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-master": "0.1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Rasuvaeff\\AbTesting\\ClickHouse\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Victor Razuvaev",
+                    "email": "rasuvaeff@gmail.com"
+                }
+            ],
+            "description": "ClickHouse side of the A/B testing family: tables for exposures, conversions and refunds, and the numbers of a test",
+            "homepage": "https://github.com/rasuvaeff/ab-testing-clickhouse",
+            "keywords": [
+                "a-b-test",
+                "ab-testing",
+                "analytics",
+                "attribution",
+                "clickhouse",
+                "experiment"
+            ],
+            "support": {
+                "issues": "https://github.com/rasuvaeff/ab-testing-clickhouse/issues",
+                "source": "https://github.com/rasuvaeff/ab-testing-clickhouse"
+            },
+            "time": "2026-12-30T16:53:20+00:00",
+            "published-time": "2026-12-30T16:59:55+00:00"
+        },
+        {
+            "name": "rasuvaeff/ab-testing-outbox",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rasuvaeff/ab-testing-outbox.git",
+                "reference": "9fb32530ff19da3b3c109cba40f1372560e36cda"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rasuvaeff/ab-testing-outbox/zipball/9fb32530ff19da3b3c109cba40f1372560e36cda",
+                "reference": "9fb32530ff19da3b3c109cba40f1372560e36cda",
+                "shasum": ""
+            },
+            "require": {
+                "php": "8.3 - 8.6",
+                "rasuvaeff/ab-testing": "^0.1",
+                "rasuvaeff/outbox": "^1.0"
+            },
+            "require-dev": {
+                "ergebnis/composer-normalize": "^2.51",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.17",
+                "psr/clock": "^1.0",
+                "rasuvaeff/outbox-pdo": "^0.2",
+                "rasuvaeff/rector-named-literals": "^1.0",
+                "rector/rector": "^2.4",
+                "roave/backward-compatibility-check": "^8.0",
+                "testo/bridge-infection": "^0.1.6",
+                "testo/testo": "^0.10.25",
+                "vimeo/psalm": "^7.0"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-master": "0.1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Rasuvaeff\\AbTesting\\Outbox\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Victor Razuvaev",
+                    "email": "rasuvaeff@gmail.com"
+                }
+            ],
+            "description": "Events of the A/B testing family through a transactional outbox: exposures, conversions and refunds are saved with the business data",
+            "homepage": "https://github.com/rasuvaeff/ab-testing-outbox",
+            "keywords": [
+                "a-b-test",
+                "ab-testing",
+                "analytics",
+                "experiment",
+                "outbox",
+                "transactional-outbox"
+            ],
+            "support": {
+                "issues": "https://github.com/rasuvaeff/ab-testing-outbox/issues",
+                "source": "https://github.com/rasuvaeff/ab-testing-outbox"
+            },
+            "time": "2026-12-30T16:53:12+00:00",
+            "published-time": "2026-12-30T16:56:23+00:00"
+        },
+        {
+            "name": "rasuvaeff/ab-testing-stats",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rasuvaeff/ab-testing-stats.git",
+                "reference": "caccc8de946616e6246ac32cc90d72fdff46fd4b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rasuvaeff/ab-testing-stats/zipball/caccc8de946616e6246ac32cc90d72fdff46fd4b",
+                "reference": "caccc8de946616e6246ac32cc90d72fdff46fd4b",
+                "shasum": ""
+            },
+            "require": {
+                "php": "8.3 - 8.6"
+            },
+            "require-dev": {
+                "ergebnis/composer-normalize": "^2.51",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.17",
+                "rasuvaeff/property-testing-testo": "^1.0",
+                "rasuvaeff/rector-named-literals": "^1.0",
+                "rector/rector": "^2.4",
+                "roave/backward-compatibility-check": "^8.0",
+                "testo/bridge-infection": "^0.1.6",
+                "testo/testo": "^0.10.25",
+                "vimeo/psalm": "^7.0"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-master": "0.1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Rasuvaeff\\AbTesting\\Stats\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Victor Razuvaev",
+                    "email": "rasuvaeff@gmail.com"
+                }
+            ],
+            "description": "Verdict of an A/B test from aggregated numbers: sample ratio check, sequential confidence intervals, conversion and revenue metrics",
+            "homepage": "https://github.com/rasuvaeff/ab-testing-stats",
+            "keywords": [
+                "ab-testing",
+                "anytime-valid",
+                "confidence-sequence",
+                "experiment",
+                "sample-ratio-mismatch",
+                "sequential-testing",
+                "statistics"
+            ],
+            "support": {
+                "issues": "https://github.com/rasuvaeff/ab-testing-stats/issues",
+                "source": "https://github.com/rasuvaeff/ab-testing-stats"
+            },
+            "time": "2026-12-30T16:48:33+00:00",
+            "published-time": "2026-12-30T16:52:34+00:00"
+        },
+        {
+            "name": "rasuvaeff/ab-testing-web",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rasuvaeff/ab-testing-web.git",
+                "reference": "0d5e280956f1d63f02225b0c125c2896a02a2adc"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rasuvaeff/ab-testing-web/zipball/0d5e280956f1d63f02225b0c125c2896a02a2adc",
+                "reference": "0d5e280956f1d63f02225b0c125c2896a02a2adc",
+                "shasum": ""
+            },
+            "require": {
+                "php": "8.3 - 8.6",
+                "php-64bit": "*",
+                "psr/clock": "^1.0",
+                "psr/http-message": "^2.0",
+                "psr/http-server-handler": "^1.0",
+                "psr/http-server-middleware": "^1.0",
+                "rasuvaeff/ab-testing": "^0.1"
+            },
+            "require-dev": {
+                "ergebnis/composer-normalize": "^2.51",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.17",
+                "nyholm/psr7": "^1.8",
+                "rasuvaeff/property-testing-testo": "^1.0",
+                "rasuvaeff/rector-named-literals": "^1.0",
+                "rector/rector": "^2.4",
+                "roave/backward-compatibility-check": "^8.0",
+                "testo/bridge-infection": "^0.1.6",
+                "testo/testo": "^0.10.62",
+                "vimeo/psalm": "^7.0"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-master": "0.1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Rasuvaeff\\AbTesting\\Web\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Victor Razuvaev",
+                    "email": "rasuvaeff@gmail.com"
+                }
+            ],
+            "description": "PSR-15 side of the A/B testing family: subject cookie, sticky variants, signed receipts, targeting context",
+            "homepage": "https://github.com/rasuvaeff/ab-testing-web",
+            "keywords": [
+                "a-b-test",
+                "ab-testing",
+                "experiment",
+                "middleware",
+                "psr-15",
+                "signed-cookie",
+                "sticky-assignment"
+            ],
+            "support": {
+                "issues": "https://github.com/rasuvaeff/ab-testing-web/issues",
+                "source": "https://github.com/rasuvaeff/ab-testing-web"
+            },
+            "time": "2026-12-30T16:53:10+00:00",
+            "published-time": "2026-12-30T16:56:52+00:00"
+        },
+        {
             "name": "rasuvaeff/bulkhead",
             "version": "v1.5.0",
             "source": {
@@ -3771,34 +4152,34 @@
         },
         {
             "name": "rasuvaeff/duration",
-            "version": "v1.1.1",
+            "version": "v1.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/duration.git",
-                "reference": "7471015faf61e21e82ce1a6a466e4811ce6f4fdd"
+                "reference": "d8d0210cb9f8337be9e6838ae5c0b59e801bf2cd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/duration/zipball/7471015faf61e21e82ce1a6a466e4811ce6f4fdd",
-                "reference": "7471015faf61e21e82ce1a6a466e4811ce6f4fdd",
+                "url": "https://api.github.com/repos/rasuvaeff/duration/zipball/d8d0210cb9f8337be9e6838ae5c0b59e801bf2cd",
+                "reference": "d8d0210cb9f8337be9e6838ae5c0b59e801bf2cd",
                 "shasum": ""
             },
             "require": {
-                "php": "8.3 - 8.5"
+                "php": "8.3 - 8.6"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
                 "friendsofphp/php-cs-fixer": "^3.95",
-                "infection/infection": "^0.33",
+                "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
                 "rasuvaeff/doc-exec": "^0.1",
-                "rasuvaeff/property-testing-testo": "^0.6",
+                "rasuvaeff/property-testing-testo": "^1.0",
                 "rasuvaeff/rector-named-literals": "^1.0",
                 "rector/rector": "^2.4",
                 "roave/backward-compatibility-check": "^8.0",
                 "testo/bridge-infection": "^0.1.6",
                 "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16"
+                "vimeo/psalm": "^7.0"
             },
             "type": "library",
             "autoload": {
@@ -3829,8 +4210,8 @@
                 "issues": "https://github.com/rasuvaeff/duration/issues",
                 "source": "https://github.com/rasuvaeff/duration"
             },
-            "time": "2026-08-21T20:07:15+00:00",
-            "published-time": "2026-08-21T20:07:23+00:00"
+            "time": "2026-11-22T06:52:25+00:00",
+            "published-time": "2026-11-22T06:53:00+00:00"
         },
         {
             "name": "rasuvaeff/idempotency",
@@ -4951,49 +5332,49 @@
         },
         {
             "name": "rasuvaeff/yii3-ab-testing",
-            "version": "v2.2.0",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-ab-testing.git",
-                "reference": "5d0882cdd5926a3bb9dc86b546c89da6cbe08272"
+                "reference": "d6101438ae47caa437ea6a9a5052d22068f1d7e9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing/zipball/5d0882cdd5926a3bb9dc86b546c89da6cbe08272",
-                "reference": "5d0882cdd5926a3bb9dc86b546c89da6cbe08272",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing/zipball/d6101438ae47caa437ea6a9a5052d22068f1d7e9",
+                "reference": "d6101438ae47caa437ea6a9a5052d22068f1d7e9",
                 "shasum": ""
             },
             "require": {
                 "php": "8.3 - 8.6",
                 "psr/clock": "^1.0",
-                "psr/log": "^3.0"
+                "psr/container": "^2.0",
+                "rasuvaeff/ab-testing": "^0.1",
+                "rasuvaeff/ab-testing-web": "^0.1"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
                 "friendsofphp/php-cs-fixer": "^3.95",
                 "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
-                "ramsey/uuid": "^4.7",
-                "rasuvaeff/property-testing-testo": "^1.0",
+                "nyholm/psr7": "^1.8",
+                "psr/http-message": "^2.0",
+                "psr/http-server-handler": "^1.0",
                 "rasuvaeff/rector-named-literals": "^1.0",
-                "rasuvaeff/understudy-testo": "^1.0",
                 "rector/rector": "^2.4",
                 "roave/backward-compatibility-check": "^8.0",
-                "symfony/uid": "^6.4 || ^7.0",
                 "testo/bridge-infection": "^0.1.6",
-                "testo/testo": "^0.10.25",
+                "testo/testo": "^0.10.62",
                 "vimeo/psalm": "^7.0",
-                "yiisoft/di": "^1.2.1",
-                "yiisoft/test-support": "^3.0"
-            },
-            "suggest": {
-                "ramsey/uuid": "Bind RamseyUuidEventIdGenerator to mint event ids with ramsey/uuid instead of the built-in generator",
-                "symfony/uid": "Bind SymfonyUidEventIdGenerator to mint event ids with symfony/uid instead of the built-in generator"
+                "yiisoft/di": "^1.4",
+                "yiisoft/test-support": "^3.1"
             },
             "type": "library",
             "extra": {
                 "skills": {
                     "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-master": "3.x-dev"
                 },
                 "config-plugin": {
                     "di": "di.php",
@@ -5018,12 +5399,12 @@
                     "email": "rasuvaeff@gmail.com"
                 }
             ],
-            "description": "Deterministic A/B testing for Yii3 applications",
+            "description": "A/B testing for Yii3: DI wiring and params for rasuvaeff/ab-testing and rasuvaeff/ab-testing-web",
             "homepage": "https://github.com/rasuvaeff/yii3-ab-testing",
             "keywords": [
+                "a-b-test",
                 "ab-testing",
                 "experiment",
-                "feature-flag",
                 "split-testing",
                 "yii3"
             ],
@@ -5031,47 +5412,65 @@
                 "issues": "https://github.com/rasuvaeff/yii3-ab-testing/issues",
                 "source": "https://github.com/rasuvaeff/yii3-ab-testing"
             },
-            "time": "2026-11-23T08:59:43+00:00",
-            "published-time": "2026-11-23T08:59:51+00:00"
+            "time": "2026-12-30T17:00:02+00:00",
+            "published-time": "2026-12-30T17:01:04+00:00"
         },
         {
-            "name": "rasuvaeff/yii3-ab-testing-clickhouse",
-            "version": "v2.0.1",
+            "name": "rasuvaeff/yii3-ab-testing-db",
+            "version": "v4.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/rasuvaeff/yii3-ab-testing-clickhouse.git",
-                "reference": "b6610cc7eab0ffaac8456a4f71725f1fdb61edeb"
+                "url": "https://github.com/rasuvaeff/yii3-ab-testing-db.git",
+                "reference": "58e7c6ba79bef00f3495ae5b201ea40f6da1cebb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing-clickhouse/zipball/b6610cc7eab0ffaac8456a4f71725f1fdb61edeb",
-                "reference": "b6610cc7eab0ffaac8456a4f71725f1fdb61edeb",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing-db/zipball/58e7c6ba79bef00f3495ae5b201ea40f6da1cebb",
+                "reference": "58e7c6ba79bef00f3495ae5b201ea40f6da1cebb",
                 "shasum": ""
             },
             "require": {
-                "php": "8.3 - 8.5",
-                "psr/log": "^3.0",
-                "rasuvaeff/clickhouse-toolkit": "^1.6",
-                "rasuvaeff/yii3-ab-testing": "^2.0",
-                "simpod/clickhouse-client": "^0.8"
+                "ext-json": "*",
+                "php": "8.3 - 8.6",
+                "psr/clock": "^1.0",
+                "psr/container": "^2.0",
+                "psr/log": "^2.0 || ^3.0",
+                "psr/simple-cache": "^3.0",
+                "rasuvaeff/ab-testing": "^0.1",
+                "symfony/console": "^6.4 || ^7.0",
+                "yiisoft/db": "^2.0",
+                "yiisoft/db-migration": "^2.1"
+            },
+            "conflict": {
+                "rasuvaeff/yii3-ab-testing": "<3.0"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
                 "friendsofphp/php-cs-fixer": "^3.95",
-                "guzzlehttp/guzzle": "^7.9",
-                "infection/infection": "^0.33",
+                "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
+                "rasuvaeff/property-testing-testo": "^1.4",
                 "rasuvaeff/rector-named-literals": "^1.0",
+                "rasuvaeff/yii3-ab-testing": "^3.0",
                 "rector/rector": "^2.4",
                 "roave/backward-compatibility-check": "^8.0",
                 "testo/bridge-infection": "^0.1.6",
-                "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16"
+                "testo/testo": "^0.10.62",
+                "vimeo/psalm": "^7.0",
+                "yiisoft/db-mysql": "^2.0",
+                "yiisoft/db-pgsql": "^2.0",
+                "yiisoft/db-sqlite": "^2.0",
+                "yiisoft/di": "^1.4",
+                "yiisoft/injector": "^1.2",
+                "yiisoft/test-support": "^3.1"
             },
             "type": "library",
             "extra": {
                 "skills": {
                     "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-master": "4.x-dev"
                 },
                 "config-plugin": {
                     "di": "di.php",
@@ -5083,7 +5482,7 @@
             },
             "autoload": {
                 "psr-4": {
-                    "Rasuvaeff\\Yii3AbTestingClickHouse\\": "src/"
+                    "Rasuvaeff\\Yii3AbTestingDb\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -5096,67 +5495,62 @@
                     "email": "rasuvaeff@gmail.com"
                 }
             ],
-            "description": "ClickHouse exposure and conversion trackers for Yii3 A/B testing",
-            "homepage": "https://github.com/rasuvaeff/yii3-ab-testing-clickhouse",
+            "description": "Experiments and assignments of rasuvaeff/ab-testing in the database of a Yii3 application",
+            "homepage": "https://github.com/rasuvaeff/yii3-ab-testing-db",
             "keywords": [
+                "a-b-test",
                 "ab-testing",
-                "analytics",
-                "clickhouse",
+                "database",
                 "experiment",
-                "tracking",
                 "yii3"
             ],
             "support": {
-                "issues": "https://github.com/rasuvaeff/yii3-ab-testing-clickhouse/issues",
-                "source": "https://github.com/rasuvaeff/yii3-ab-testing-clickhouse"
+                "issues": "https://github.com/rasuvaeff/yii3-ab-testing-db/issues",
+                "source": "https://github.com/rasuvaeff/yii3-ab-testing-db"
             },
-            "time": "2026-10-15T15:01:50+00:00"
+            "time": "2026-12-30T17:04:50+00:00",
+            "published-time": "2026-12-30T17:06:37+00:00"
         },
         {
             "name": "rasuvaeff/yii3-ab-testing-outbox",
-            "version": "v4.1.0",
+            "version": "v5.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-ab-testing-outbox.git",
-                "reference": "92c72b818311c9752c18f0b024c007d1fd3f4326"
+                "reference": "7e1a9afba9287de1ffd0e96f72314b8fcf0c2f3b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing-outbox/zipball/92c72b818311c9752c18f0b024c007d1fd3f4326",
-                "reference": "92c72b818311c9752c18f0b024c007d1fd3f4326",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing-outbox/zipball/7e1a9afba9287de1ffd0e96f72314b8fcf0c2f3b",
+                "reference": "7e1a9afba9287de1ffd0e96f72314b8fcf0c2f3b",
                 "shasum": ""
             },
             "require": {
-                "ext-json": "*",
-                "php": "8.3 - 8.5",
-                "psr/clock": "^1.0",
-                "rasuvaeff/outbox": "^1.0",
-                "rasuvaeff/yii3-ab-testing": "^2.0"
+                "php": "8.3 - 8.6",
+                "psr/container": "^2.0",
+                "psr/log": "^3.0",
+                "rasuvaeff/ab-testing": "^0.1",
+                "rasuvaeff/ab-testing-outbox": "^0.1",
+                "rasuvaeff/outbox": "^1.0"
+            },
+            "conflict": {
+                "rasuvaeff/yii3-ab-testing": "<3.0"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
                 "friendsofphp/php-cs-fixer": "^3.95",
-                "guzzlehttp/guzzle": "^7.9",
                 "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
-                "rasuvaeff/clickhouse-toolkit": "^1.6",
+                "psr/clock": "^1.0",
                 "rasuvaeff/rector-named-literals": "^1.0",
-                "rasuvaeff/yii3-ab-testing-clickhouse": "^2.0",
-                "rasuvaeff/yii3-outbox-clickhouse": "^2.1",
-                "rasuvaeff/yii3-outbox-db": "^4.0",
+                "rasuvaeff/yii3-ab-testing": "^3.0",
                 "rector/rector": "^2.4",
                 "roave/backward-compatibility-check": "^8.0",
                 "testo/bridge-infection": "^0.1.6",
-                "testo/testo": "^0.10.25",
+                "testo/testo": "^0.10.62",
                 "vimeo/psalm": "^7.0",
-                "yiisoft/cache": "^3.2",
-                "yiisoft/db": "^2.0",
-                "yiisoft/db-migration": "^2.0",
-                "yiisoft/db-sqlite": "^2.0",
+                "yiisoft/di": "^1.4",
                 "yiisoft/test-support": "^3.1"
-            },
-            "suggest": {
-                "rasuvaeff/yii3-ab-testing-clickhouse": "Required by AbTestingClickHouseRoutes, which takes its tables and column order from that package; unnecessary if you route messages somewhere other than ClickHouse"
             },
             "type": "library",
             "extra": {
@@ -5164,7 +5558,7 @@
                     "source": "resources/skills"
                 },
                 "branch-alias": {
-                    "dev-master": "4.x-dev"
+                    "dev-master": "5.x-dev"
                 },
                 "config-plugin": {
                     "di": "di.php",
@@ -5189,94 +5583,21 @@
                     "email": "rasuvaeff@gmail.com"
                 }
             ],
-            "description": "Outbox producer for Yii3 A/B testing exposure and conversion events",
+            "description": "Yii3 DI wiring for rasuvaeff/ab-testing-outbox: events of A/B tests go through the transactional outbox",
             "homepage": "https://github.com/rasuvaeff/yii3-ab-testing-outbox",
             "keywords": [
+                "a-b-test",
                 "ab-testing",
                 "analytics",
                 "outbox",
-                "tracker",
                 "yii3"
             ],
             "support": {
                 "issues": "https://github.com/rasuvaeff/yii3-ab-testing-outbox/issues",
                 "source": "https://github.com/rasuvaeff/yii3-ab-testing-outbox"
             },
-            "time": "2026-12-25T15:13:27+00:00",
-            "published-time": "2026-12-25T15:14:55+00:00"
-        },
-        {
-            "name": "rasuvaeff/yii3-ab-testing-web",
-            "version": "v2.1.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/rasuvaeff/yii3-ab-testing-web.git",
-                "reference": "7b8a3deb95dec3cadefb391d94acc3b8ef1d7086"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-ab-testing-web/zipball/7b8a3deb95dec3cadefb391d94acc3b8ef1d7086",
-                "reference": "7b8a3deb95dec3cadefb391d94acc3b8ef1d7086",
-                "shasum": ""
-            },
-            "require": {
-                "php": "8.3 - 8.5",
-                "psr/http-message": "^2.0",
-                "psr/http-server-handler": "^1.0",
-                "psr/http-server-middleware": "^1.0",
-                "rasuvaeff/yii3-ab-testing": "^2.0",
-                "yiisoft/cookies": "^1.2"
-            },
-            "require-dev": {
-                "ergebnis/composer-normalize": "^2.51",
-                "friendsofphp/php-cs-fixer": "^3.95",
-                "infection/infection": "^0.33",
-                "maglnet/composer-require-checker": "^4.17",
-                "nyholm/psr7": "^1.8",
-                "rasuvaeff/rector-named-literals": "^1.0",
-                "rasuvaeff/understudy-testo": "^1.0",
-                "rector/rector": "^2.4",
-                "roave/backward-compatibility-check": "^8.0",
-                "testo/bridge-infection": "^0.1.6",
-                "testo/testo": "^0.10.25",
-                "vimeo/psalm": "^6.16"
-            },
-            "type": "library",
-            "extra": {
-                "skills": {
-                    "source": "resources/skills"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Rasuvaeff\\Yii3AbTestingWeb\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Victor Razuvaev",
-                    "email": "rasuvaeff@gmail.com"
-                }
-            ],
-            "description": "Cookie identity and sticky-variant store for Yii3 A/B testing",
-            "homepage": "https://github.com/rasuvaeff/yii3-ab-testing-web",
-            "keywords": [
-                "ab-testing",
-                "cookie",
-                "experiment",
-                "middleware",
-                "sticky",
-                "yii3"
-            ],
-            "support": {
-                "issues": "https://github.com/rasuvaeff/yii3-ab-testing-web/issues",
-                "source": "https://github.com/rasuvaeff/yii3-ab-testing-web"
-            },
-            "time": "2026-10-15T14:45:56+00:00"
+            "time": "2026-12-30T17:04:50+00:00",
+            "published-time": "2026-12-30T17:06:06+00:00"
         },
         {
             "name": "rasuvaeff/yii3-api-problem",
