@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\Marketing\GetAttribution;
 
+use App\Domain\Marketing\CheckoutConversion;
 use Rasuvaeff\Yii3Utm\ChannelResolver;
 use Rasuvaeff\Yii3Utm\UtmAttributionRepository;
 
@@ -24,7 +25,7 @@ final readonly class GetAttributionHandler
     public function handle(GetAttributionQuery $query): array
     {
         $rows = [];
-        foreach ($this->attributions->findByEntity($query->orderId->value) as $record) {
+        foreach ($this->attributions->findByEntity(CheckoutConversion::keyOf(orderId: $query->orderId)) as $record) {
             $touchpoint = $record->attribution()->touchpoint;
             $rows[] = [
                 'channel' => $this->channels->resolve($touchpoint)->value,

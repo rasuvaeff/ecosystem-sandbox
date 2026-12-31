@@ -17,8 +17,9 @@ final class CheckoutConversion
     public const string GOAL = 'checkout';
 
     /**
-     * What ties the order to its refund in the events. Hashed, because an
-     * order id may hold any character and be longer than a key can.
+     * What names the order in the events and in the attribution journal, and
+     * ties it to its refund. Hashed, because an order id may hold any
+     * character, be blank, and be longer than a key can.
      *
      * @return non-empty-string
      */
