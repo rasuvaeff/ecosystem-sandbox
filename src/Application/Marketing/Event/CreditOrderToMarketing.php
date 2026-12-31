@@ -38,12 +38,13 @@ final readonly class CreditOrderToMarketing
 
     public function __invoke(OrderPlaced $event): void
     {
+        $key = CheckoutConversion::keyOf(orderId: $event->orderId);
         $touchpoint = $this->touchpoints->touchpoint();
         if ($touchpoint instanceof UtmTouchpoint) {
             // The journal dedupes a replay itself.
             $this->attribution->record(new UtmAttributionEvent(
-                entityId: $event->orderId->value,
-                eventId: 'checkout:' . $event->orderId->value,
+                entityId: $key,
+                eventId: 'checkout:' . $key,
                 interactionType: InteractionType::of(value: 'checkout'),
                 history: UtmHistory::of($touchpoint),
             ));
@@ -61,7 +62,7 @@ final readonly class CreditOrderToMarketing
             $this->abTesting->convert(
                 source: $receipt,
                 goal: CheckoutConversion::GOAL,
-                key: CheckoutConversion::keyOf(orderId: $event->orderId),
+                key: $key,
                 value: new ConversionValue(minor: $event->amount->cents, currency: Amount::CURRENCY),
             );
         }
