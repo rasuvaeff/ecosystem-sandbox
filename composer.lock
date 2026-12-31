@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ceb00690be6b44e1fdbf67ce37d958f8",
+    "content-hash": "15fee2c153cf40e5ed679c1403963d2a",
     "packages": [
         {
             "name": "alexkart/curl-builder",
@@ -369,7 +369,8 @@
                 "issues": "https://github.com/doctrine/deprecations/issues",
                 "source": "https://github.com/doctrine/deprecations/tree/1.2.0"
             },
-            "time": "2026-11-11T10:04:49+00:00"
+            "time": "2026-11-11T10:04:49+00:00",
+            "published-time": "2026-11-11T10:12:24+00:00"
         },
         {
             "name": "google/protobuf",
@@ -1040,7 +1041,8 @@
                 "issues": "https://github.com/modelcontextprotocol/php-sdk/issues",
                 "source": "https://github.com/modelcontextprotocol/php-sdk/tree/v0.10.0"
             },
-            "time": "2026-11-10T17:11:02+00:00"
+            "time": "2026-11-10T17:11:02+00:00",
+            "published-time": "2026-11-10T17:17:23+00:00"
         },
         {
             "name": "nikic/fast-route",
@@ -1579,16 +1581,16 @@
         },
         {
             "name": "opis/json-schema",
-            "version": "2.6.2",
+            "version": "2.6.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opis/json-schema.git",
-                "reference": "b87b424da3fbeaab09567910fda48dc88d9dcbd8"
+                "reference": "fa37275e1604aee00d2868a22c432302e4455751"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opis/json-schema/zipball/b87b424da3fbeaab09567910fda48dc88d9dcbd8",
-                "reference": "b87b424da3fbeaab09567910fda48dc88d9dcbd8",
+                "url": "https://api.github.com/repos/opis/json-schema/zipball/fa37275e1604aee00d2868a22c432302e4455751",
+                "reference": "fa37275e1604aee00d2868a22c432302e4455751",
                 "shasum": ""
             },
             "require": {
@@ -1638,22 +1640,23 @@
             ],
             "support": {
                 "issues": "https://github.com/opis/json-schema/issues",
-                "source": "https://github.com/opis/json-schema/tree/2.6.2"
+                "source": "https://github.com/opis/json-schema/tree/2.6.3"
             },
-            "time": "2026-11-08T08:09:42+00:00"
+            "time": "2026-11-24T20:14:32+00:00",
+            "published-time": "2026-11-24T20:18:28+00:00"
         },
         {
             "name": "opis/string",
-            "version": "2.1.0",
+            "version": "2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opis/string.git",
-                "reference": "3e4d2aaff518ac518530b89bb26ed40f4503635e"
+                "reference": "56523d2610f4bf77b7400644b4cadf578b157a11"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opis/string/zipball/3e4d2aaff518ac518530b89bb26ed40f4503635e",
-                "reference": "3e4d2aaff518ac518530b89bb26ed40f4503635e",
+                "url": "https://api.github.com/repos/opis/string/zipball/56523d2610f4bf77b7400644b4cadf578b157a11",
+                "reference": "56523d2610f4bf77b7400644b4cadf578b157a11",
                 "shasum": ""
             },
             "require": {
@@ -1700,22 +1703,23 @@
             ],
             "support": {
                 "issues": "https://github.com/opis/string/issues",
-                "source": "https://github.com/opis/string/tree/2.1.0"
+                "source": "https://github.com/opis/string/tree/2.2.0"
             },
-            "time": "2025-10-17T12:38:41+00:00"
+            "time": "2026-11-24T21:41:01+00:00",
+            "published-time": "2026-11-24T21:46:44+00:00"
         },
         {
             "name": "opis/uri",
-            "version": "1.1.0",
+            "version": "1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opis/uri.git",
-                "reference": "0f3ca49ab1a5e4a6681c286e0b2cc081b93a7d5a"
+                "reference": "d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opis/uri/zipball/0f3ca49ab1a5e4a6681c286e0b2cc081b93a7d5a",
-                "reference": "0f3ca49ab1a5e4a6681c286e0b2cc081b93a7d5a",
+                "url": "https://api.github.com/repos/opis/uri/zipball/d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47",
+                "reference": "d3d5d7fd43acb178d5dc16d2e1b18b2ab8235c47",
                 "shasum": ""
             },
             "require": {
@@ -1763,9 +1767,10 @@
             ],
             "support": {
                 "issues": "https://github.com/opis/uri/issues",
-                "source": "https://github.com/opis/uri/tree/1.1.0"
+                "source": "https://github.com/opis/uri/tree/1.2.0"
             },
-            "time": "2021-05-22T15:57:08+00:00"
+            "time": "2026-11-24T20:01:02+00:00",
+            "published-time": "2026-11-24T20:08:31+00:00"
         },
         {
             "name": "php-http/client-common",
@@ -2149,7 +2154,8 @@
                 "issues": "https://github.com/phpDocumentor/ReflectionCommon/issues",
                 "source": "https://github.com/phpDocumentor/ReflectionCommon/tree/2.2.1"
             },
-            "time": "2025-11-10T21:21:55+00:00"
+            "time": "2025-11-10T21:21:55+00:00",
+            "published-time": "2026-09-27T10:14:49+00:00"
         },
         {
             "name": "phpdocumentor/reflection-docblock",
@@ -2214,20 +2220,21 @@
                 "issues": "https://github.com/phpDocumentor/ReflectionDocBlock/issues",
                 "source": "https://github.com/phpDocumentor/ReflectionDocBlock/tree/6.0.3"
             },
-            "time": "2026-03-18T20:49:53+00:00"
+            "time": "2026-03-18T20:49:53+00:00",
+            "published-time": "2026-03-18T20:51:16+00:00"
         },
         {
             "name": "phpdocumentor/type-resolver",
-            "version": "2.1.0",
+            "version": "2.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpDocumentor/TypeResolver.git",
-                "reference": "dbe2133bb23e2e33a6834f4ed417f24a1b167769"
+                "reference": "9c80abdc54a571f4d7ab5edd7a9e54115a2568f6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpDocumentor/TypeResolver/zipball/dbe2133bb23e2e33a6834f4ed417f24a1b167769",
-                "reference": "dbe2133bb23e2e33a6834f4ed417f24a1b167769",
+                "url": "https://api.github.com/repos/phpDocumentor/TypeResolver/zipball/9c80abdc54a571f4d7ab5edd7a9e54115a2568f6",
+                "reference": "9c80abdc54a571f4d7ab5edd7a9e54115a2568f6",
                 "shasum": ""
             },
             "require": {
@@ -2270,9 +2277,10 @@
             "description": "A PSR-5 based resolver of Class names, Types and Structural Element Names",
             "support": {
                 "issues": "https://github.com/phpDocumentor/TypeResolver/issues",
-                "source": "https://github.com/phpDocumentor/TypeResolver/tree/2.1.0"
+                "source": "https://github.com/phpDocumentor/TypeResolver/tree/2.1.1"
             },
-            "time": "2026-09-27T19:32:54+00:00"
+            "time": "2026-12-26T11:57:00+00:00",
+            "published-time": "2026-12-26T11:58:31+00:00"
         },
         {
             "name": "phpoption/phpoption",
@@ -2352,16 +2360,16 @@
         },
         {
             "name": "phpstan/phpdoc-parser",
-            "version": "2.4.1",
+            "version": "2.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpdoc-parser.git",
-                "reference": "af8e840551031d254cfdb3a18a62c3470a309c10"
+                "reference": "1bc0488cf416c438c4b2194bebf57840f16c1eb6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/af8e840551031d254cfdb3a18a62c3470a309c10",
-                "reference": "af8e840551031d254cfdb3a18a62c3470a309c10",
+                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/1bc0488cf416c438c4b2194bebf57840f16c1eb6",
+                "reference": "1bc0488cf416c438c4b2194bebf57840f16c1eb6",
                 "shasum": ""
             },
             "require": {
@@ -2393,9 +2401,10 @@
             "description": "PHPDoc parser with support for nullable, intersection and generic types",
             "support": {
                 "issues": "https://github.com/phpstan/phpdoc-parser/issues",
-                "source": "https://github.com/phpstan/phpdoc-parser/tree/2.4.1"
+                "source": "https://github.com/phpstan/phpdoc-parser/tree/2.6.1"
             },
-            "time": "2026-10-30T19:36:28+00:00"
+            "time": "2026-12-03T16:54:54+00:00",
+            "published-time": "2026-12-03T17:01:37+00:00"
         },
         {
             "name": "predis/predis",
@@ -2579,7 +2588,8 @@
             "support": {
                 "source": "https://github.com/php-fig/cache/tree/3.0.0"
             },
-            "time": "2021-02-03T23:26:27+00:00"
+            "time": "2021-02-03T23:26:27+00:00",
+            "published-time": "2021-02-03T23:27:34+00:00"
         },
         {
             "name": "psr/clock",
@@ -2732,7 +2742,8 @@
                 "issues": "https://github.com/php-fig/event-dispatcher/issues",
                 "source": "https://github.com/php-fig/event-dispatcher/tree/1.0.0"
             },
-            "time": "2019-01-08T18:20:26+00:00"
+            "time": "2019-01-08T18:20:26+00:00",
+            "published-time": "2019-03-25T15:31:44+00:00"
         },
         {
             "name": "psr/http-client",
@@ -4296,16 +4307,16 @@
         },
         {
             "name": "rasuvaeff/mcp",
-            "version": "v0.1.0",
+            "version": "v0.1.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/mcp.git",
-                "reference": "3c8cfc4662c478a36c0483ae7960748e1aaf989e"
+                "reference": "b5a7e24f83488180a636aaf23e86de3a5bfed5b2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/mcp/zipball/3c8cfc4662c478a36c0483ae7960748e1aaf989e",
-                "reference": "3c8cfc4662c478a36c0483ae7960748e1aaf989e",
+                "url": "https://api.github.com/repos/rasuvaeff/mcp/zipball/b5a7e24f83488180a636aaf23e86de3a5bfed5b2",
+                "reference": "b5a7e24f83488180a636aaf23e86de3a5bfed5b2",
                 "shasum": ""
             },
             "require": {
@@ -4323,6 +4334,9 @@
                 "psr/simple-cache": "^2.0 || ^3.0",
                 "symfony/console": "^7.0 || ^8.0",
                 "symfony/uid": "^7.0 || ^8.0"
+            },
+            "conflict": {
+                "opis/json-schema": "<2.6.2"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
@@ -4378,32 +4392,34 @@
                 "issues": "https://github.com/rasuvaeff/mcp/issues",
                 "source": "https://github.com/rasuvaeff/mcp"
             },
-            "time": "2026-11-23T19:06:28+00:00"
+            "time": "2026-11-27T19:07:53+00:00",
+            "published-time": "2026-11-27T19:09:38+00:00"
         },
         {
             "name": "rasuvaeff/mcp-openapi",
-            "version": "v0.1.0",
+            "version": "v0.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/mcp-openapi.git",
-                "reference": "1975d93e3b753eeb31eb25605b278efbba75c256"
+                "reference": "90d2d65a000c70701baeb321b741c889c9e7e905"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/mcp-openapi/zipball/1975d93e3b753eeb31eb25605b278efbba75c256",
-                "reference": "1975d93e3b753eeb31eb25605b278efbba75c256",
+                "url": "https://api.github.com/repos/rasuvaeff/mcp-openapi/zipball/90d2d65a000c70701baeb321b741c889c9e7e905",
+                "reference": "90d2d65a000c70701baeb321b741c889c9e7e905",
                 "shasum": ""
             },
             "require": {
                 "mcp/sdk": "~0.10.0",
                 "php": "8.3 - 8.6",
+                "psr/container": "^2.0",
                 "psr/http-client": "^1.0",
                 "psr/http-factory": "^1.1",
                 "psr/http-message": "^2.0",
                 "psr/http-server-handler": "^1.0",
                 "psr/simple-cache": "^2.0 || ^3.0",
                 "rasuvaeff/mcp": "^0.1",
-                "rasuvaeff/openapi-contract": "^0.19"
+                "rasuvaeff/openapi-contract": "^1.0"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.51",
@@ -4412,6 +4428,8 @@
                 "infection/infection": "^0.35",
                 "maglnet/composer-require-checker": "^4.17",
                 "nyholm/psr7": "^1.8",
+                "rasuvaeff/property-testing-core": "^1.3",
+                "rasuvaeff/property-testing-openapi": "^1.0",
                 "rasuvaeff/property-testing-testo": "^1.0",
                 "rasuvaeff/rector-named-literals": "^1.0",
                 "rasuvaeff/understudy-testo": "^1.0",
@@ -4460,20 +4478,21 @@
                 "issues": "https://github.com/rasuvaeff/mcp-openapi/issues",
                 "source": "https://github.com/rasuvaeff/mcp-openapi"
             },
-            "time": "2026-11-23T19:12:47+00:00"
+            "time": "2026-12-31T13:05:31+00:00",
+            "published-time": "2026-12-31T13:08:20+00:00"
         },
         {
             "name": "rasuvaeff/openapi-contract",
-            "version": "v0.19.0",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/openapi-contract.git",
-                "reference": "6445010bde46216720068c84a077a2105082dc9a"
+                "reference": "f992eeb7b9cdcbad131e9d52249c0f713d904ae9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/openapi-contract/zipball/6445010bde46216720068c84a077a2105082dc9a",
-                "reference": "6445010bde46216720068c84a077a2105082dc9a",
+                "url": "https://api.github.com/repos/rasuvaeff/openapi-contract/zipball/f992eeb7b9cdcbad131e9d52249c0f713d904ae9",
+                "reference": "f992eeb7b9cdcbad131e9d52249c0f713d904ae9",
                 "shasum": ""
             },
             "require": {
@@ -4538,7 +4557,8 @@
                 "issues": "https://github.com/rasuvaeff/openapi-contract/issues",
                 "source": "https://github.com/rasuvaeff/openapi-contract"
             },
-            "time": "2026-11-23T19:04:27+00:00"
+            "time": "2026-12-31T11:17:44+00:00",
+            "published-time": "2026-12-31T11:18:43+00:00"
         },
         {
             "name": "rasuvaeff/outbox",
@@ -4764,16 +4784,16 @@
         },
         {
             "name": "rasuvaeff/property-testing-core",
-            "version": "v1.8.0",
+            "version": "v1.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/property-testing-core.git",
-                "reference": "018963fde5d319124cd33168430e0eb8bfda027d"
+                "reference": "c43baa2a9b65de086527651c969005ce87183a6d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/property-testing-core/zipball/018963fde5d319124cd33168430e0eb8bfda027d",
-                "reference": "018963fde5d319124cd33168430e0eb8bfda027d",
+                "url": "https://api.github.com/repos/rasuvaeff/property-testing-core/zipball/c43baa2a9b65de086527651c969005ce87183a6d",
+                "reference": "c43baa2a9b65de086527651c969005ce87183a6d",
                 "shasum": ""
             },
             "require": {
@@ -4837,21 +4857,21 @@
                 "issues": "https://github.com/rasuvaeff/property-testing-core/issues",
                 "source": "https://github.com/rasuvaeff/property-testing-core"
             },
-            "time": "2026-12-03T21:14:09+00:00",
-            "published-time": "2026-12-03T21:16:15+00:00"
+            "time": "2026-12-20T07:51:15+00:00",
+            "published-time": "2026-12-20T07:51:24+00:00"
         },
         {
             "name": "rasuvaeff/property-testing-openapi",
-            "version": "v0.23.0",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/property-testing-openapi.git",
-                "reference": "9a70c4c23166ce303b9f914340288d43db9b8f11"
+                "reference": "1ef1c93f66819d2f6e44e1346f02759bca994e52"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/property-testing-openapi/zipball/9a70c4c23166ce303b9f914340288d43db9b8f11",
-                "reference": "9a70c4c23166ce303b9f914340288d43db9b8f11",
+                "url": "https://api.github.com/repos/rasuvaeff/property-testing-openapi/zipball/1ef1c93f66819d2f6e44e1346f02759bca994e52",
+                "reference": "1ef1c93f66819d2f6e44e1346f02759bca994e52",
                 "shasum": ""
             },
             "require": {
@@ -4860,7 +4880,7 @@
                 "psr/http-factory": "^1.1",
                 "psr/http-message": "^1.1 || ^2.0",
                 "psr/http-server-handler": "^1.0",
-                "rasuvaeff/openapi-contract": "^0.19",
+                "rasuvaeff/openapi-contract": "^1.0",
                 "rasuvaeff/property-testing-core": "^1.0"
             },
             "require-dev": {
@@ -4913,7 +4933,8 @@
                 "issues": "https://github.com/rasuvaeff/property-testing-openapi/issues",
                 "source": "https://github.com/rasuvaeff/property-testing-openapi"
             },
-            "time": "2026-11-24T06:35:47+00:00"
+            "time": "2026-12-31T12:11:31+00:00",
+            "published-time": "2026-12-31T12:58:17+00:00"
         },
         {
             "name": "rasuvaeff/resilience",
@@ -7000,16 +7021,16 @@
         },
         {
             "name": "rasuvaeff/yii3-mcp",
-            "version": "v6.0.0",
+            "version": "v6.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rasuvaeff/yii3-mcp.git",
-                "reference": "ec5a4e5460dc306850810f595a69b2ae847e2d42"
+                "reference": "7288bcbcf3beb86c54b14360cc6beba69e6b30c7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rasuvaeff/yii3-mcp/zipball/ec5a4e5460dc306850810f595a69b2ae847e2d42",
-                "reference": "ec5a4e5460dc306850810f595a69b2ae847e2d42",
+                "url": "https://api.github.com/repos/rasuvaeff/yii3-mcp/zipball/7288bcbcf3beb86c54b14360cc6beba69e6b30c7",
+                "reference": "7288bcbcf3beb86c54b14360cc6beba69e6b30c7",
                 "shasum": ""
             },
             "require": {
@@ -7022,8 +7043,8 @@
                 "psr/http-message": "^2.0",
                 "psr/http-server-handler": "^1.0",
                 "psr/simple-cache": "^2.0 || ^3.0",
-                "rasuvaeff/mcp": "^0.1",
-                "rasuvaeff/mcp-openapi": "^0.1",
+                "rasuvaeff/mcp": "^0.1.2",
+                "rasuvaeff/mcp-openapi": "^0.2",
                 "symfony/console": "^7.0 || ^8.0",
                 "symfony/uid": "^7.0 || ^8.0"
             },
@@ -7091,7 +7112,8 @@
                 "issues": "https://github.com/rasuvaeff/yii3-mcp/issues",
                 "source": "https://github.com/rasuvaeff/yii3-mcp"
             },
-            "time": "2026-11-24T15:43:24+00:00"
+            "time": "2026-12-29T20:57:46+00:00",
+            "published-time": "2026-12-29T20:59:42+00:00"
         },
         {
             "name": "rasuvaeff/yii3-mcp-audit-log-bridge",
@@ -8914,16 +8936,16 @@
         },
         {
             "name": "symfony/console",
-            "version": "v7.4.27",
+            "version": "v7.4.28",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/console.git",
-                "reference": "a5f72697a935ddf0a5ed58ce61f457a8a5c796e6"
+                "reference": "50e442af6d8fb558366a3486a89c866c70c6f32d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/console/zipball/a5f72697a935ddf0a5ed58ce61f457a8a5c796e6",
-                "reference": "a5f72697a935ddf0a5ed58ce61f457a8a5c796e6",
+                "url": "https://api.github.com/repos/symfony/console/zipball/50e442af6d8fb558366a3486a89c866c70c6f32d",
+                "reference": "50e442af6d8fb558366a3486a89c866c70c6f32d",
                 "shasum": ""
             },
             "require": {
@@ -8988,7 +9010,7 @@
                 "terminal"
             ],
             "support": {
-                "source": "https://github.com/symfony/console/tree/v7.4.27"
+                "source": "https://github.com/symfony/console/tree/v7.4.28"
             },
             "funding": [
                 {
@@ -9008,8 +9030,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T12:39:00+00:00",
-            "published-time": "2026-12-16T08:29:45+00:00"
+            "time": "2026-12-29T11:06:42+00:00",
+            "published-time": "2026-12-30T10:59:18+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -10070,7 +10092,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-24T05:20:52+00:00"
+            "time": "2026-09-24T05:20:52+00:00",
+            "published-time": "2026-09-30T10:23:49+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -10162,16 +10185,16 @@
         },
         {
             "name": "symfony/string",
-            "version": "v8.2.2",
+            "version": "v8.2.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/string.git",
-                "reference": "ec5772c79eb8ed2d3467b88ba407f25bec5e1c43"
+                "reference": "693fc199ccb4549df25d488665e397a68913b5ce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/string/zipball/ec5772c79eb8ed2d3467b88ba407f25bec5e1c43",
-                "reference": "ec5772c79eb8ed2d3467b88ba407f25bec5e1c43",
+                "url": "https://api.github.com/repos/symfony/string/zipball/693fc199ccb4549df25d488665e397a68913b5ce",
+                "reference": "693fc199ccb4549df25d488665e397a68913b5ce",
                 "shasum": ""
             },
             "require": {
@@ -10228,7 +10251,7 @@
                 "utf8"
             ],
             "support": {
-                "source": "https://github.com/symfony/string/tree/v8.2.2"
+                "source": "https://github.com/symfony/string/tree/v8.2.3"
             },
             "funding": [
                 {
@@ -10248,21 +10271,21 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T16:58:10+00:00",
-            "published-time": "2026-12-16T08:39:13+00:00"
+            "time": "2026-12-30T10:03:12+00:00",
+            "published-time": "2026-12-30T11:10:46+00:00"
         },
         {
             "name": "symfony/uid",
-            "version": "v8.1.9",
+            "version": "v8.1.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/uid.git",
-                "reference": "cb487cf30380f0b0b090973bb9c0588193c06685"
+                "reference": "c4a2973ccc804283c02d149cac96d1efbdcbf56c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/uid/zipball/cb487cf30380f0b0b090973bb9c0588193c06685",
-                "reference": "cb487cf30380f0b0b090973bb9c0588193c06685",
+                "url": "https://api.github.com/repos/symfony/uid/zipball/c4a2973ccc804283c02d149cac96d1efbdcbf56c",
+                "reference": "c4a2973ccc804283c02d149cac96d1efbdcbf56c",
                 "shasum": ""
             },
             "require": {
@@ -10307,7 +10330,7 @@
                 "uuid"
             ],
             "support": {
-                "source": "https://github.com/symfony/uid/tree/v8.1.9"
+                "source": "https://github.com/symfony/uid/tree/v8.1.16"
             },
             "funding": [
                 {
@@ -10327,7 +10350,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-12T14:32:04+00:00"
+            "time": "2026-12-26T17:26:28+00:00",
+            "published-time": "2026-12-30T11:04:39+00:00"
         },
         {
             "name": "symfony/workflow",
@@ -10634,16 +10658,16 @@
         },
         {
             "name": "webmozart/assert",
-            "version": "2.5.1",
+            "version": "2.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webmozarts/assert.git",
-                "reference": "e578132c01bd0c64108386ab20d8217cd175ddec"
+                "reference": "b0d359fa709f74e89a1bd1e83c502aed6209f4eb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webmozarts/assert/zipball/e578132c01bd0c64108386ab20d8217cd175ddec",
-                "reference": "e578132c01bd0c64108386ab20d8217cd175ddec",
+                "url": "https://api.github.com/repos/webmozarts/assert/zipball/b0d359fa709f74e89a1bd1e83c502aed6209f4eb",
+                "reference": "b0d359fa709f74e89a1bd1e83c502aed6209f4eb",
                 "shasum": ""
             },
             "require": {
@@ -10694,9 +10718,10 @@
             ],
             "support": {
                 "issues": "https://github.com/webmozarts/assert/issues",
-                "source": "https://github.com/webmozarts/assert/tree/2.5.1"
+                "source": "https://github.com/webmozarts/assert/tree/2.6.0"
             },
-            "time": "2026-11-15T13:41:13+00:00"
+            "time": "2026-12-09T11:00:09+00:00",
+            "published-time": "2026-12-09T11:00:28+00:00"
         },
         {
             "name": "yiisoft/access",
